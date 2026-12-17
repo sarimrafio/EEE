@@ -1,0 +1,135 @@
+<section class="sec" id="f-intro"><h2><span class="n">★</span>How to use this sheet</h2>
+<p>Every key formula of the eight lectures on one page, grouped by lecture. Each row says <b>what it is</b>, the <b>formula</b> and <b>when to use it</b>. Phasor magnitudes are <b>rms</b> unless the problem says peak, and angles are in degrees. Use it to <i>recall</i> a formula, not to learn it: if a row is unfamiliar, go back to the lecture first.</p>
+<div class="callout exam"><span class="ct">Three habits that save marks</span><ul><li>Write the units on every line and keep the angle with every phasor.</li><li>Decide the reference phasor first (usually the source voltage at $0^\circ$, or the current in a series circuit).</li><li>Check the answer by a second route (power balance, or mesh against nodal) before moving on.</li></ul></div>
+</section>
+
+<section class="sec" id="f-l1"><h2><span class="n">1</span>AC fundamentals</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>Sinusoid</td><td>$v(t)=V_m\sin(\omega t+\varphi)$, $\ \omega=2\pi f=\dfrac{2\pi}{T}$, $\ f=\dfrac1T$</td><td>Reading amplitude, frequency and phase from a graph or an equation</td></tr>
+<tr><td>Generated emf</td><td>$e=B\ell v\sin\theta$ per conductor; for a coil of $N$ turns, $E_m=NBA\omega$</td><td>Loop turning in a uniform field</td></tr>
+<tr><td>Cosine and sine</td><td>$\sin\omega t=\cos(\omega t-90^\circ)$, $\ -\cos\omega t=\cos(\omega t\pm180^\circ)$</td><td>Putting two waves on the same function before comparing phase</td></tr>
+<tr><td>Leading and lagging</td><td>If $v=V_m\sin(\omega t+\varphi_v)$ and $i=I_m\sin(\omega t+\varphi_i)$, then $v$ leads $i$ by $\varphi_v-\varphi_i$</td><td>Phase relationship of two waves of the same frequency</td></tr>
+<tr><td>Average value</td><td>$V_{av}=\dfrac1T\displaystyle\int_0^T v\,dt$; half-cycle of a sine: $\dfrac{2V_m}{\pi}=0.637V_m$ (full cycle: 0)</td><td>Rectified waves, dc meters</td></tr>
+<tr><td>RMS value</td><td>$V_{rms}=\sqrt{\dfrac1T\displaystyle\int_0^T v^2\,dt}$; sine: $\dfrac{V_m}{\sqrt2}=0.707V_m$; square: $V_m$; triangle: $\dfrac{V_m}{\sqrt3}$</td><td>Heating effect; equal dc that gives the same power</td></tr>
+<tr><td>Form factor, peak factor</td><td>$\dfrac{V_{rms}}{V_{av}}$ (sine: 1.11), $\ \dfrac{V_m}{V_{rms}}$ (sine: 1.414)</td><td>Describing the shape of a wave</td></tr>
+<tr><td>Complex number</td><td>$z=a+jb=r\angle\theta$, $\ r=\sqrt{a^2+b^2}$, $\ \theta=\tan^{-1}\dfrac ba$ (check the quadrant), $\ a=r\cos\theta$, $\ b=r\sin\theta$</td><td>Converting between rectangular and polar form</td></tr>
+<tr><td>Operations</td><td>Add and subtract in rectangular form. $\ r_1\angle\theta_1\cdot r_2\angle\theta_2=r_1r_2\angle(\theta_1+\theta_2)$, $\ \dfrac{r_1\angle\theta_1}{r_2\angle\theta_2}=\dfrac{r_1}{r_2}\angle(\theta_1-\theta_2)$</td><td>Phasor algebra</td></tr>
+<tr><td>Powers of $j$</td><td>$j^2=-1$, $\ \dfrac1j=-j$, $\ j=1\angle90^\circ$, $\ -j=1\angle-90^\circ$</td><td>Simplifying reactance expressions</td></tr>
+<tr><td>Euler's identity</td><td>$e^{j\theta}=\cos\theta+j\sin\theta$</td><td>Linking the rotating vector to the sinusoid</td></tr>
+<tr><td>Phasor</td><td>$v=V_m\cos(\omega t+\varphi)\ \longleftrightarrow\ \mathbf V=V_m\angle\varphi$ (peak) or $\dfrac{V_m}{\sqrt2}\angle\varphi$ (rms)</td><td>Turning a time function into a complex number (and back)</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="f-l2"><h2><span class="n">2</span>AC circuits, impedance and power</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>Resistor</td><td>$Z_R=R$; $i$ in phase with $v$</td><td>Any AC circuit</td></tr>
+<tr><td>Inductor</td><td>$Z_L=j\omega L=jX_L$, $\ X_L=\omega L=2\pi fL$; $i$ lags $v$ by $90^\circ$</td><td>Coils; $X_L\to0$ at dc</td></tr>
+<tr><td>Capacitor</td><td>$Z_C=\dfrac1{j\omega C}=-jX_C$, $\ X_C=\dfrac1{\omega C}$; $i$ leads $v$ by $90^\circ$</td><td>Capacitors; $X_C\to\infty$ at dc</td></tr>
+<tr><td>Series impedance</td><td>$Z=R+j(X_L-X_C)$, $\ |Z|=\sqrt{R^2+X^2}$, $\ \theta=\tan^{-1}\dfrac XR$; $\ \mathbf I=\dfrac{\mathbf E}Z$</td><td>R, L, C in series ($\theta\gt0$ inductive, $\theta\lt0$ capacitive)</td></tr>
+<tr><td>Voltage divider</td><td>$\mathbf V_x=\mathbf E\,\dfrac{Z_x}{Z_T}$</td><td>Series circuits</td></tr>
+<tr><td>Admittance</td><td>$Y=\dfrac1Z=G+jB$; $\ Y_R=\dfrac1R$, $\ Y_L=\dfrac{-j}{\omega L}$, $\ Y_C=j\omega C$</td><td>Parallel branches (add the admittances)</td></tr>
+<tr><td>Two branches in parallel</td><td>$Z_T=\dfrac{Z_1Z_2}{Z_1+Z_2}$; $\ \mathbf I_1=\mathbf I\,\dfrac{Z_2}{Z_1+Z_2}$</td><td>Current divider</td></tr>
+<tr><td>Real power</td><td>$P=VI\cos\varphi=I^2R=\dfrac{V_R^2}{R}$ (W)</td><td>Power turned into heat or work</td></tr>
+<tr><td>Reactive power</td><td>$Q=VI\sin\varphi=I^2X$ (var); $Q\gt0$ inductive, $Q\lt0$ capacitive</td><td>Energy swapping with L and C</td></tr>
+<tr><td>Apparent power</td><td>$S=VI=\sqrt{P^2+Q^2}$ (VA); $\ \mathbf S=\mathbf{VI}^*=P+jQ$</td><td>Sizing sources, wires, transformers</td></tr>
+<tr><td>Power factor</td><td>$\text{PF}=\cos\varphi=\dfrac PS$ (lagging for inductive loads)</td><td>Efficiency of using the line</td></tr>
+<tr><td>Power factor correction</td><td>$Q_C=P(\tan\varphi_1-\tan\varphi_2)$, $\ C=\dfrac{Q_C}{\omega V^2}$ ($V$ rms across the load)</td><td>Capacitor in <b>parallel</b> with the load to raise the PF; $P$ is unchanged</td></tr>
+<tr><td>Supply current after correction</td><td>$I=\dfrac{P}{V\cos\varphi_2}$</td><td>Showing the saving in line current</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="f-l3"><h2><span class="n">3</span>Methods of analysis</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>KVL, KCL</td><td>$\sum\mathbf V=0$ around a loop; $\ \sum\mathbf I_{in}=\sum\mathbf I_{out}$ at a node</td><td>Always</td></tr>
+<tr><td>Source conversion</td><td>$\mathbf E=\mathbf I\,Z$ in series with $Z$ $\ \longleftrightarrow\ $ $\mathbf I=\dfrac{\mathbf E}Z$ in parallel with $Z$</td><td>Turning a current source into a voltage source and back (not for ideal sources)</td></tr>
+<tr><td>Mesh analysis</td><td>Same direction (clockwise) in every mesh: $\ Z_{kk}\mathbf I_k-\sum Z_{kj}\mathbf I_j=\sum\mathbf E_k$ (diagonal: sum of impedances in the mesh; off-diagonal: shared impedance with a minus sign)</td><td>Planar networks with voltage sources</td></tr>
+<tr><td>Supermesh</td><td>A current source shared by two meshes: write one KVL around the outer loop and the constraint $\mathbf I_a-\mathbf I_b=\mathbf I_s$</td><td>A current source on the boundary of two meshes</td></tr>
+<tr><td>Nodal analysis</td><td>$Y_{kk}\mathbf V_k-\sum Y_{kj}\mathbf V_j=\sum\mathbf I_{k}$ (sources entering node $k$)</td><td>Networks with current sources, many parallel branches</td></tr>
+<tr><td>Supernode</td><td>A voltage source between two nodes: $\mathbf V_a-\mathbf V_b=\mathbf E$ plus KCL for the pair taken together</td><td>A floating voltage source</td></tr>
+<tr><td>Cramer's rule</td><td>$\mathbf I_k=\dfrac{\Delta_k}{\Delta}$, with $\Delta_k$ the determinant after replacing column $k$ by the right-hand side</td><td>Solving the mesh or node equations</td></tr>
+<tr><td>Δ → Y</td><td>$Z_a=\dfrac{Z_{ab}Z_{ca}}{Z_{ab}+Z_{bc}+Z_{ca}}$ (and cyclically). Balanced: $Z_Y=\dfrac{Z_\Delta}3$</td><td>Bridge and three-terminal networks</td></tr>
+<tr><td>Y → Δ</td><td>$Z_{ab}=\dfrac{Z_aZ_b+Z_bZ_c+Z_cZ_a}{Z_c}$ (and cyclically). Balanced: $Z_\Delta=3Z_Y$</td><td>Same</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="f-l4"><h2><span class="n">4</span>Network theorems</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>Superposition</td><td>Response $=\sum$ (response to each source alone). Other voltage sources $\to$ short circuit; other current sources $\to$ open circuit</td><td>Linear circuits. With sources of different frequencies, add the results in the <b>time domain</b>, never as phasors; power is not superposed</td></tr>
+<tr><td>Thévenin</td><td>$\mathbf E_{Th}=\mathbf V_{oc}$ (open-circuit voltage at the terminals), $\ Z_{Th}$ = impedance seen at the terminals with all independent sources set to zero</td><td>Replacing a network by $\mathbf E_{Th}$ in series with $Z_{Th}$</td></tr>
+<tr><td>Norton</td><td>$\mathbf I_N=\mathbf I_{sc}=\dfrac{\mathbf E_{Th}}{Z_{Th}}$, $\ Z_N=Z_{Th}$</td><td>Replacing a network by $\mathbf I_N$ in parallel with $Z_N$</td></tr>
+<tr><td>Load current from Thévenin</td><td>$\mathbf I_L=\dfrac{\mathbf E_{Th}}{Z_{Th}+Z_L}$</td><td>Changing the load many times</td></tr>
+<tr><td>Maximum power transfer</td><td>$Z_L=Z_{Th}^*=R_{Th}-jX_{Th}$; $\ P_{max}=\dfrac{|\mathbf E_{Th}|^2}{4R_{Th}}$. If only $R_L$ can vary: $R_L=|Z_{Th}|$</td><td>Matching a load to a source (efficiency is then only 50 %)</td></tr>
+<tr><td>Millman</td><td>$\mathbf E_{eq}=\dfrac{\sum\mathbf E_k Y_k}{\sum Y_k}$, $\ Z_{eq}=\dfrac1{\sum Y_k}$ (with $Y_k=1/Z_k$)</td><td>Several source branches in parallel</td></tr>
+<tr><td>Substitution, reciprocity</td><td>A branch with known voltage or current can be replaced by a source of that value; in a single-source linear network, source and response can be swapped without changing the ratio</td><td>Simplifying and checking</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="f-l5"><h2><span class="n">5</span>Transformers</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>Faraday's law</td><td>$e=N\dfrac{d\Phi}{dt}$; $\ E_{rms}=4.44\,fN\Phi_m$ (sine wave)</td><td>Finding turns, flux or voltage of a coil</td></tr>
+<tr><td>Mutual inductance</td><td>$e_2=M\dfrac{di_1}{dt}$, $\ M=k\sqrt{L_1L_2}$, $\ 0\le k\le1$</td><td>Air-core and loosely coupled coils</td></tr>
+<tr><td>Turns ratio</td><td>$a=\dfrac{N_p}{N_s}=\dfrac{V_p}{V_s}=\dfrac{I_s}{I_p}$</td><td>Ideal transformer; $a\gt1$ steps down</td></tr>
+<tr><td>Ideal power</td><td>$S_{in}=V_pI_p=V_sI_s=S_{out}$</td><td>No losses assumed</td></tr>
+<tr><td>Reflected impedance</td><td>$Z_{in}=a^2Z_L$; secondary quantities referred to the primary: $\ Z_s'=a^2Z_s$</td><td>Moving the load or the secondary winding to the primary side</td></tr>
+<tr><td>Equivalent resistance, reactance</td><td>$R_e=R_p+a^2R_s$, $\ X_e=X_p+a^2X_s$</td><td>Simplified equivalent circuit (series branch)</td></tr>
+<tr><td>No-load branch</td><td>$P_c=\dfrac{V_p^2}{R_c}$, $\ I_m=\dfrac{V_p}{X_m}$, $\ I_0=\sqrt{I_c^2+I_m^2}$</td><td>Core loss and magnetizing current</td></tr>
+<tr><td>Losses</td><td>Core (iron) loss $P_{core}$ = hysteresis + eddy current, constant with load. Copper loss $P_{cu}=I^2R_e$, varies as $I^2$</td><td>Efficiency calculations</td></tr>
+<tr><td>Efficiency</td><td>$\eta=\dfrac{P_{out}}{P_{out}+P_{core}+P_{cu}}\times100\%$, $\ P_{out}=V_sI_s\cos\varphi_L$. Maximum when $P_{cu}=P_{core}$</td><td>Any loaded transformer</td></tr>
+<tr><td>Voltage regulation</td><td>$VR=\dfrac{V_{NL}-V_{FL}}{V_{FL}}\times100\%$</td><td>How much the secondary voltage drops from no load to full load</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="f-l6"><h2><span class="n">6</span>Damping in RLC circuits and resonance</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>Time constants</td><td>$\tau=RC$ (RC circuit), $\ \tau=\dfrac LR$ (RL circuit). 63.2 % of the change after $\tau$, 99.3 % after $5\tau$</td><td>First-order circuits</td></tr>
+<tr><td>First-order response</td><td>$x(t)=x(\infty)+\left[x(0^+)-x(\infty)\right]e^{-t/\tau}$</td><td>Any first-order switching problem. $v_C$ and $i_L$ cannot jump</td></tr>
+<tr><td>Series RLC equation</td><td>$\dfrac{d^2i}{dt^2}+2\alpha\dfrac{di}{dt}+\omega_0^2i=0$, $\ \alpha=\dfrac R{2L}$, $\ \omega_0=\dfrac1{\sqrt{LC}}$</td><td>Source-free (or after a step) series loop</td></tr>
+<tr><td>Roots</td><td>$s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$; damping ratio $\zeta=\dfrac\alpha{\omega_0}$</td><td>Choosing the form of the response</td></tr>
+<tr><td>Overdamped ($\alpha\gt\omega_0$)</td><td>$x=A_1e^{s_1t}+A_2e^{s_2t}$, real roots</td><td>Large $R$ (series)</td></tr>
+<tr><td>Critically damped ($\alpha=\omega_0$)</td><td>$x=(A_1+A_2t)e^{-\alpha t}$, $\ R=2\sqrt{L/C}$</td><td>Fastest return with no overshoot</td></tr>
+<tr><td>Underdamped ($\alpha\lt\omega_0$)</td><td>$x=e^{-\alpha t}(A_1\cos\omega_dt+A_2\sin\omega_dt)$, $\ \omega_d=\sqrt{\omega_0^2-\alpha^2}$</td><td>Small $R$; ringing inside an envelope $e^{-\alpha t}$</td></tr>
+<tr><td>Constants</td><td>From $x(0)$ and $\dfrac{dx}{dt}(0)$ (for $i$: $\dfrac{di}{dt}(0)=\dfrac{v_L(0)}L$; for $v_C$: $\dfrac{dv_C}{dt}(0)=\dfrac{i_C(0)}C$)</td><td>Fitting the initial conditions</td></tr>
+<tr><td>Series resonance</td><td>$\omega_0=\dfrac1{\sqrt{LC}}$, $\ f_0=\dfrac1{2\pi\sqrt{LC}}$; $Z=R$ (minimum), $\ \mathbf I=\dfrac{\mathbf E}R$ (maximum), PF $=1$</td><td>$X_L=X_C$</td></tr>
+<tr><td>Quality factor</td><td>$Q=\dfrac{\omega_0L}R=\dfrac1{\omega_0RC}=\dfrac1R\sqrt{\dfrac LC}$ (series); $\ Q=\dfrac{R}{\omega_0L}=R\sqrt{\dfrac CL}$ (parallel, $R$ in parallel)</td><td>Sharpness of resonance; $V_L=V_C=Q\,E$ at resonance (series)</td></tr>
+<tr><td>Bandwidth</td><td>$BW=f_2-f_1=\dfrac{f_0}Q$; series: $\dfrac{R}{2\pi L}$ (Hz); $\ f_{1,2}\approx f_0\mp\dfrac{BW}2$ for $Q\ge10$</td><td>Half-power (−3 dB) frequencies</td></tr>
+<tr><td>Analogy</td><td>Mass $m\leftrightarrow L$, damping $b\leftrightarrow R$, spring $k\leftrightarrow1/C$, displacement $x\leftrightarrow q$, velocity $\leftrightarrow i$</td><td>Understanding the three damping cases physically</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="f-l7"><h2><span class="n">7</span>Filters and Bode plots</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>Decibels</td><td>$dB=10\log\dfrac{P_2}{P_1}=20\log\dfrac{V_2}{V_1}$; $\ 3\text{ dB}\leftrightarrow0.707$, $\ 6\text{ dB}\leftrightarrow2$, $\ 20\text{ dB}\leftrightarrow10$, $\ -3\text{ dB}\leftrightarrow\dfrac1{\sqrt2}$</td><td>Gains of amplifiers and filters; cascaded stages add in dB</td></tr>
+<tr><td>Cut-off frequency</td><td>$f_c=\dfrac1{2\pi RC}$ (RC), $\ f_c=\dfrac R{2\pi L}$ (RL); $|H|=0.707$ at $f_c$</td><td>Low-pass and high-pass filters</td></tr>
+<tr><td>RC low-pass</td><td>$H=\dfrac{V_o}{V_i}=\dfrac1{1+jf/f_c}$, $\ |H|=\dfrac1{\sqrt{1+(f/f_c)^2}}$, $\ \theta=-\tan^{-1}\dfrac f{f_c}$</td><td>Output across $C$</td></tr>
+<tr><td>RC high-pass</td><td>$H=\dfrac{jf/f_c}{1+jf/f_c}$, $\ |H|=\dfrac{f/f_c}{\sqrt{1+(f/f_c)^2}}$, $\ \theta=90^\circ-\tan^{-1}\dfrac f{f_c}$</td><td>Output across $R$</td></tr>
+<tr><td>Series RLC band-pass</td><td>Output across $R$: $\ f_0=\dfrac1{2\pi\sqrt{LC}}$, $\ BW=\dfrac R{2\pi L}$, $\ Q=\dfrac{f_0}{BW}$, $\ f_{1,2}=\mp\dfrac{BW}2+\sqrt{\left(\dfrac{BW}2\right)^2+f_0^2}$</td><td>Pass a band around $f_0$</td></tr>
+<tr><td>Series RLC band-stop</td><td>Output across $L$ and $C$ together: same $f_0$, $BW$, $Q$; gain near zero at $f_0$</td><td>Notch out a band</td></tr>
+<tr><td>Cascaded sections</td><td>$f_1=\dfrac1{2\pi R_1C_1}$ (high-pass), $f_2=\dfrac1{2\pi R_2C_2}$ (low-pass); loading changes the exact result when $f_2/f_1$ is small</td><td>Band-pass from a high-pass followed by a low-pass</td></tr>
+<tr><td>Bode building blocks</td><td>Constant $K$: $20\log K$ dB, $0^\circ$. $\ (j\omega)^{\pm1}$: $\pm20$ dB/dec through 0 dB at $\omega=1$, $\pm90^\circ$</td><td>Straight-line sketches of $H(\omega)$</td></tr>
+<tr><td>Simple pole $\dfrac1{1+j\omega/\omega_c}$</td><td>0 dB to $\omega_c$, then $-20$ dB/dec; phase $0^\circ\to-90^\circ$ ($-45^\circ$ at $\omega_c$, 3 dB below the line at $\omega_c$)</td><td>Each pole adds these</td></tr>
+<tr><td>Simple zero $1+j\omega/\omega_c$</td><td>0 dB to $\omega_c$, then $+20$ dB/dec; phase $0^\circ\to+90^\circ$</td><td>Each zero adds these</td></tr>
+<tr><td>Method</td><td>Write $H$ in standard form (every factor $1+j\omega/\omega_c$), add the dB contributions, add the phases, sketch the phase over one decade either side of each corner</td><td>Any Bode plot</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="f-l8"><h2><span class="n">8</span>Polyphase (three-phase) systems</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>What</th><th>Formula</th><th>When</th></tr>
+<tr><td>Phase sequence ABC</td><td>$\mathbf E_{AN}=E_\varphi\angle0^\circ$, $\ \mathbf E_{BN}=E_\varphi\angle-120^\circ$, $\ \mathbf E_{CN}=E_\varphi\angle120^\circ$; sum $=0$</td><td>Balanced generator. CBA (ACB): the other two angles swap</td></tr>
+<tr><td>Y connection</td><td>$V_L=\sqrt3V_\varphi$ ($\mathbf V_{AB}=\sqrt3\,\mathbf V_{AN}\angle30^\circ$), $\ I_L=I_\varphi$</td><td>Source or load connected in star</td></tr>
+<tr><td>Δ connection</td><td>$V_L=V_\varphi$, $\ I_L=\sqrt3I_\varphi$ (line current lags the nearest phase current by $30^\circ$)</td><td>Source or load connected in delta</td></tr>
+<tr><td>Δ ↔ Y load</td><td>$Z_Y=\dfrac{Z_\Delta}3$, $\ Z_\Delta=3Z_Y$</td><td>Solving a Y–Δ system with one phase</td></tr>
+<tr><td>Per-phase method</td><td>$\mathbf I_{aA}=\dfrac{\mathbf E_{AN}}{Z_{line}+Z_Y}$; the other phases are shifted by $\mp120^\circ$</td><td>Balanced systems (neutral wire optional)</td></tr>
+<tr><td>Neutral current</td><td>$\mathbf I_N=\mathbf I_a+\mathbf I_b+\mathbf I_c=0$ for a balanced load</td><td>Four-wire systems; an unbalanced Y needs the neutral</td></tr>
+<tr><td>Total power (balanced)</td><td>$P=3V_\varphi I_\varphi\cos\varphi=\sqrt3V_LI_L\cos\varphi$, $\ Q=\sqrt3V_LI_L\sin\varphi$, $\ S=\sqrt3V_LI_L$</td><td>Either connection, $\varphi$ the angle of one load phase impedance</td></tr>
+<tr><td>Two-wattmeter method</td><td>$P=W_1+W_2$, $\ \tan\varphi=\sqrt3\dfrac{W_1-W_2}{W_1+W_2}$; one meter reads zero at PF 0.5 and negative below it</td><td>Three-wire systems, balanced or not</td></tr>
+<tr><td>Why three-phase</td><td>Constant instantaneous power; 75 % of the copper of a single-phase line for the same power, voltage and loss; self-starting motors</td><td>Theory questions</td></tr>
+</table></div>
+</section>
