@@ -1,0 +1,254 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">So far we studied circuits in the <b>steady state</b>: switch on, wait, sinusoid everywhere. This lecture asks two new questions: what happens in the <b>moments after a switch is thrown</b> (the <i>transient</i>), and what happens when we sweep the <b>frequency</b> of a source through the circuit's own natural frequency (<i>resonance</i>)?</p>
+
+<div class="hflow">
+<div class="st"><b>1 · First order</b>One energy store (R–C or R–L): a single exponential with time constant τ.</div>
+<div class="st"><b>2 · Second order</b>Two stores (R–L–C): they swap energy, giving three kinds of response.</div>
+<div class="st"><b>3 · Damping</b>Overdamped, critically damped, underdamped, decided by one number ζ.</div>
+<div class="st"><b>4 · Resonance</b>Drive the same circuit with a sinusoid at its natural frequency, and the response peaks.</div>
+<div class="st"><b>5 · Q and bandwidth</b>How sharp is the peak? Radios, filters and tuners all depend on it.</div>
+</div>
+
+<div class="callout intuition"><span class="ct">One idea for the whole lecture</span>
+<p>A capacitor and an inductor are both <b>energy stores</b>: the capacitor stores energy in an electric field ($\tfrac12Cv^2$), the inductor in a magnetic field ($\tfrac12Li^2$). A resistor is a <b>drain</b> for energy. Every result below comes from asking: <i>how fast does the energy drain, and does it slosh between the two stores while it drains?</i></p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Schaum's <i>Electric Circuits</i> (Nahvi &amp; Edminister), Ch. 7 (first-order circuits) and Ch. 8 (RLC); resonance in Boylestad Ch. 20 (Resonance).</p></div>
+</section>
+
+<section class="sec" id="s-first">
+<h2><span class="n">1</span>First-order circuits: the time constant</h2>
+<h3>1.1 Discharging a capacitor through a resistor</h3>
+<p>A capacitor charged to $V_0$ is connected across a resistor at $t=0$. KVL gives $v=iR$, and the capacitor current is $i=-C\,dv/dt$ (the voltage falls as charge leaves). Put these together:</p>
+$$RC\frac{dv}{dt}+v=0\quad\Longrightarrow\quad v(t)=V_0\,e^{-t/RC}$$
+<p>The quantity $\tau=RC$ (in seconds) is the <b>time constant</b>. In every time-constant interval the voltage drops to $1/e=36.8\%$ of what it was at the start of that interval.</p>
+
+<h3>1.2 Charging a capacitor through a resistor</h3>
+<p>Connect the empty capacitor to a battery $V$ through $R$ at $t=0$. Now KVL says $V=iR+v$, with $i=C\,dv/dt$. The solution is the sum of the final value (the <b>forced response</b>, $V$) and a decaying <b>natural response</b>:</p>
+<div class="formula"><span class="ft">RC charging</span>
+$$v(t)=V\left(1-e^{-t/\tau}\right),\qquad i(t)=\frac VR\,e^{-t/\tau},\qquad \tau=RC$$
+</div>
+
+{{fig:l6_rc_curves|<b>The two exponentials.</b> After 1τ the capacitor has covered 63.2 % of the distance to its final value, after 5τ it is within 1 %.}}
+
+<div class="callout key"><span class="ct">The general rule for ANY first-order circuit</span>
+<p>$$x(t)=x_{\text{final}}+\left(x_{\text{initial}}-x_{\text{final}}\right)e^{-t/\tau}$$
+Find three things: the <b>initial</b> value (just after the switch, capacitor voltage and inductor current are continuous), the <b>final</b> value (capacitor open, inductor short), and $\tau$ (using the resistance seen by the storage element: $RC$ or $L/R$). Then write down the answer.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 1</b><span>discharge</span></div><div class="eb">
+<p><b>Problem.</b> A $2\ \mu$F capacitor is charged to $12$ V and at $t=0$ a $250\ \text{k}\Omega$ resistor is connected across it. Find $\tau$, $v(1\ \text{s})$, the initial current, and when the voltage has fallen to $10\ \%$.</p>
+<ol class="steps">
+<li>$\tau=RC=250\times10^3\times2\times10^{-6}=0.5$ s.</li>
+<li>$v(t)=12\,e^{-t/0.5}$ V, so $v(1\text{ s})=12e^{-2}=1.62$ V.</li>
+<li>Initial current $=\dfrac{12}{250\,000}=48\ \mu$A.</li>
+<li>$0.1=e^{-t/\tau}\Rightarrow t=\tau\ln10=0.5\times2.303=1.15$ s.</li>
+</ol>
+<div class="answer">$\tau=0.5$ s, $v(1\text{ s})=1.62$ V, $i(0)=48\ \mu$A, $t_{10\%}=1.15$ s.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Worked example 2</b><span>charging</span></div><div class="eb">
+<p><b>Problem.</b> An uncharged $50\ \mu$F capacitor is connected to a $10$ V battery through $R=2\ \text{k}\Omega$. Find $\tau$, the voltage and current at $t=0.25$ s, and the time to reach $8$ V.</p>
+<ol class="steps">
+<li>$\tau=2000\times50\times10^{-6}=0.1$ s.</li>
+<li>$v(0.25)=10\left(1-e^{-2.5}\right)=10(1-0.0821)=9.18$ V.</li>
+<li>$i(0.25)=\dfrac{10}{2000}e^{-2.5}=5\text{ mA}\times0.0821=0.41$ mA. (At $t=0$ it was the full $5$ mA.)</li>
+<li>$8=10(1-e^{-t/\tau})\Rightarrow e^{-t/\tau}=0.2\Rightarrow t=\tau\ln5=0.161$ s.</li>
+</ol>
+<div class="answer">$\tau=0.1$ s, $v(0.25\text{ s})=9.18$ V, $i=0.41$ mA, reaches 8 V at $0.161$ s.</div>
+</div></div>
+
+<h3>1.3 The inductor version</h3>
+<p>The inductor is the mirror image: its <b>current</b> cannot jump. Connecting an RL series circuit to a battery gives $i(t)=\dfrac VR\left(1-e^{-t/\tau}\right)$ with $\tau=\dfrac LR$. Example: $V=24$ V, $R=12\ \Omega$, $L=3$ H gives $\tau=0.25$ s, final current $2$ A, and $i(0.5\text{ s})=2(1-e^{-2})=1.73$ A.</p>
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>Capacitor</th><th>Inductor</th></tr>
+<tr><td>Quantity that cannot jump</td><td>voltage $v_C$</td><td>current $i_L$</td></tr>
+<tr><td>Just after switching, it acts like…</td><td>a short circuit if uncharged</td><td>an open circuit if $i=0$</td></tr>
+<tr><td>After a long time (dc steady state)</td><td>open circuit</td><td>short circuit</td></tr>
+<tr><td>Time constant</td><td>$\tau=RC$</td><td>$\tau=L/R$</td></tr>
+</table></div>
+
+<div class="widget" data-w="l6-rc" data-title="Try it: charge and discharge" data-desc="Change R, C and the voltage. The curves in units of τ never change shape, only the real time scale does."></div>
+</section>
+
+<section class="sec" id="s-second">
+<h2><span class="n">2</span>Second-order circuits: damping</h2>
+<p>Put an inductor <i>and</i> a capacitor in the same circuit and energy can <b>swing back and forth</b> between them. Two stores, two initial conditions, and a second-order differential equation. A mechanical analogy makes it much easier to picture.</p>
+
+{{fig:l6_mass_spring|<b>Same mathematics.</b> A mass on a spring with a damper behaves like a charged capacitor discharging through a coil and a resistor.}}
+
+<div class="callout analogy"><span class="ct">The swing in the playground</span>
+<p>Pull a child on a swing back and release: it swings back and forth, each swing a little lower because of air drag. Put the swing in honey (huge drag) and it would just slowly drift to the bottom without ever swinging past: that is <b>overdamped</b>. Somewhere in between there is a drag that returns it to rest the fastest without overshoot: <b>critical damping</b>.</p></div>
+
+<h3>2.1 The series RLC discharge equation</h3>
+<p>A capacitor charged to $V_0$ is connected to $R$ and $L$ in series at $t=0$. KVL around the loop: $L\dfrac{di}{dt}+Ri+v_C=0$. With $i=C\,dv_C/dt$:</p>
+<div class="formula"><span class="ft">Series RLC, source free</span>
+$$\frac{d^2v_C}{dt^2}+\frac RL\frac{dv_C}{dt}+\frac1{LC}v_C=0\qquad\Longrightarrow\qquad s^2+2\alpha s+\omega_0^2=0$$
+$$\alpha=\frac{R}{2L},\qquad \omega_0=\frac1{\sqrt{LC}},\qquad s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$$
+</div>
+<p>Here $\alpha$ (the <b>damping coefficient</b>) measures how fast energy drains; $\omega_0$ is the <b>natural frequency</b> the circuit would ring at with no resistance at all. The answer depends on how they compare:</p>
+
+<div class="tablewrap"><table class="t">
+<tr><th>Case</th><th>Condition</th><th>Roots</th><th>Response $v_C(t)$, with $v_C(0)=V_0$, $i(0)=0$</th></tr>
+<tr><td><b>Overdamped</b></td><td>$\alpha\gt\omega_0$<br>($R\gt2\sqrt{L/C}$)</td><td>two different real roots $s_1,s_2$</td><td>$A e^{s_1t}+Be^{s_2t}$, with $A=\dfrac{-s_2V_0}{s_1-s_2}$, $B=\dfrac{s_1V_0}{s_1-s_2}$</td></tr>
+<tr><td><b>Critically damped</b></td><td>$\alpha=\omega_0$<br>($R=2\sqrt{L/C}$)</td><td>one repeated real root $-\alpha$</td><td>$V_0e^{-\alpha t}(1+\alpha t)$</td></tr>
+<tr><td><b>Underdamped</b></td><td>$\alpha\lt\omega_0$<br>($R\lt2\sqrt{L/C}$)</td><td>complex pair $-\alpha\pm j\omega_d$</td><td>$V_0e^{-\alpha t}\left(\cos\omega_dt+\dfrac\alpha{\omega_d}\sin\omega_dt\right)$, with $\omega_d=\sqrt{\omega_0^2-\alpha^2}$</td></tr>
+</table></div>
+
+{{fig:l6_damping_curves|<b>Three responses to the same disturbance.</b> The ratio $\zeta=\alpha/\omega_0$ (the <i>damping ratio</i>) sorts them.}}
+
+<div class="callout key"><span class="ct">Reading the roots</span>
+<p>A root's <b>real part</b> sets how fast things die away (more negative means faster). Its <b>imaginary part</b> sets how fast it rings. Real roots: no ringing. Complex roots: ringing at $\omega_d$, inside the envelope $e^{-\alpha t}$.</p></div>
+
+{{fig:l6_root_locus|<b>Roots as R grows.</b> At $R=0$ the roots sit on the imaginary axis (undamped oscillation). Increasing R drags them around a circle to the critical point, then they split along the real axis.}}
+
+<div class="example"><div class="eh"><b>Worked example 3</b><span>series RLC, three resistances</span></div><div class="eb">
+<p><b>Problem.</b> A $10\ \mu$F capacitor charged to $100$ V is discharged through a $0.1$ H inductor and a resistor $R$. Find the form of $v_C(t)$ for (a) $R=300\ \Omega$, (b) $R=200\ \Omega$, (c) $R=40\ \Omega$.</p>
+<ol class="steps">
+<li><b>Common values.</b> $\omega_0=\dfrac1{\sqrt{0.1\times10^{-5}\cdot10}}=\dfrac{1}{\sqrt{10^{-6}}}=1000$ rad/s, and critical resistance $R_c=2\sqrt{L/C}=2\sqrt{10^4}=200\ \Omega$.</li>
+<li><b>(a) $R=300$</b>: $\alpha=\dfrac{300}{0.2}=1500\gt1000$, overdamped. $s=-1500\pm\sqrt{1500^2-1000^2}=-1500\pm1118$, so $s_1=-382$, $s_2=-2618$ s⁻¹. $A=\dfrac{2618\times100}{2236}=117.1$, $B=-17.1$:
+$v_C=117.1e^{-382t}-17.1e^{-2618t}$ V. At $1$ ms: $78.7$ V.</li>
+<li><b>(b) $R=200$</b>: $\alpha=1000=\omega_0$, critical. $v_C=100e^{-1000t}(1+1000t)$ V. At $1$ ms: $73.6$ V.</li>
+<li><b>(c) $R=40$</b>: $\alpha=200\lt1000$, underdamped. $\omega_d=\sqrt{1000^2-200^2}=979.8$ rad/s, so $v_C=100e^{-200t}(\cos979.8t+0.204\sin979.8t)$ V. The ringing period is $2\pi/\omega_d=6.41$ ms, and at $1$ ms: $59.5$ V (and it will go <b>negative</b> after about $3.3$ ms).</li>
+</ol>
+<div class="answer">(a) overdamped, (b) critically damped, (c) underdamped. Same L and C, only R changed. Notice that (b) has the fastest decay <i>without</i> overshoot.</div>
+</div></div>
+
+<h3>2.2 The parallel RLC circuit</h3>
+<p>The parallel circuit (R, L and C all across the same two nodes, with an initially charged capacitor) gives the <i>same</i> equation form with a different $\alpha$:</p>
+<div class="formula"><span class="ft">Parallel RLC</span>
+$$\alpha=\frac1{2RC},\qquad \omega_0=\frac1{\sqrt{LC}},\qquad s=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$$
+</div>
+<div class="callout warn"><span class="ct">Opposite direction!</span>
+<p>In the <b>series</b> circuit, more resistance means more damping ($\alpha=R/2L$). In the <b>parallel</b> circuit, more resistance means <i>less</i> damping ($\alpha=1/2RC$): a bigger parallel resistor drains less current. The critical value is $R=\tfrac12\sqrt{L/C}$.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 4</b><span>parallel RLC</span></div><div class="eb">
+<p><b>Problem.</b> A parallel RLC circuit has $R=500\ \Omega$, $L=0.5$ H, $C=2\ \mu$F and an initial capacitor voltage $V_0=50$ V. What kind of response does it have, and what is the ringing frequency?</p>
+<ol class="steps">
+<li>$\alpha=\dfrac1{2RC}=\dfrac1{2\times500\times2\times10^{-6}}=500$ s⁻¹.</li>
+<li>$\omega_0=\dfrac1{\sqrt{0.5\times2\times10^{-6}}}=1000$ rad/s.</li>
+<li>$\alpha\lt\omega_0$: <b>underdamped</b>. $\omega_d=\sqrt{1000^2-500^2}=866$ rad/s.</li>
+<li>$v(t)=50e^{-500t}\left(\cos866t+0.577\sin866t\right)$ V. (Critical damping would need $R=250\ \Omega$.)</li>
+</ol>
+<div class="answer">Underdamped, ringing at $\omega_d=866$ rad/s ($138$ Hz), decaying with $\alpha=500$ s⁻¹.</div>
+</div></div>
+
+<div class="widget" data-w="l6-rlc" data-title="Try it: the three damping cases" data-desc="Slide R through the critical value and watch the response change from overdamped to critical to ringing."></div>
+</section>
+
+<section class="sec" id="s-resonance">
+<h2><span class="n">3</span>Resonance</h2>
+<p>Now drive the circuit with a sinusoidal source and sweep the frequency. A series RLC circuit has impedance
+$$\mathbf Z=R+j\left(\omega L-\frac1{\omega C}\right).$$
+The inductor's reactance $\omega L$ <b>grows</b> with frequency and the capacitor's $1/\omega C$ <b>shrinks</b>. There is one frequency where they are equal and cancel: that is <b>resonance</b>.</p>
+
+<div class="formula"><span class="ft">Resonant frequency</span>
+$$X_L=X_C\ \Longrightarrow\ \omega_0=\frac1{\sqrt{LC}},\qquad f_0=\frac1{2\pi\sqrt{LC}}$$
+</div>
+
+<h3>3.1 Series resonance</h3>
+{{fig:l6_res_phasors|<b>Three frequencies, one circuit.</b> Phasors of the element voltages with the current as reference.}}
+<p>At resonance:</p>
+<ul>
+<li>$\mathbf Z=R$ is the <b>minimum</b> possible: purely resistive, power factor $=1$;</li>
+<li>the current $I=V/R$ is the <b>maximum</b> possible, in phase with the supply;</li>
+<li>$V_L$ and $V_C$ are equal and opposite, so they cancel in the loop, <b>but each can be much larger than the supply</b>.</li>
+</ul>
+<div class="formula"><span class="ft">Quality factor and bandwidth</span>
+$$Q=\frac{\omega_0L}{R}=\frac1{\omega_0CR}=\frac1R\sqrt{\frac LC},\qquad V_L=V_C=Q\,V,\qquad \text{BW}=\omega_2-\omega_1=\frac{\omega_0}{Q}=\frac RL$$
+</div>
+
+{{fig:l6_res_series|<b>Frequency response of the series circuit.</b> The higher the Q, the sharper the peak and the narrower the band.}}
+
+<div class="callout intuition"><span class="ct">What Q really measures</span>
+<p>$Q$ is $2\pi\times\dfrac{\text{energy stored}}{\text{energy lost per cycle}}$. A high-Q circuit loses very little energy per swing, like a bell that keeps ringing. It reacts strongly only to frequencies very close to its own, which is exactly what a radio tuner needs. The <b>half-power points</b> $\omega_1,\omega_2$ are where the power has dropped to half the peak, i.e. $|I|=0.707\,I_{max}$; the bandwidth is the gap between them.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 5</b><span>series resonance</span></div><div class="eb">
+<p><b>Problem.</b> A series circuit with $R=10\ \Omega$, $L=0.1$ H, $C=10\ \mu$F is driven by a $20$ V source of adjustable frequency. Find $f_0$, $Q$, the bandwidth, the half-power frequencies, the current at resonance and the voltage across the capacitor at resonance.</p>
+<ol class="steps">
+<li>$\omega_0=\dfrac1{\sqrt{0.1\times10^{-5}}}=1000$ rad/s, so $f_0=\dfrac{1000}{2\pi}=159.2$ Hz.</li>
+<li>$Q=\dfrac{\omega_0L}R=\dfrac{1000\times0.1}{10}=10$.</li>
+<li>$\text{BW}=\dfrac{\omega_0}Q=100$ rad/s $=15.9$ Hz.</li>
+<li>Half-power points: $\omega_{1,2}=\omega_0\left(\sqrt{1+\tfrac1{4Q^2}}\mp\tfrac1{2Q}\right)=951.2$ and $1051.2$ rad/s, i.e. $f_1=151.4$ Hz and $f_2=167.3$ Hz.</li>
+<li>$I_{max}=\dfrac VR=\dfrac{20}{10}=2$ A.</li>
+<li>$V_C=I\,X_C=2\times\dfrac1{1000\times10\times10^{-6}}=2\times100=200$ V $=Q\,V$.</li>
+</ol>
+<div class="answer">$f_0=159.2$ Hz, $Q=10$, BW $=15.9$ Hz ($151.4$ to $167.3$ Hz), $I=2$ A, $V_C=V_L=200$ V: ten times the $20$ V supply! (The capacitor and inductor in a high-Q circuit must be rated for this.)</div>
+</div></div>
+
+<h3>3.2 Parallel resonance</h3>
+<p>Put R, L and C in <b>parallel</b>, driven by a current source. Now it is the <b>admittance</b> that has two parts, $\mathbf Y=\dfrac1R+j\left(\omega C-\dfrac1{\omega L}\right)$, and the susceptances cancel at the same $\omega_0=1/\sqrt{LC}$. The picture is turned inside out:</p>
+{{fig:l6_res_parallel|<b>Parallel resonance.</b> The impedance is at its maximum, equal to R.}}
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>Series RLC</th><th>Parallel RLC</th></tr>
+<tr><td>Resonant frequency</td><td colspan="2" style="text-align:center">$\omega_0=1/\sqrt{LC}$ (both)</td></tr>
+<tr><td>Impedance at resonance</td><td>minimum, $=R$</td><td><b>maximum</b>, $=R$</td></tr>
+<tr><td>Supply current (voltage source / current source)</td><td>current is <b>maximum</b></td><td>voltage across the circuit is <b>maximum</b></td></tr>
+<tr><td>Quality factor $Q$</td><td>$\omega_0L/R$</td><td>$R/\omega_0L=\omega_0CR$</td></tr>
+<tr><td>Magnification</td><td>$V_L=V_C=Q\,V$</td><td>$I_L=I_C=Q\,I$ (circulating)</td></tr>
+<tr><td>Bandwidth</td><td colspan="2" style="text-align:center">$\omega_0/Q$ (both)</td></tr>
+<tr><td>Below / above $\omega_0$</td><td>capacitive / inductive</td><td>inductive / capacitive</td></tr>
+</table></div>
+
+<div class="example"><div class="eh"><b>Worked example 6</b><span>parallel resonance</span></div><div class="eb">
+<p><b>Problem.</b> A parallel circuit with $R=5\ \text{k}\Omega$, $L=2$ mH, $C=0.5\ \mu$F is fed by a $10$ mA current source. Find $f_0$, $Q$, the bandwidth, the voltage at resonance and the inductor current.</p>
+<ol class="steps">
+<li>$\omega_0=\dfrac1{\sqrt{2\times10^{-3}\times0.5\times10^{-6}}}=31\,623$ rad/s, so $f_0=5033$ Hz.</li>
+<li>$Q=\dfrac R{\omega_0L}=\dfrac{5000}{31\,623\times0.002}=\dfrac{5000}{63.25}=79.1$.</li>
+<li>$\text{BW}=\dfrac{\omega_0}{Q}=400$ rad/s $=63.7$ Hz $\ (=1/RC$ ✓).</li>
+<li>At resonance $Z=R$: $V=IR=0.01\times5000=50$ V.</li>
+<li>$I_L=I_C=Q\,I=79.1\times10$ mA $=0.79$ A, nearly 80 times the source current, circulating inside the tank.</li>
+</ol>
+<div class="answer">$f_0=5033$ Hz, $Q=79.1$, BW $=63.7$ Hz, $V=50$ V, $I_L=I_C=0.79$ A.</div>
+</div></div>
+
+<div class="widget" data-w="l6-res" data-title="Try it: resonance, Q and bandwidth" data-desc="Switch between series and parallel, and watch Q and the bandwidth as you change R, L and C."></div>
+
+<div class="callout analogy"><span class="ct">Tuning a radio</span>
+<p>A radio's front end is a parallel (or series) LC circuit. It resonates at the station you want and rejects the others. With $L=250\ \mu$H, the capacitor needed to tune $1$ MHz is $C=\dfrac1{(2\pi f)^2L}=101$ pF and for $1.6$ MHz it is $39.6$ pF. Turning the dial just changes C. A higher Q means better selectivity: the neighbouring station is further outside the narrow band.</p></div>
+
+<div class="callout exam"><span class="ct">Exam checklist</span>
+<p>(1) State $\omega_0=1/\sqrt{LC}$ in <b>rad/s</b>, then divide by $2\pi$ for Hz. (2) For damping, always compute $\alpha$ <i>and</i> $\omega_0$ first, then compare. (3) Series: $\alpha=R/2L$; parallel: $\alpha=1/2RC$. (4) $Q=\omega_0L/R$ for series, $R/\omega_0L$ for parallel. (5) BW $=f_0/Q$.</p></div>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">4</span>Recap and quiz</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Topic</th><th>Key result</th></tr>
+<tr><td>First order</td><td>$x=x_f+(x_i-x_f)e^{-t/\tau}$; $\tau=RC$ or $L/R$; 63.2 % at 1τ, 99.3 % at 5τ</td></tr>
+<tr><td>Series RLC</td><td>$\alpha=R/2L$, $\omega_0=1/\sqrt{LC}$; critical $R=2\sqrt{L/C}$</td></tr>
+<tr><td>Parallel RLC</td><td>$\alpha=1/2RC$; more R means less damping</td></tr>
+<tr><td>Over / critical / under</td><td>$\alpha\gt\omega_0$ / $=$ / $\lt$; roots real, double, complex</td></tr>
+<tr><td>Underdamped ringing</td><td>$\omega_d=\sqrt{\omega_0^2-\alpha^2}$, inside the envelope $e^{-\alpha t}$</td></tr>
+<tr><td>Resonance</td><td>$X_L=X_C$ at $\omega_0=1/\sqrt{LC}$; series: $Z_{min}=R$; parallel: $Z_{max}=R$</td></tr>
+<tr><td>Q and bandwidth</td><td>BW $=\omega_0/Q$; magnification $Q$ of voltage (series) or current (parallel)</td></tr>
+</table></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="b"><div class="qq">1. A $100\ \mu$F capacitor charges through a $10\ \text{k}\Omega$ resistor. The time constant is…</div>
+<div class="opts"><button data-k="a">0.1 s</button><button data-k="b">1 s</button><button data-k="c">10 s</button><button data-k="d">1000 s</button></div>
+<div class="exp">$\tau=RC=10^4\times10^{-4}=1$ s.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">2. After about how many time constants is a charging capacitor considered fully charged for practical purposes?</div>
+<div class="opts"><button data-k="a">1</button><button data-k="b">2</button><button data-k="c">5</button><button data-k="d">50</button></div>
+<div class="exp">At $5\tau$ the capacitor has reached $1-e^{-5}=99.3\ \%$ of the final value.</div></div>
+
+<div class="quiz" data-ans="a"><div class="qq">3. A series RLC circuit has $L=1$ H and $C=4\ \mu$F. The resistance that gives critical damping is…</div>
+<div class="opts"><button data-k="a">1000 Ω</button><button data-k="b">500 Ω</button><button data-k="c">250 Ω</button><button data-k="d">2000 Ω</button></div>
+<div class="exp">$R_c=2\sqrt{L/C}=2\sqrt{1/(4\times10^{-6})}=2\times500=1000\ \Omega$.</div></div>
+
+<div class="quiz" data-ans="d"><div class="qq">4. A series RLC circuit has $R$ <b>smaller</b> than $2\sqrt{L/C}$. The transient response is…</div>
+<div class="opts"><button data-k="a">overdamped, with two real roots</button><button data-k="b">critically damped</button><button data-k="c">purely exponential, with no oscillation</button><button data-k="d">underdamped: a decaying oscillation</button></div>
+<div class="exp">$R\lt2\sqrt{L/C}$ means $\alpha\lt\omega_0$, so the roots are complex and the response rings at $\omega_d$ inside a decaying envelope.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">5. A series RLC circuit at resonance has $\omega_0L=500\ \Omega$ and $R=10\ \Omega$. The voltage across the capacitor compared with the supply voltage is…</div>
+<div class="opts"><button data-k="a">the same</button><button data-k="b">50 times larger</button><button data-k="c">zero</button><button data-k="d">500 times larger</button></div>
+<div class="exp">$Q=\omega_0L/R=50$, and $V_C=Q\,V=50V$. The two reactive voltages cancel in the loop, but each is large.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">6. A resonant circuit has $f_0=1$ MHz and $Q=50$. Its bandwidth is…</div>
+<div class="opts"><button data-k="a">50 MHz</button><button data-k="b">2 MHz</button><button data-k="c">20 kHz</button><button data-k="d">200 Hz</button></div>
+<div class="exp">$\text{BW}=f_0/Q=10^6/50=20\ 000$ Hz $=20$ kHz.</div></div>
+</div>
+</section>
