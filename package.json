@@ -7,7 +7,7 @@
   "scripts": {
     "content": "python3 tools/emit.py",
     "dev": "npm run content && vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
     "preview": "vite preview"
   },
   "dependencies": {
