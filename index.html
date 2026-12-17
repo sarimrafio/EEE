@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Understand AC circuits visually · AC Circuits Studio</title>
+<meta name="description" content="Interactive, visual notes for PHY-2101: AC fundamentals, phasors, network theorems, transformers, resonance, filters and three-phase power.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8b923'/%3E%3Cpath d='M5 17q5.5-14 11 0t11 0' fill='none' stroke='%231a1400' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=JSON.parse(localStorage.getItem('acs-theme')||'"dark"');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<button class="iconbtn" id="tocbtn" aria-label="Contents">☰</button>
+<a class="brand" href="index.html"><span class="logo">∿</span><span>AC Circuits Studio<small>PHY-2101 · Fundamentals of Electronic Engineering</small></span></a>
+<nav class="topnav"><a href="index.html" class="on" title="Home">Home</a><a href="lecture-1.html" class=" hide-s" title="L1">L1</a><span class="soon hide-s" title="L2: coming soon">L2</span><span class="soon hide-s" title="L3: coming soon">L3</span><span class="soon hide-s" title="L4: coming soon">L4</span><span class="soon hide-s" title="L5: coming soon">L5</span><span class="soon hide-s" title="L6: coming soon">L6</span><span class="soon hide-s" title="L7: coming soon">L7</span><span class="soon hide-s" title="L8: coming soon">L8</span><span class="soon" title="coming soon">Formula sheet</span><button class="iconbtn" id="themebtn" aria-label="Toggle theme">☀</button></nav>
+</div></header>
+<div class="layout full">
+
+<main class="content">
+<div class="hero">
+<span class="badge">PHY-2101 · Fundamentals of Electronic Engineering</span>
+<h1>Understand <em>AC circuits</em>,<br>don't just memorise them.</h1>
+<p class="big">Eight lectures, rebuilt as visual, interactive notes. Every topic has a plain-English explanation, hand-drawn-style circuit diagrams, simulations you can play with, fully worked examples and a quick quiz.</p>
+<p style="margin-top:1.4rem"><a class="btn primary" href="lecture-1.html" style="border-bottom:0;display:inline-block;padding:.65rem 1.3rem;font-size:1rem">Start with Lecture 1 →</a>
+</p>
+</div>
+
+<section class="sec" id="path" style="margin-bottom:2rem">
+<h2>How the eight lectures fit together</h2>
+<p>Every circuit in this course is solved the same way: <b>turn waves into phasors (Lecture 1) → treat R, L, C as complex "resistances" called impedances (Lecture 2) → solve with the usual circuit tools (Lectures 3–4) → apply to real devices and behaviours (Lectures 5–8).</b></p>
+<div class="road">
+<div class="rn core"><b>Foundation</b>L1 · AC fundamentals &amp; phasors</div>
+<div class="rn core"><b>Foundation</b>L2 · R, L, C, impedance, power</div>
+<div class="rn"><b>Toolbox</b>L3 · Mesh, nodal, Δ–Y</div>
+<div class="rn"><b>Toolbox</b>L4 · Thévenin, Norton, superposition</div>
+<div class="rn"><b>Devices</b>L5 · Transformers</div>
+<div class="rn"><b>Behaviour</b>L6 · Damping &amp; resonance</div>
+<div class="rn"><b>Behaviour</b>L7 · Filters &amp; Bode plots</div>
+<div class="rn"><b>Systems</b>L8 · Three-phase power</div>
+</div>
+<p class="note">Lectures 1 and 2 are the foundation for everything after them. If you are short on time, master those two first.</p>
+</section>
+
+<section class="sec" id="lectures">
+<h2>The lectures</h2>
+<div class="cards">
+<a class="card" href="lecture-1.html" data-lec="1">
+<span class="done-mark">✓ studied</span>
+<div class="num">1</div>
+<h3>AC Fundamentals</h3>
+<p>From a spinning loop of wire to the phasor: how alternating voltage is made, how we describe it, and the one trick (complex numbers) that makes AC analysis easy.</p>
+<ul><li>Generation of an alternating EMF</li><li>Amplitude, period, frequency, phase</li><li>Average & RMS values</li><li>Phasors and complex numbers</li></ul>
+<div class="meta"><span class="chip"><b>Time</b> ≈ 90 min</span></div>
+</a>
+<div class="card soon" data-lec="2">
+<div class="num">2</div>
+<h3>AC Circuits: R, L, C and Power</h3>
+<p>What a resistor, inductor and capacitor each do to a sinusoid, why impedance is just 'AC resistance with a direction', and how real, reactive and apparent power fit together.</p>
+<ul><li>Pure R, pure L, pure C</li><li>Series & parallel RLC, impedance & admittance</li><li>Active, reactive, apparent power</li><li>Power factor and its correction</li></ul>
+<div class="meta"><span class="chip"><b>Coming soon</b></span></div>
+</div>
+<div class="card soon" data-lec="3">
+<div class="num">3</div>
+<h3>Methods of Analysis</h3>
+<p>Mesh analysis, nodal analysis, source conversion and Δ–Y transformations: the systematic toolbox for circuits too big to solve by simple series/parallel reduction.</p>
+<ul><li>Dependent vs independent sources</li><li>Source conversion</li><li>Mesh analysis</li><li>Nodal analysis & supernodes</li><li>Δ–Y conversions</li></ul>
+<div class="meta"><span class="chip"><b>Coming soon</b></span></div>
+</div>
+<div class="card soon" data-lec="4">
+<div class="num">4</div>
+<h3>Network Theorems</h3>
+<p>Superposition, Thévenin, Norton, maximum power transfer and Millman: shortcuts that replace a complicated network by something you can solve in your head.</p>
+<ul><li>Superposition (DC, AC, mixed)</li><li>Thévenin & Norton equivalents</li><li>Maximum power transfer</li><li>Millman's theorem</li></ul>
+<div class="meta"><span class="chip"><b>Coming soon</b></span></div>
+</div>
+<div class="card soon" data-lec="5">
+<div class="num">5</div>
+<h3>Transformers</h3>
+<p>Two coils sharing one magnetic flux: mutual inductance, the ideal transformer, reflected impedance, and what a real iron-core transformer adds (losses, leakage, magnetising current).</p>
+<ul><li>Mutual inductance & dot convention</li><li>Ideal transformer</li><li>Iron-core equivalent circuit</li><li>Losses, efficiency, phasor diagrams</li></ul>
+<div class="meta"><span class="chip"><b>Coming soon</b></span></div>
+</div>
+<div class="card soon" data-lec="6">
+<div class="num">6</div>
+<h3>Damping in RLC Circuits & Resonance</h3>
+<p>What happens when you switch a circuit on: first-order exponentials, second-order over/critical/under-damping, and the special frequency where an RLC circuit 'rings': resonance.</p>
+<ul><li>RC charge & discharge (first order)</li><li>Mass–spring ↔ RLC analogy</li><li>Over-, critically, under-damped</li><li>Series & parallel resonance, Q and bandwidth</li></ul>
+<div class="meta"><span class="chip"><b>Coming soon</b></span></div>
+</div>
+<div class="card soon" data-lec="7">
+<div class="num">7</div>
+<h3>Filters & Bode Plots</h3>
+<p>Circuits that pick frequencies: RC low/high-pass, RLC band-pass/band-stop, decibels, and Bode plots, the straight-line sketches engineers use to see a frequency response at a glance.</p>
+<ul><li>Decibels</li><li>RC low-pass & high-pass</li><li>Band-pass & band-stop (series RLC)</li><li>Bode magnitude & phase plots</li></ul>
+<div class="meta"><span class="chip"><b>Coming soon</b></span></div>
+</div>
+<div class="card soon" data-lec="8">
+<div class="num">8</div>
+<h3>Polyphase (Three-Phase) Systems</h3>
+<p>Why the world's power grid uses three phases: how a three-phase generator works, Y and Δ connections, line vs phase quantities, and why total power never pulses.</p>
+<ul><li>Three-phase generator</li><li>Phase sequence</li><li>Y–Y and Y–Δ systems</li><li>Three-phase power</li></ul>
+<div class="meta"><span class="chip"><b>Coming soon</b></span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="how">
+<h2>How to study with this site</h2>
+<div class="three">
+<div class="box"><h4>1 · Read the intuition</h4><p>Each section starts with <i>why</i> before <i>how</i>. Look for the 💡 intuition boxes, 🔑 key ideas and 🌊 analogies.</p></div>
+<div class="box"><h4>2 · Play with the simulations</h4><p>Gold-framed <b>Interactive</b> panels respond to sliders. Break them on purpose: that is how the idea sticks.</p></div>
+<div class="box"><h4>3 · Do the examples yourself</h4><p>Cover the solution, try the problem, then compare. Boxes marked ⭐ show where the teacher put emphasis; ⚠️ boxes are the mistakes that cost marks.</p></div>
+</div>
+<div class="callout book"><span class="ct">Using this alongside your slides and textbook</span>
+<p>Each lecture header lists the matching chapters (Boylestad, Sadiku, Hambley, Schaum's). These notes explain the <i>ideas</i> and re-create worked examples <b>of the same type</b> as the ones in the slides, with different numbers so that you practise the method, not memorise an answer. Always cross-check against your own course material.</p></div>
+</section>
+
+<section class="sec" id="symbols">
+<h2>Colour code used in every diagram</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Colour</th><th>Means</th></tr>
+<tr><td><b class="cv">Gold / amber</b></td><td>voltage (and the site accent)</td></tr>
+<tr><td><b class="ci">Cyan</b></td><td>current</td></tr>
+<tr><td><b class="cp">Pink</b></td><td>power, or a sum / result</td></tr>
+<tr><td><b class="cg">Green</b></td><td>good / phase B / "turn this way"</td></tr>
+<tr><td><b class="cr">Red</b></td><td>warning / phase A</td></tr>
+</table></div>
+<p class="note">Use the ☀ / 🌙 button at the top right for a light theme (better for printing). Your "studied" ticks are saved in your own browser only.</p>
+</section>
+
+</main>
+</div>
+<footer class="site">
+<p><b>AC Circuits Studio</b> · independent study notes for PHY-2101 · all diagrams and examples are original work made for learning ·
+not affiliated with the university, the instructor or any textbook publisher. Always cross-check with your lecture slides and textbook.</p>
+</footer>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script src="assets/js/widgets-common.js"></script>
+<script src="assets/js/core.js"></script>
+
+</body></html>

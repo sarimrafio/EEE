@@ -1,0 +1,352 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">Almost every wall socket in the world delivers <b>alternating current (AC)</b>. This lecture answers three questions: <b>where does AC come from</b>, <b>how do we describe it with numbers</b>, and <b>how do we avoid drowning in trigonometry</b> when we analyse it.</p>
+
+<div class="hflow">
+<div class="st"><b>1 · Make it</b>A coil spins in a magnetic field → a sinusoidal voltage appears.</div>
+<div class="st"><b>2 · Describe it</b>Amplitude, period, frequency, phase.</div>
+<div class="st"><b>3 · Measure it</b>Average and RMS values: "how big" is a wave that keeps changing sign?</div>
+<div class="st"><b>4 · Simplify it</b>Phasors: replace a wave by one arrow (a complex number).</div>
+</div>
+
+<div class="callout intuition"><span class="ct">Why is AC the king?</span>
+<p>Voltage can be stepped <b>up</b> for long-distance transmission (less current, less heat in the wires) and stepped <b>down</b> for your home, using a simple transformer, which works <i>only</i> with changing current (Lecture 5). And rotating machines (generators) naturally produce a sinusoid. That is the whole reason AC won.</p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Boylestad: Ch. 13 (sinusoidal waveforms, phase, average, RMS) and Ch. 14 §14.5–14.11 (complex numbers and phasors). The slides follow it almost one-to-one; the generation of EMF part comes from the handouts.</p></div>
+</section>
+
+<section class="sec" id="s-gen">
+<h2><span class="n">1</span>Making AC: a spinning coil</h2>
+
+<h3>1.1 The one law you need: Faraday</h3>
+<p>If the magnetic flux $\Phi$ through a coil of $N$ turns changes with time, a voltage appears across the coil:</p>
+<div class="formula"><span class="ft">Faraday's law (Lenz's minus sign included)</span>
+$$e \;=\; -N\,\frac{d\Phi}{dt}$$
+</div>
+<p>The minus sign is <b>Lenz's law</b>: the induced voltage pushes a current whose own magnetic field <i>opposes</i> the change that caused it. Nature dislikes being changed. For the shapes of the waveform, the sign only decides which way is "positive", so we will mostly ignore it.</p>
+
+<div class="callout intuition"><span class="ct">Think of it like this</span>
+<p>The voltage does <b>not</b> depend on how much flux passes through the coil. It depends on how <b>fast</b> that flux is <i>changing</i>. A coil sitting still in a huge magnetic field gives zero volts. A coil in a tiny field, but spinning fast, gives a lot.</p></div>
+
+<h3>1.2 Spin a loop → get a sinusoid</h3>
+<p>Put an $N$-turn coil of area $A$ in a uniform field $B$ and rotate it at constant angular speed $\omega$. At time $t$ the coil's "face" is turned by angle $\theta=\omega t$ from the field direction, so the flux through it is</p>
+$$\Phi(t)=B A\cos\omega t \quad\Longrightarrow\quad e=-N\frac{d\Phi}{dt}=\underbrace{N B A\,\omega}_{E_m}\;\sin\omega t$$
+
+{{fig:l1_gen_end|<b>The same result, the "simple approach".</b> Each of the two coil sides cuts the field lines with the velocity component $v\sin\alpha$. Two sides in series give $e=2Blv\sin\alpha$; with $v=\omega\,b/2$ and area $A=l\,b$ this becomes exactly $NBA\omega\sin\omega t$.}}
+
+<div class="widget" data-w="l1-generator" data-title="Spin the coil: flux versus voltage" data-desc="Watch the coil turn in the field. The <b class='ci'>cyan curve is the flux</b> through the coil, the <b class='cv'>gold curve is the induced voltage</b>. Notice when the voltage is largest."></div>
+
+<div class="callout key"><span class="ct">The counter-intuitive bit (a classic exam question)</span>
+<p>Voltage is <b>maximum when the flux through the coil is zero</b> (coil edge-on to the field, flux changing fastest) and <b>zero when the flux is maximum</b> (coil face-on, flux momentarily not changing). The EMF is the <i>slope</i> of the flux curve, a cosine's slope is a sine, so the two waves are 90° apart.</p></div>
+
+<h3>1.3 How big, and how fast?</h3>
+<div class="formula"><span class="ft">Peak EMF and frequency of a generator</span>
+$$E_m = N B A\,\omega = 2\pi f\,N\,\Phi_m \qquad\qquad f = p\,n=\frac{P\,N_{rpm}}{120}$$
+<p class="note" style="margin:.3rem 0 0">$\Phi_m=BA$ is the peak flux, $p$ = pairs of poles, $P=2p$ = number of poles, $n$ = revolutions per second, $N_{rpm}$ = revolutions per minute.</p>
+</div>
+
+{{fig:l1_poles|<b>Poles set the frequency.</b> With one pair of poles the coil sees one N→S→N sequence per revolution = one cycle. Two pairs give two cycles per revolution, so the shaft can turn at half the speed for the same frequency.}}
+
+<div class="example"><div class="eh"><b>Worked example</b><span>generator speed</span></div><div class="eb">
+<p><b>Problem.</b> At what speed must a 4-pole generator run to produce 50 Hz? And a 2-pole one?</p>
+<ol class="steps">
+<li>4 poles means $p=2$ pairs. From $f=pn$: $n=f/p=50/2=25$ rev/s.</li>
+<li>Convert to rpm: $25\times60=1500$ rpm.</li>
+<li>2-pole machine: $p=1$, $n=50$ rev/s $=3000$ rpm.</li>
+</ol>
+<div class="answer">4-pole: 1500 rpm &nbsp;·&nbsp; 2-pole: 3000 rpm. (Check with $f=PN/120$: $4\times1500/120=50$ ✓)</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Worked example</b><span>size of the EMF</span></div><div class="eb">
+<p><b>Problem.</b> A 100-turn coil of area $0.02\,\text{m}^2$ spins at 50 Hz in a field of 0.5 T. Find the peak and RMS EMF.</p>
+<ol class="steps">
+<li>$\omega=2\pi f=2\pi(50)=314.16$ rad/s.</li>
+<li>$E_m=NBA\omega=100\times0.5\times0.02\times314.16=314.2$ V.</li>
+<li>RMS (we derive $0.707$ in section 4): $E=0.707\times314.2=222.1$ V.</li>
+</ol>
+<div class="answer">$E_m\approx314$ V peak, about $222$ V RMS.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-sine">
+<h2><span class="n">2</span>Anatomy of a sinusoid</h2>
+<p>The generator gives us $e(t)=E_m\sin\omega t$. Every AC voltage or current in this course is a wave of this shape (possibly shifted). Learn the vocabulary once and it will never change.</p>
+
+{{fig:l1_sine_anatomy|<b>One cycle of a sine wave.</b> The wave swings between $+V_m$ and $-V_m$; the time for one complete repeat is the period $T$.}}
+
+<div class="tablewrap"><table class="t">
+<tr><th>Term</th><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>Instantaneous value</td><td>$v(t)$, $i(t)$</td><td>Value at one particular moment (lower-case letters)</td><td>V, A</td></tr>
+<tr><td>Peak amplitude</td><td>$V_m$, $I_m$</td><td>Largest value measured from zero</td><td>V, A</td></tr>
+<tr><td>Peak-to-peak</td><td>$V_{pp}$</td><td>Top to bottom $=2V_m$</td><td>V</td></tr>
+<tr><td>Period</td><td>$T$</td><td>Time for one complete cycle</td><td>s</td></tr>
+<tr><td>Frequency</td><td>$f=1/T$</td><td>Cycles per second</td><td>Hz</td></tr>
+<tr><td>Angular frequency</td><td>$\omega=2\pi f$</td><td>Radians per second: how fast the "phasor arrow" spins</td><td>rad/s</td></tr>
+<tr><td>Phase angle</td><td>$\theta$ or $\phi$</td><td>Where in the cycle the wave is at $t=0$</td><td>° or rad</td></tr>
+</table></div>
+
+<div class="formula"><span class="ft">General sinusoid</span>
+$$v(t)=V_m\sin(\omega t+\theta),\qquad \omega=2\pi f=\frac{2\pi}{T},\qquad f=\frac1T$$
+</div>
+
+<div class="callout warn"><span class="ct">Common mistake: degrees vs radians</span>
+<p>In $\sin(\omega t+\theta)$ the product $\omega t$ is in <b>radians</b>, but we often write $\theta$ in degrees. Before evaluating on a calculator, make sure both parts use the same unit. At 50 Hz, $t=1$ ms means $\omega t=0.314$ rad $=18^\circ$, <i>not</i> $314^\circ$.</p></div>
+
+<div class="widget" data-w="l1-sine" data-title="Sine explorer" data-desc="Change the amplitude, frequency and phase. The faint grey wave is the reference $\sin\omega t$ so you can see leading and lagging."></div>
+
+<div class="example"><div class="eh"><b>Worked example</b><span>mains voltage</span></div><div class="eb">
+<p><b>Problem.</b> A 220 V (RMS), 50 Hz supply: find $T$, $\omega$, the peak voltage, and the first time $v$ reaches 100 V.</p>
+<ol class="steps">
+<li>$T=1/f=1/50=20$ ms. $\omega=2\pi(50)=314.16$ rad/s.</li>
+<li>Peak: $V_m=\sqrt2\times220=311.1$ V (we show $V_{rms}=V_m/\sqrt2$ in section 4).</li>
+<li>Solve $311.1\sin(\omega t)=100$: $\sin\omega t=0.3214\Rightarrow\omega t=0.3272$ rad $(18.75^\circ)$.</li>
+<li>$t=0.3272/314.16=1.04$ ms.</li>
+</ol>
+<div class="answer">$T=20$ ms, $\omega=314.2$ rad/s, $V_m=311$ V, and $v=100$ V at $t\approx1.04$ ms.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-phase">
+<h2><span class="n">3</span>Phase: who is ahead?</h2>
+<p>Two waves of the <b>same frequency</b> can be shifted relative to one another. That shift is the <b>phase difference</b>, and it matters enormously: in Lecture 2 you will see that the phase between voltage and current is what distinguishes a resistor from an inductor from a capacitor.</p>
+
+{{fig:l1_leadlag|<b>Lead and lag.</b> The wave whose peak (or zero crossing) comes <i>earlier</i> is the one that <b>leads</b>. Here both waves have the same shape; the cyan one is simply shifted by 60° either way.}}
+
+<div class="callout intuition"><span class="ct">Runners on a track</span>
+<p>Two runners go round the same circular track at the same speed. If runner A is 60° ahead of runner B, A "leads". When you freeze the race and look at the angle each is at, A has the bigger angle. In $\sin(\omega t+\theta)$ a <b>bigger $+\theta$ means the wave leads</b> (it started earlier).</p></div>
+
+<h3>3.1 Sine and cosine are the same wave</h3>
+{{fig:l1_sincos|<b>cos ωt = sin(ωt + 90°).</b> The cosine reaches its peak a quarter-cycle before the sine. Cos leads sin by 90°.}}
+<div class="formula"><span class="ft">Conversions to memorise</span>
+$$\cos\omega t=\sin(\omega t+90^\circ)\qquad \sin\omega t=\cos(\omega t-90^\circ)\qquad -\sin\omega t=\sin(\omega t\pm180^\circ)$$
+</div>
+
+<h3>3.2 The recipe for comparing two waves</h3>
+<div class="flow">
+<div class="st start">Given two sinusoids</div><div class="ar"></div>
+<div class="st"><b>1.</b> Same frequency? (if not, "phase difference" has no meaning)</div><div class="ar"></div>
+<div class="st"><b>2.</b> Rewrite both as <b>sin</b> (or both as <b>cos</b>)</div><div class="ar"></div>
+<div class="st"><b>3.</b> Make both amplitudes <b>positive</b> (a minus sign = ±180°)</div><div class="ar"></div>
+<div class="st"><b>4.</b> Subtract the angles: $\phi=\theta_1-\theta_2$</div><div class="ar"></div>
+<div class="st end">$\phi>0$ → wave 1 leads wave 2 by $\phi$ &nbsp;|&nbsp; $\phi<0$ → it lags</div>
+</div>
+
+<div class="example"><div class="eh"><b>Worked examples</b><span>same type as the slides (Boylestad Ex. 13.12)</span></div><div class="eb">
+<p><b>Problem.</b> State the phase relationship of each pair.</p>
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>Waves</th><th>Rewrite both as positive sines</th><th>Result</th></tr>
+<tr><td>(a)</td><td>$v=10\sin(\omega t+20^\circ)$<br>$i=4\sin(\omega t+65^\circ)$</td><td>already in the right form</td><td>$i$ leads $v$ by $65-20=\mathbf{45^\circ}$</td></tr>
+<tr><td>(b)</td><td>$v=12\sin(\omega t-30^\circ)$<br>$i=3\sin(\omega t-100^\circ)$</td><td>already in the right form</td><td>$v$ leads $i$ by $-30-(-100)=\mathbf{70^\circ}$</td></tr>
+<tr><td>(c)</td><td>$v=5\sin(\omega t+10^\circ)$<br>$i=2\cos(\omega t+10^\circ)$</td><td>$i=2\sin(\omega t+10^\circ+90^\circ)=2\sin(\omega t+100^\circ)$</td><td>$i$ leads $v$ by $\mathbf{90^\circ}$</td></tr>
+<tr><td>(d)</td><td>$v=8\sin\omega t$<br>$i=-3\sin(\omega t+40^\circ)$</td><td>$i=3\sin(\omega t+40^\circ-180^\circ)=3\sin(\omega t-140^\circ)$</td><td>$v$ leads $i$ by $\mathbf{140^\circ}$ (equivalently $i$ lags $v$ by $140^\circ$)</td></tr>
+<tr><td>(e)</td><td>$v=6\cos(\omega t-20^\circ)$<br>$i=2\sin(\omega t-50^\circ)$</td><td>$v=6\sin(\omega t-20^\circ+90^\circ)=6\sin(\omega t+70^\circ)$</td><td>$v$ leads $i$ by $70-(-50)=\mathbf{120^\circ}$</td></tr>
+</table></div>
+</div></div>
+
+<div class="callout exam"><span class="ct">Slide check</span>
+<p>The teacher's Example 13.12 has exactly this form (five pairs, with cosines and minus signs mixed in). Practise the recipe until you never skip step 3: the negative-amplitude case (d) is where most marks are lost.</p></div>
+
+<div class="callout warn"><span class="ct">Common mistakes</span>
+<ul>
+<li>Comparing a sine with a cosine <i>without converting</i>: they already differ by 90°.</li>
+<li>Saying "lags by 220°". Choose the smallest angle: $-140^\circ$ and $+220^\circ$ are the same wave, so report ±180° at most.</li>
+<li>Talking about phase between waves of <b>different frequencies</b>: the gap keeps changing, so there is no single answer.</li>
+</ul></div>
+</section>
+
+<section class="sec" id="s-avgrms">
+<h2><span class="n">4</span>How big is a wave that keeps changing? Average and RMS</h2>
+<p>Peak value is easy to read but it only happens for an instant. Two more useful "sizes" exist.</p>
+
+<h3>4.1 Average value</h3>
+<p>Average = (area under the curve) ÷ (length of the base). Over a <b>full</b> cycle a sine wave has equal area above and below zero, so its average is <b>zero</b>, a useless number for judging "how much electricity". So for symmetrical waves we average over a <b>half cycle</b> instead:</p>
+$$V_{avg}=\frac1\pi\int_0^\pi V_m\sin\theta\,d\theta=\frac{V_m}{\pi}\big[-\cos\theta\big]_0^\pi=\frac{2V_m}{\pi}=0.637\,V_m$$
+<p>This is what a moving-coil (permanent-magnet) meter reads on a rectified waveform: it responds to the <i>mean</i> current.</p>
+
+<h3>4.2 RMS (effective) value: the one that matters</h3>
+<div class="callout intuition"><span class="ct">The heating definition</span>
+<p>Pass a DC current $I$ through a resistor and it heats at $I^2R$. Pass AC through the same resistor and the heat rate wobbles up and down; its <b>average</b> is (mean of $i^2$)$\times R$. The <b>RMS value</b> is the DC current that gives exactly the <b>same average heating</b>. That is why mains is quoted as "220 V": a 220 V <i>DC</i> source would heat your kettle just the same.</p></div>
+
+{{fig:l1_heat|<b>Why RMS?</b> Same resistor, same heat: that is the definition of the effective (RMS) value.}}
+
+<p>The name is the recipe, read <b>backwards</b>: <span class="gold">S</span>quare the waveform → take the <span class="gold">M</span>ean → take the square <span class="gold">R</span>oot.</p>
+$$V_{rms}=\sqrt{\frac1T\int_0^T v^2\,dt}=\sqrt{\frac1{2\pi}\int_0^{2\pi}V_m^2\sin^2\theta\,d\theta}$$
+<p>Use $\sin^2\theta=\tfrac12(1-\cos2\theta)$. The $\cos2\theta$ term averages to zero over a full cycle, leaving only the constant $\tfrac12$:</p>
+$$V_{rms}=\sqrt{\frac{V_m^2}{2}}=\frac{V_m}{\sqrt2}=0.707\,V_m$$
+
+<div class="widget" data-w="l1-rms" data-title="Average, RMS and form factor: pick a waveform" data-desc="The top plot is $v(t)$; the bottom plot is $v^2$. The RMS is the square root of the <i>mean</i> of the bottom curve. Switch waveforms and see how the numbers change."></div>
+
+<h3>4.3 Cheat table for common shapes</h3>
+{{fig:l1_waveforms|<b>Average, RMS and form factor</b> of the standard waveforms (all with peak $V_m$). Form factor $=V_{rms}/V_{avg}$ is $1.11$ for a sine; the teacher uses $1.11$, $1.155$ and $1.0$.}}
+
+<h3>4.4 Symmetrical and unsymmetrical waves</h3>
+<p>A wave is <b>symmetrical</b> if its positive and negative half-cycles are identical in shape (sine, square, triangle). For these, a half-cycle is enough for the average and RMS. An <b>unsymmetrical</b> wave (e.g. a half-wave rectified sine, or a wave with a DC offset) must be averaged over the <b>whole period</b>. Always integrate over one complete period when in doubt.</p>
+
+<div class="example"><div class="eh"><b>Worked example</b><span>two kinds of ammeter (from the slides)</span></div><div class="eb">
+<p><b>Problem.</b> A 20 Ω resistor is driven by $v(t)=120+100\sin\omega t$ V (a DC battery and an AC source in series). A moving-coil ammeter A₁ and a moving-iron ammeter A₂ are in the circuit. What do they read?</p>
+<ol class="steps">
+<li>Current: $i=v/R=6+5\sin\omega t$ A.</li>
+<li><b>Moving-coil</b> meters respond to the <i>mean</i> value. The sine part averages to 0, so $A_1=6$ A.</li>
+<li><b>Moving-iron</b> meters respond to the RMS (heating) value. Square it: $i^2=36+60\sin\omega t+25\sin^2\omega t$. Mean of each term: $36+0+12.5=48.5$.</li>
+<li>$A_2=\sqrt{48.5}=6.96$ A. (General rule: $I_{rms}^2=I_{dc}^2+I_{ac,rms}^2$, since the cross-term averages to zero.)</li>
+</ol>
+<div class="answer">$A_1=6$ A, $A_2\approx6.96$ A.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-phasor">
+<h2><span class="n">5</span>Phasors: one arrow instead of a wave</h2>
+
+<h3>5.1 The problem we're solving</h3>
+<p>Suppose a sinusoidal source drives a circuit. To find the current we would have to solve differential equations (an inductor gives $v=L\,di/dt$, a capacitor $i=C\,dv/dt$). Every time you differentiate a sine you get a cosine; add a few components and the algebra becomes a swamp of trig identities.</p>
+<div class="callout key"><span class="ct">The magic fact</span>
+<p>In a <b>linear circuit driven by a sinusoid</b>, every voltage and current in steady state is also a sinusoid <b>of the same frequency</b>. Only two things can differ from one wave to another: the <b>amplitude</b> and the <b>phase</b>. So we can describe each wave by just those two numbers, and the frequency is remembered separately. That pair of numbers is a <b>phasor</b>.</p></div>
+
+<h3>5.2 A wave is the shadow of a spinning arrow</h3>
+<p>Take an arrow of length $V_m$, spinning counter-clockwise at $\omega$ rad/s. Its <b>vertical shadow</b> (projection on the vertical axis) is $V_m\sin(\omega t+\theta)$. A <b>phasor</b> is the snapshot of that arrow at $t=0$: length $V_m$ (or the RMS value), angle $\theta$. Because every wave in the circuit spins at the same $\omega$, the arrows keep their relative angles, so we can freeze the picture.</p>
+
+<div class="widget" data-w="l1-phasor" data-title="Phasors: spinning arrows and their shadows" data-desc="Two sources of the same frequency. Each wave is the shadow of a spinning arrow. The <b class='cp'>pink arrow V₁+V₂</b> (tip-to-tail sum) casts the shadow of the <i>sum of the two waves</i>. Adding arrows is much easier than adding trig functions."></div>
+
+<h3>5.3 The mathematics in four lines</h3>
+<p>Euler's formula: $e^{j\varphi}=\cos\varphi+j\sin\varphi$. So a cosine is the real part of a rotating complex number:</p>
+$$v(t)=V_m\cos(\omega t+\varphi)=\mathrm{Re}\big\{V_m e^{j\varphi}\,e^{j\omega t}\big\}$$
+<p>The factor $e^{j\omega t}$ is identical for every quantity, so we drop it and keep $\mathbf V=V_m e^{j\varphi}=V_m\angle\varphi$: the <b>phasor</b>. And the real payoff:</p>
+<div class="formula"><span class="ft">Calculus becomes multiplication</span>
+$$\frac{d}{dt}\;\longleftrightarrow\;\times\, j\omega\qquad\qquad \int dt\;\longleftrightarrow\;\div\, j\omega$$
+</div>
+<p>That is the whole reason phasors exist. An inductor's $v=L\,di/dt$ becomes $\mathbf V=j\omega L\,\mathbf I$: just like Ohm's law with a complex "resistance". Lecture 2 builds on this.</p>
+
+<h3>5.4 The transformation, step by step</h3>
+<div class="hflow">
+<div class="st"><b>Time domain</b>$v(t)=V_m\cos(\omega t+\varphi)$: waves, calculus</div>
+<div class="st"><b>Phasor domain</b>$\mathbf V=V_m\angle\varphi$: complex numbers, algebra only</div>
+<div class="st"><b>Solve</b>Ohm's law, KVL, KCL, dividers: all work with complex numbers</div>
+<div class="st"><b>Back to time</b>$\mathbf I=I_m\angle\theta\Rightarrow i(t)=I_m\cos(\omega t+\theta)$</div>
+</div>
+
+<div class="callout warn"><span class="ct">Sine or cosine reference? Be consistent.</span>
+<p>The two textbooks used in your course differ: <b>Sadiku</b> defines the phasor from a <b>cosine</b>, <b>Boylestad</b> from a <b>sine</b>. Both are fine as long as you use one convention for a whole problem. Converting between them just shifts every angle by 90°:</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Time-domain wave</th><th>Cosine reference (Sadiku)</th><th>Sine reference (Boylestad)</th></tr>
+<tr><td>$A\cos(\omega t+\varphi)$</td><td>$A\angle\varphi$</td><td>$A\angle(\varphi+90^\circ)$</td></tr>
+<tr><td>$A\sin(\omega t+\varphi)$</td><td>$A\angle(\varphi-90^\circ)$</td><td>$A\angle\varphi$</td></tr>
+</table></div>
+<p class="note">Boylestad also writes phasors with the <b>RMS</b> value ($0.707V_m$) so that power formulas come out directly. The teacher's phasor diagrams use RMS values too. Circuit solving is unaffected as long as you never mix peak and RMS in one equation.</p></div>
+
+<h3>5.5 Adding phasors = adding arrows</h3>
+{{fig:l1_phasor_add|<b>Adding $8\sin\omega t$ and $6\sin(\omega t+90^\circ)$.</b> Place the arrows tip-to-tail; the result is the diagonal. The 3-4-5 triangle gives a clean $10\angle36.87^\circ$.}}
+
+<div class="example"><div class="eh"><b>Worked example</b><span>adding two currents (same idea as the slide examples)</span></div><div class="eb">
+<p><b>Problem.</b> $i_1=8\sin\omega t$ A and $i_2=6\sin(\omega t+90^\circ)$ A flow into a junction. Find $i_1+i_2$ using phasors (sine reference).</p>
+<ol class="steps">
+<li>Phasors: $\mathbf I_1=8\angle0^\circ=8+j0$, $\mathbf I_2=6\angle90^\circ=0+j6$.</li>
+<li>Add in rectangular form: $\mathbf I=8+j6$.</li>
+<li>Convert to polar: $|I|=\sqrt{8^2+6^2}=10$, $\theta=\tan^{-1}(6/8)=36.87^\circ$.</li>
+<li>Back to time: $i=10\sin(\omega t+36.87^\circ)$ A.</li>
+</ol>
+<div class="answer">$i_1+i_2=10\sin(\omega t+36.87^\circ)$ A. &nbsp;Note: $10\neq8+6$. Peaks of waves that are out of phase do <i>not</i> add.</div>
+<p class="note">For subtraction ($i_1-i_2$) the method is identical: $8-j6=10\angle-36.87^\circ$.</p>
+</div></div>
+</section>
+
+<section class="sec" id="s-complex">
+<h2><span class="n">6</span>Complex numbers: the 10-minute survival kit</h2>
+
+<h3>6.1 Three ways to write the same number</h3>
+{{fig:l1_argand|<b>A complex number is a point (or an arrow) on a plane.</b> The horizontal axis is real, the vertical axis is imaginary (multiplied by $j=\sqrt{-1}$).}}
+<div class="tablewrap"><table class="t">
+<tr><th>Form</th><th>Written</th><th>Best for</th></tr>
+<tr><td>Rectangular</td><td>$z=x+jy$</td><td><b>adding and subtracting</b></td></tr>
+<tr><td>Polar</td><td>$z=r\angle\theta$</td><td><b>multiplying and dividing</b></td></tr>
+<tr><td>Exponential</td><td>$z=re^{j\theta}$</td><td>derivations (it is the polar form in disguise)</td></tr>
+</table></div>
+
+<h3>6.2 The operator j</h3>
+{{fig:l1_jpowers|<b>Multiplying by $j$ is a quarter-turn.</b> This is why an inductor ($j\omega L$) pushes the voltage 90° ahead of the current.}}
+
+<div class="widget" data-w="l1-argand" data-title="Complex-plane playground" data-desc="Click or drag anywhere on the plane to place $z$. Then press the buttons to see what each operation does geometrically."></div>
+
+<h3>6.3 Arithmetic rules</h3>
+<div class="formula"><span class="ft">Operations</span>
+$$(a+jb)\pm(c+jd)=(a\pm c)+j(b\pm d)$$
+$$r_1\angle\theta_1\cdot r_2\angle\theta_2=r_1r_2\angle(\theta_1+\theta_2)\qquad \frac{r_1\angle\theta_1}{r_2\angle\theta_2}=\frac{r_1}{r_2}\angle(\theta_1-\theta_2)$$
+$$z^*=x-jy=r\angle-\theta\qquad \frac1z=\frac1r\angle-\theta\qquad zz^*=r^2\ (\text{always real})$$
+</div>
+
+<div class="callout warn"><span class="ct">The quadrant trap</span>
+<p>$\tan^{-1}(y/x)$ only returns angles between −90° and +90°, so the calculator cannot tell $3+j4$ from $-3-j4$. <b>Sketch the point first</b>, then fix the angle:</p>
+<ul>
+<li>$3-j4=5\angle-53.13^\circ$ (4th quadrant)</li>
+<li>$-3+j4=5\angle126.87^\circ$ (2nd quadrant: $180^\circ-53.13^\circ$)</li>
+<li>$-3-j4=5\angle-126.87^\circ$ (3rd quadrant: $-180^\circ+53.13^\circ$)</li>
+</ul>
+<p>Most scientific calculators have a <b>Pol(</b> and <b>Rec(</b> function (or <b>atan2</b>) that handles quadrants for you. Find yours now, before the exam.</p></div>
+
+<div class="widget" data-w="l1-ccalc" data-title="Complex calculator (check your homework)" data-desc="Enter two complex numbers in rectangular form and choose an operation. The answer is shown in both rectangular and polar form."></div>
+
+<div class="example"><div class="eh"><b>Worked example</b><span>all four operations</span></div><div class="eb">
+<p><b>Problem.</b> Let $z_1=6+j8$ and $z_2=3-j4$. Find $z_1+z_2$, $z_1z_2$ and $z_1/z_2$.</p>
+<ol class="steps">
+<li>Polar forms: $z_1=\sqrt{36+64}\angle\tan^{-1}(8/6)=10\angle53.13^\circ$; $z_2=5\angle-53.13^\circ$.</li>
+<li>Sum (use rectangular): $(6+3)+j(8-4)=9+j4=9.85\angle23.96^\circ$.</li>
+<li>Product (use polar): $10\times5\angle(53.13^\circ-53.13^\circ)=50\angle0^\circ=50$.</li>
+<li>Quotient (use polar): $10/5\angle(53.13^\circ+53.13^\circ)=2\angle106.26^\circ$.</li>
+</ol>
+<div class="answer">$z_1+z_2=9+j4$ &nbsp;·&nbsp; $z_1z_2=50$ &nbsp;·&nbsp; $z_1/z_2=2\angle106.26^\circ$</div>
+</div></div>
+
+<details class="solution"><summary>Practice: convert between time domain and phasors (try first, then open)</summary>
+<div class="dbody">
+<p>Use the <b>cosine</b> reference: (a) $v=40\cos(\omega t-35^\circ)$ V; (b) $i=-6\sin(\omega t+20^\circ)$ A; (c) $\mathbf V=25\angle-60^\circ$ V at $\omega=100$ rad/s; (d) $\mathbf I=3-j4$ A at $\omega=100$ rad/s.</p>
+<ol>
+<li>(a) is already a cosine: $\mathbf V=40\angle-35^\circ$ V.</li>
+<li>(b) $-\sin x=\cos(x+90^\circ)$, so $i=6\cos(\omega t+110^\circ)$: $\mathbf I=6\angle110^\circ$ A.</li>
+<li>(c) $v(t)=25\cos(100t-60^\circ)$ V.</li>
+<li>(d) $3-j4=5\angle-53.13^\circ$, so $i(t)=5\cos(100t-53.13^\circ)$ A.</li>
+</ol>
+</div></details>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">7</span>Recap and self-check</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Idea</th><th>Formula / rule</th></tr>
+<tr><td>Generated EMF</td><td>$e=NBA\omega\sin\omega t$, $E_m=2\pi fN\Phi_m$</td></tr>
+<tr><td>Frequency of a generator</td><td>$f=pn=PN_{rpm}/120$</td></tr>
+<tr><td>Sinusoid</td><td>$v=V_m\sin(\omega t+\theta)$, $\omega=2\pi f$, $T=1/f$</td></tr>
+<tr><td>Sine ↔ cosine</td><td>$\cos\omega t=\sin(\omega t+90^\circ)$</td></tr>
+<tr><td>Average (half-cycle sine)</td><td>$2V_m/\pi=0.637V_m$</td></tr>
+<tr><td>RMS (sine)</td><td>$V_m/\sqrt2=0.707V_m$; form factor $=1.11$</td></tr>
+<tr><td>Phasor</td><td>$V_m\cos(\omega t+\varphi)\leftrightarrow V_m\angle\varphi$ ; $d/dt\leftrightarrow j\omega$</td></tr>
+<tr><td>Complex arithmetic</td><td>add in rectangular, multiply/divide in polar, $j$ = +90°</td></tr>
+</table></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="b"><div class="qq">1. A 4-pole alternator turns at 1500 rpm. The frequency is…</div>
+<div class="opts"><button data-k="a">25 Hz</button><button data-k="b">50 Hz</button><button data-k="c">100 Hz</button><button data-k="d">1500 Hz</button></div>
+<div class="exp">$f=PN/120=4\times1500/120=50$ Hz.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">2. $v=100\sin(314t+30^\circ)$ V. Which statement is true?</div>
+<div class="opts"><button data-k="a">Peak-to-peak is 100 V</button><button data-k="b">Frequency is 314 Hz</button><button data-k="c">f ≈ 50 Hz and v leads $100\sin314t$ by 30°</button><button data-k="d">RMS value is 100 V</button></div>
+<div class="exp">$\omega=314$ rad/s gives $f=314/2\pi\approx50$ Hz. A $+30^\circ$ angle means it leads. Peak-to-peak is 200 V and RMS is 70.7 V.</div></div>
+
+<div class="quiz" data-ans="d"><div class="qq">3. $v=5\sin\omega t$ and $i=-3\sin\omega t$. Their phase difference is…</div>
+<div class="opts"><button data-k="a">0°</button><button data-k="b">90°</button><button data-k="c">270°</button><button data-k="d">180° (opposite phase)</button></div>
+<div class="exp">The minus sign flips the wave: $-\sin\omega t=\sin(\omega t\pm180^\circ)$.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">4. The RMS value of a half-wave rectified sine of peak 10 V is…</div>
+<div class="opts"><button data-k="a">7.07 V</button><button data-k="b">5 V</button><button data-k="c">3.18 V</button><button data-k="d">6.37 V</button></div>
+<div class="exp">Squaring keeps only the positive half, so the mean-square is half of a full sine's: $V_{rms}=V_m/2=5$ V. (3.18 V is its <i>average</i>; 7.07 V would be a full sine or full-wave rectified wave.)</div></div>
+
+<div class="quiz" data-ans="a"><div class="qq">5. $5\angle90^\circ$ in rectangular form is…</div>
+<div class="opts"><button data-k="a">$j5$</button><button data-k="b">$5$</button><button data-k="c">$-j5$</button><button data-k="d">$-5$</button></div>
+<div class="exp">$5\cos90^\circ+j5\sin90^\circ=0+j5$.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">6. You may use phasors to analyse a circuit when…</div>
+<div class="opts"><button data-k="a">the sources are DC</button><button data-k="b">the sources have different frequencies and you add the phasors</button><button data-k="c">the circuit is linear and every source has the same frequency</button><button data-k="d">only resistors are present</button></div>
+<div class="exp">Phasors rely on linearity and a single common frequency $\omega$. (For several frequencies you solve each separately and superpose in the time domain: Lecture 4.)</div></div>
+</div>
+</section>
