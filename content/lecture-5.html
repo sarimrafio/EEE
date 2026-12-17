@@ -1,0 +1,288 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">A transformer changes an <b>ac voltage</b> from one level to another with no moving parts, using only two coils and a shared magnetic flux. It is the reason the whole world can generate power at a few kV, send it over hundreds of kilometres at hundreds of kV, and use it safely at 230 V.</p>
+
+<div class="hflow">
+<div class="st"><b>1 · Mutual inductance</b>Current in coil 1 makes flux that threads coil 2 and induces a voltage there.</div>
+<div class="st"><b>2 · Ideal transformer</b>Voltage scales with turns, current with the inverse, power is unchanged.</div>
+<div class="st"><b>3 · Impedance reflection</b>A load on one side looks like $a^2$ times larger on the other: matching.</div>
+<div class="st"><b>4 · Practical transformer</b>Magnetising current, core loss, winding resistance and leakage.</div>
+<div class="st"><b>5 · Loading and efficiency</b>Voltage regulation, losses and the efficiency curve.</div>
+</div>
+
+<div class="callout intuition"><span class="ct">Why step the voltage UP for transmission?</span>
+<p>Power is $P=VI$. To deliver $10$ MW through a line of total resistance $5\ \Omega$:</p>
+<div class="tablewrap"><table class="t"><tr><th>Line voltage</th><th>Line current</th><th>Loss in the line $I^2R$</th></tr>
+<tr><td>10 kV</td><td>1000 A</td><td>5 MW (half of everything is wasted!)</td></tr>
+<tr><td>100 kV</td><td>100 A</td><td>50 kW (0.5 %)</td></tr></table></div>
+<p>Ten times the voltage means a tenth of the current and a <b>hundredth</b> of the loss. A transformer is the only simple device that can raise the voltage at the power station and lower it again at your street.</p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Boylestad Ch. 23 (Transformers): mutual inductance, the iron-core transformer, the equivalent circuit, and the loaded transformer. Handouts 6 and 7 in your course reading.</p></div>
+</section>
+
+<section class="sec" id="s-mutual">
+<h2><span class="n">1</span>Mutual inductance: how a transformer works</h2>
+<p>Put two coils close together. A changing current in the first creates a changing flux; part of that flux passes through the second coil and, by Faraday's law, <b>induces a voltage in it</b>. This coupling is called <b>mutual inductance</b>. A transformer makes the coupling strong by winding both coils on the same iron core, so nearly all the flux links both.</p>
+
+{{fig:l5_mutual|<b>Two coils, one core.</b> The coil connected to the source is the <b>primary</b>; the coil connected to the load is the <b>secondary</b>.}}
+
+<div class="formula"><span class="ft">Faraday's law for a coil of N turns</span>
+$$e=N\frac{d\Phi}{dt}\qquad(\text{volts, with }\Phi\text{ in webers})$$
+</div>
+<p>The same flux $\Phi$ goes through every turn of both coils. So the voltage induced in each coil is simply proportional to its <b>number of turns</b>. That single sentence is the whole principle of the transformer.</p>
+
+<div class="formula"><span class="ft">Mutual inductance and coupling coefficient</span>
+$$M=k\sqrt{L_1L_2},\qquad 0\le k\le1,\qquad e_2=M\frac{di_1}{dt}$$
+</div>
+<p>$k=1$ means every line of flux from coil 1 passes through coil 2 (a perfect iron-core transformer). An air-core pair of coils has a much smaller $k$.</p>
+
+<div class="example"><div class="eh"><b>Worked example 1</b><span>mutual inductance</span></div><div class="eb">
+<p><b>Problem.</b> Two coils have $L_1=0.5$ H and $L_2=2$ H and a coupling coefficient $k=0.6$. (a) Find $M$. (b) The current in coil 1 changes at $20$ A/s. Find the voltage induced in coil 2 and the self-induced voltage across coil 1.</p>
+<ol class="steps">
+<li>$M=k\sqrt{L_1L_2}=0.6\sqrt{0.5\times2}=0.6\sqrt1=0.6$ H.</li>
+<li>Induced in coil 2: $e_2=M\,\dfrac{di_1}{dt}=0.6\times20=12$ V.</li>
+<li>Across coil 1 itself: $e_1=L_1\dfrac{di_1}{dt}=0.5\times20=10$ V.</li>
+</ol>
+<div class="answer">$M=0.6$ H, $e_2=12$ V, $e_1=10$ V.</div>
+</div></div>
+
+<div class="callout warn"><span class="ct">Why only ac?</span>
+<p>A transformer works only when the flux is <b>changing</b>. Connect a battery to the primary and, once the current settles, $d\Phi/dt=0$, so the secondary voltage is zero. (Worse, with the primary resistance so small, a steady dc voltage would drive a huge current and burn the winding.)</p></div>
+</section>
+
+<section class="sec" id="s-ideal">
+<h2><span class="n">2</span>The ideal transformer</h2>
+<p>To understand the idea first, we imagine a transformer with four perfect properties:</p>
+<ul>
+<li>the windings have <b>zero resistance</b>;</li>
+<li><b>all</b> the flux stays in the core and links both coils (no leakage, $k=1$);</li>
+<li>the core has <b>no hysteresis or eddy-current loss</b>;</li>
+<li>the core permeability is so high that it needs <b>no magnetising current</b>.</li>
+</ul>
+<p>Because the <i>same</i> flux goes through both coils, the voltage per turn is the same on both sides: $V_p/N_p=V_s/N_s$. With no loss, the power going in equals the power coming out: $V_pI_p=V_sI_s$. Those two statements give everything else.</p>
+
+{{fig:l5_ideal|<b>The ideal transformer.</b> The dots show which ends have the same polarity at the same instant.}}
+
+<div class="formula"><span class="ft">Ideal transformer: three rules</span>
+$$\frac{V_s}{V_p}=\frac{N_s}{N_p}=\frac1a,\qquad \frac{I_s}{I_p}=\frac{N_p}{N_s}=a,\qquad V_pI_p=V_sI_s$$
+<p>where $a=N_p/N_s$ is the <b>turns ratio</b>.</p></div>
+
+<div class="three">
+<div class="box"><b>Step-up</b><p>$N_s\gt N_p$ ($a\lt1$). The secondary voltage is higher and its current is lower.</p></div>
+<div class="box"><b>Step-down</b><p>$N_s\lt N_p$ ($a\gt1$). The secondary voltage is lower and its current is higher.</p></div>
+<div class="box"><b>1 : 1 isolation</b><p>$a=1$. Nothing changes except that the two sides are no longer electrically connected.</p></div>
+</div>
+
+<div class="callout key"><span class="ct">The dot convention</span>
+<p>The two dots mark terminals that are <b>positive at the same instant</b>. If the primary current flows <i>into</i> the dotted terminal, the secondary current flows <i>out of</i> the dotted terminal. With the dots at the same end, $v_s$ is in phase with $v_p$; swap one dot and $v_s$ flips by 180°. (For power calculations the phase does not matter, but for connecting two transformers together it does.)</p></div>
+
+<div class="callout intuition"><span class="ct">The see-saw</span>
+<p>Voltage and current trade places like a see-saw whose pivot is the power. Multiply the voltage by 10 and the current must divide by 10, because $V\times I$ cannot change. A step-down transformer on a street lamp pole gives the house a large current at 230 V from a small current at 11 kV.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 2</b><span>ideal step-down</span></div><div class="eb">
+<p><b>Problem.</b> A $25$ kVA ideal transformer has a primary of $2400$ V and a secondary of $240$ V. Find the turns ratio and the rated primary and secondary currents.</p>
+<ol class="steps">
+<li>$a=\dfrac{N_p}{N_s}=\dfrac{V_p}{V_s}=\dfrac{2400}{240}=10$.</li>
+<li>$I_p=\dfrac{S}{V_p}=\dfrac{25\,000}{2400}=10.42$ A.</li>
+<li>$I_s=\dfrac{S}{V_s}=\dfrac{25\,000}{240}=104.2$ A. (Check: $I_s=aI_p=10\times10.42$ ✓.)</li>
+</ol>
+<div class="answer">$a=10$, $I_p=10.42$ A, $I_s=104.2$ A. The kVA rating, not kW, is how a transformer is specified, because its limit is voltage × current whatever the power factor.</div>
+</div></div>
+
+<div class="widget" data-w="l5-ideal" data-title="Try it: turns ratio, voltage and current" data-desc="Change the turns and the load. Watch the secondary voltage and current trade places while the power stays the same."></div>
+</section>
+
+<section class="sec" id="s-reflect">
+<h2><span class="n">3</span>Reflected impedance and matching</h2>
+<p>A source connected to a transformer does not feel the load directly: it only feels the <b>primary current</b> it must supply. Since $V_p=aV_s$ and $I_p=I_s/a$:</p>
+<div class="formula"><span class="ft">Reflected (referred) impedance</span>
+$$Z_{in}=\frac{V_p}{I_p}=\frac{aV_s}{I_s/a}=a^2\frac{V_s}{I_s}=\boxed{a^2Z_L},\qquad a=\frac{N_p}{N_s}$$
+</div>
+
+{{fig:l5_reflect|<b>Impedance reflection.</b> From the primary terminals, the transformer plus its load is indistinguishable from a single impedance $a^2Z_L$.}}
+
+<div class="callout intuition"><span class="ct">The transformer as a gearbox</span>
+<p>A gearbox lets a small, fast motor drive a heavy, slow load: it makes the load feel lighter to the motor. A transformer does the same electrically. A small impedance such as a loudspeaker feels, from the amplifier's side, like a much larger one. That is exactly what <b>Lecture 4's maximum-power theorem</b> asks for: a load equal to the source resistance.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 3</b><span>matching a speaker</span></div><div class="eb">
+<p><b>Problem.</b> An audio source has $E=40$ V and internal resistance $R_s=800\ \Omega$. It feeds an $8\ \Omega$ speaker. (a) Find the speaker power when it is connected directly. (b) Find the turns ratio that gives maximum power and the power then delivered.</p>
+<ol class="steps">
+<li>(a) Direct: $I=\dfrac{40}{800+8}=0.0495$ A, so $P=I^2R_L=0.0495^2\times8=\mathbf{19.6\ mW}$. Almost the whole voltage is lost across $R_s$.</li>
+<li>(b) For a match we need $a^2R_L=R_s$, so $a=\sqrt{\dfrac{R_s}{R_L}}=\sqrt{\dfrac{800}{8}}=\mathbf{10}$ (a 10 : 1 step-down).</li>
+<li>Now the source sees $a^2R_L=800\ \Omega$, so $I_p=\dfrac{40}{1600}=0.025$ A and $P=I_p^2\times800=\mathbf{0.5\ W}$.</li>
+</ol>
+<div class="answer">$a=10$. The speaker power rises from $19.6$ mW to $500$ mW, about $25.5$ times larger, with the same amplifier.</div>
+</div></div>
+
+<div class="widget" data-w="l5-match" data-title="Try it: choose the turns ratio" data-desc="Pick source and load resistances and slide the turns ratio. The peak is where the reflected load equals the source resistance."></div>
+</section>
+
+<section class="sec" id="s-practical">
+<h2><span class="n">4</span>The practical transformer</h2>
+<h3>4.1 How much flux? The EMF equation</h3>
+<p>Apply a sinusoidal voltage and the flux must also be a sinusoid, $\Phi=\Phi_m\sin\omega t$. Then $e=N\,d\Phi/dt=N\omega\Phi_m\cos\omega t$, whose rms value is $E=\dfrac{2\pi}{\sqrt2}fN\Phi_m$:</p>
+<div class="formula"><span class="ft">EMF equation</span>
+$$E_{rms}=4.44\,f\,N\,\Phi_m=4.44\,f\,N\,B_mA$$
+</div>
+<p>This says the peak flux is set only by the <b>supply voltage, frequency and number of turns</b>. It does <i>not</i> depend on the load. That is why the core losses of a transformer stay nearly constant from no load to full load.</p>
+
+<div class="example"><div class="eh"><b>Worked example 4</b><span>peak flux and flux density</span></div><div class="eb">
+<p><b>Problem.</b> A transformer has $N_1=200$ primary turns on a $230$ V, $50$ Hz supply. The core cross-section is $50\ \text{cm}^2$. (a) Find $\Phi_m$ and $B_m$. (b) How many secondary turns give $115$ V?</p>
+<ol class="steps">
+<li>$\Phi_m=\dfrac{E}{4.44fN}=\dfrac{230}{4.44\times50\times200}=5.18\times10^{-3}$ Wb $=5.18$ mWb.</li>
+<li>$B_m=\dfrac{\Phi_m}{A}=\dfrac{5.18\times10^{-3}}{50\times10^{-4}}=1.04$ T (a normal value for silicon steel).</li>
+<li>$N_2=N_1\dfrac{V_2}{V_1}=200\times\dfrac{115}{230}=100$ turns.</li>
+</ol>
+<div class="answer">$\Phi_m=5.18$ mWb, $B_m=1.04$ T, $N_2=100$ turns.</div>
+</div></div>
+
+<h3>4.2 No load: the magnetising current</h3>
+<p>Even with the secondary open, the primary draws a small current $I_0$. It has two jobs, so it has two parts:</p>
+<ul>
+<li>$I_m$, the <b>magnetising current</b>, that builds the flux $\Phi$. It is in phase with $\Phi$, hence <b>lags the voltage by 90°</b> (the primary is mostly an inductor).</li>
+<li>$I_c$, the <b>core-loss current</b>, that supplies the hysteresis and eddy-current losses. It is a real power current, <b>in phase with $V_1$</b>.</li>
+</ul>
+{{fig:l5_phasor_noload|<b>No-load phasor diagram.</b> $V_1$ is the reference; $E_1$ opposes it, and the flux lags it by 90°.}}
+
+<div class="formula"><span class="ft">No-load branch</span>
+$$I_c=I_0\cos\varphi_0,\quad I_m=I_0\sin\varphi_0,\qquad R_c=\frac{V_1}{I_c},\quad X_m=\frac{V_1}{I_m},\quad P_0=V_1I_0\cos\varphi_0$$
+</div>
+
+<div class="example"><div class="eh"><b>Worked example 5</b><span>no-load test</span></div><div class="eb">
+<p><b>Problem.</b> With the secondary open, a transformer on $230$ V draws $0.8$ A and $60$ W. Find the no-load power factor, $I_c$, $I_m$, $R_c$ and $X_m$.</p>
+<ol class="steps">
+<li>$\cos\varphi_0=\dfrac{P_0}{V_1I_0}=\dfrac{60}{230\times0.8}=0.326$ lagging, so $\sin\varphi_0=0.945$.</li>
+<li>$I_c=0.8\times0.326=0.261$ A and $I_m=0.8\times0.945=0.756$ A.</li>
+<li>$R_c=\dfrac{230}{0.261}=881.7\ \Omega$ and $X_m=\dfrac{230}{0.756}=304.1\ \Omega$.</li>
+</ol>
+<div class="answer">$\cos\varphi_0=0.326$ lagging, $I_c=0.261$ A, $I_m=0.756$ A, $R_c=881.7\ \Omega$, $X_m=304.1\ \Omega$. The no-load power factor is very poor: the transformer is mostly magnetising.</div>
+</div></div>
+
+<h3>4.3 The equivalent circuit</h3>
+<p>We build the circuit of a real transformer by starting from the ideal one and <b>adding every imperfection as a separate component</b>:</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Imperfection</th><th>Added as</th></tr>
+<tr><td>Winding wire has resistance (copper loss)</td><td>$R_p$ in series with the primary, $R_s$ with the secondary</td></tr>
+<tr><td>A little flux leaks and links only one coil</td><td>leakage reactance $X_p$, $X_s$ in series</td></tr>
+<tr><td>Core loss (hysteresis and eddy currents)</td><td>$R_c$ in parallel across the primary</td></tr>
+<tr><td>The core needs a magnetising current</td><td>$X_m$ in parallel across the primary</td></tr>
+</table></div>
+{{fig:l5_equiv_full|<b>Practical transformer.</b> Everything non-ideal is added around the ideal one.}}
+
+<p>Analysing a circuit with an ideal transformer in the middle is awkward. We <b>refer</b> the whole secondary side to the primary: multiply every secondary impedance by $a^2$, every secondary voltage by $a$, and divide every secondary current by $a$. The ideal transformer disappears.</p>
+<div class="formula"><span class="ft">Referred to the primary</span>
+$$R_e=R_p+a^2R_s,\qquad X_e=X_p+a^2X_s,\qquad Z_e=R_e+jX_e,\qquad V_2'=aV_2,\quad I_2'=\frac{I_2}a$$
+</div>
+{{fig:l5_equiv_ref|<b>Referred to the primary.</b> The shunt branch carries the no-load current, the series branch carries the load current.}}
+<div class="callout key"><span class="ct">Two-part picture to remember</span>
+<p>The <b>shunt branch</b> ($R_c\parallel X_m$) is fixed by the supply voltage and does not care about the load. The <b>series branch</b> ($R_e+jX_e$) carries the load current and its drop and loss grow with the load.</p></div>
+</section>
+
+<section class="sec" id="s-load">
+<h2><span class="n">5</span>Loading the transformer: voltage regulation</h2>
+<p>When current flows in the series impedance $R_e+jX_e$, it causes a voltage drop, so the secondary voltage is a little <b>lower</b> under load than at no load (for an inductive load). The fraction by which it falls is the <b>voltage regulation</b>:</p>
+<div class="formula"><span class="ft">Voltage regulation</span>
+$$\text{VR}=\frac{V_{2,\text{no load}}-V_{2,\text{full load}}}{V_{2,\text{full load}}}\times100\%=\frac{|V_1|-|V_2'|}{|V_2'|}\times100\%$$
+<p>(for a fixed $V_1$ the second form takes $V_2'$ as the rated full-load value.)</p></div>
+
+<p>We draw the phasors with the load voltage $V_2'$ as the reference. The load current $I$ lags it by $\varphi_2$ for an inductive load. Then walking from the load back to the source:</p>
+$$V_1=V_2'+I\,R_e+j\,I\,X_e$$
+<p>$IR_e$ points <b>along</b> the current, $IX_e$ is turned 90° ahead of it.</p>
+{{fig:l5_phasor_load|<b>Loaded transformer, referred to the primary.</b> The drops are exaggerated; in a real transformer they are only a few percent of $V_2'$.}}
+
+<div class="example"><div class="eh"><b>Worked example 6</b><span>regulation</span></div><div class="eb">
+<p><b>Problem.</b> The 2400 V / 240 V transformer of Example 2 has $R_p=2.5\ \Omega$, $X_p=5\ \Omega$, $R_s=0.015\ \Omega$, $X_s=0.03\ \Omega$. It carries a load current of $10$ A at $2400$ V (referred to the primary) with power factor $0.8$ lagging. Find $V_1$ and the regulation.</p>
+<ol class="steps">
+<li>Refer the secondary values: $a^2=100$, so $R_e=2.5+100(0.015)=4\ \Omega$ and $X_e=5+100(0.03)=8\ \Omega$.</li>
+<li>Primary-side load current $I=10$ A at $\varphi_2=\cos^{-1}0.8=36.87^\circ$ lagging: $\mathbf I=10\angle-36.87^\circ=8-j6$ A.</li>
+<li>$\mathbf V_1=2400+(8-j6)(4+j8)=2400+(32+j64-j24+48)=2480+j40$ V $=\mathbf{2480.3\angle0.92^\circ}$ V.</li>
+<li>$\text{VR}=\dfrac{2480.3-2400}{2400}=\mathbf{3.35\ \%}$.</li>
+</ol>
+<div class="answer">$V_1=2480$ V, regulation $=3.35$ %.</div>
+</div></div>
+
+<div class="widget" data-w="l5-load" data-title="Try it: regulation and efficiency of the 25 kVA transformer" data-desc="This transformer has R_e = 2.76 Ω and X_e = 6.91 Ω (about 300 W of copper loss and 3 % reactance at full load). Vary the load size and its power factor. A leading load can raise the secondary voltage, which is why regulation can be negative."></div>
+
+<div class="callout warn"><span class="ct">Which direction does the load angle go?</span>
+<p>Motors and most industrial loads are <b>inductive</b> (current lags), which makes regulation worse. A capacitive (leading) load makes $IX_e$ partly cancel the other drops, which may even push the secondary voltage <i>above</i> the no-load value.</p></div>
+</section>
+
+<section class="sec" id="s-loss">
+<h2><span class="n">6</span>Losses and efficiency</h2>
+<p>There are two kinds of loss, and they behave in opposite ways:</p>
+<div class="two">
+<div class="box"><b>Core (iron) loss $P_c$</b>
+<p>Hysteresis plus eddy currents. Set by the <b>supply voltage and frequency</b>, so it is <b>constant</b> from no load to full load.</p></div>
+<div class="box"><b>Copper loss $P_{cu}$</b>
+<p>$I^2R$ in the windings. Set by the <b>load current</b>, so it grows with the <b>square</b> of the load.</p></div>
+</div>
+{{fig:l5_core_losses|<b>Where core loss comes from.</b> The flux reverses 100 times a second (at 50 Hz). Re-magnetising the iron costs energy (hysteresis), and the changing flux drives currents around inside the iron (eddy currents). Thin <b>laminations</b>, insulated from each other, break the eddy loops.}}
+
+<div class="formula"><span class="ft">Efficiency at a fraction $x$ of full load</span>
+$$\eta=\frac{xS\cos\varphi}{xS\cos\varphi+P_c+x^2P_{cu}}\qquad
+\eta_{\max}\ \text{at}\ x=\sqrt{\frac{P_c}{P_{cu}}}\ (\text{when }P_c=x^2P_{cu})$$
+</div>
+<p>The loss $x^2P_{cu}$ is what you get from $I^2R$ when the current is $x$ times the rated one. The efficiency of a power transformer is excellent (typically $97$–$99$ %), and it peaks when the two losses are equal.</p>
+{{fig:l5_efficiency|<b>Efficiency against load.</b> A power-factor of 0.8 shifts the whole curve down, since the same losses now share a smaller output power.}}
+
+<div class="example"><div class="eh"><b>Worked example 7</b><span>efficiency and maximum efficiency</span></div><div class="eb">
+<p><b>Problem.</b> A $25$ kVA transformer has core loss $200$ W and full-load copper loss $300$ W. Find (a) $\eta$ at full load, unity power factor; (b) $\eta$ at half load, power factor $0.8$; (c) the load for maximum efficiency and the efficiency there at unity pf.</p>
+<ol class="steps">
+<li>(a) Output $25$ kW. $\eta=\dfrac{25\,000}{25\,000+200+300}=\mathbf{98.04\ \%}$.</li>
+<li>(b) $x=0.5$: output $=0.5\times25\,000\times0.8=10\,000$ W. Copper loss $=0.5^2\times300=75$ W. $\eta=\dfrac{10\,000}{10\,000+200+75}=\mathbf{97.32\ \%}$.</li>
+<li>(c) $x=\sqrt{200/300}=0.8165$, i.e. $20.41$ kVA. Both losses are $200$ W, so $\eta_{\max}=\dfrac{20\,412}{20\,412+400}=\mathbf{98.08\ \%}$.</li>
+</ol>
+<div class="answer">(a) 98.04 %, (b) 97.32 %, (c) maximum efficiency 98.08 % at 81.6 % of rated load.</div>
+</div></div>
+
+<div class="callout exam"><span class="ct">Common exam traps</span>
+<p>(1) Quoting the rating in watts: it is in <b>VA</b>. (2) Forgetting to refer secondary impedances with $a^2$, not $a$. (3) Using full-load copper loss at half load: it is a <b>quarter</b>, not a half. (4) Forgetting that core loss does not change with load.</p></div>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">7</span>Recap and quiz</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Topic</th><th>Key result</th></tr>
+<tr><td>Faraday</td><td>$e=N\,d\Phi/dt$; the same $\Phi$ links both coils</td></tr>
+<tr><td>Mutual inductance</td><td>$M=k\sqrt{L_1L_2}$, $e_2=M\,di_1/dt$</td></tr>
+<tr><td>Ideal transformer</td><td>$V_s/V_p=N_s/N_p$, $I_s/I_p=N_p/N_s$, power unchanged</td></tr>
+<tr><td>Impedance reflection</td><td>$Z_{in}=a^2Z_L$ with $a=N_p/N_s$</td></tr>
+<tr><td>EMF equation</td><td>$E=4.44fN\Phi_m$</td></tr>
+<tr><td>No load</td><td>$I_0=I_c+I_m$; $I_m$ lags $V_1$ by 90°</td></tr>
+<tr><td>Equivalent circuit</td><td>$R_e=R_p+a^2R_s$, $X_e=X_p+a^2X_s$, shunt $R_c\parallel X_m$</td></tr>
+<tr><td>Regulation</td><td>$V_1=V_2'+I(R_e+jX_e)$; worst for lagging loads</td></tr>
+<tr><td>Losses</td><td>core: constant; copper: $\propto I^2$; $\eta_{max}$ when equal</td></tr>
+</table></div>
+
+<div class="callout analogy"><span class="ct">Types of transformer, briefly</span>
+<p><b>Laminated silicon-steel core</b> for 50/60 Hz power (thin sheets cut eddy loss). <b>Ferrite core</b> for kHz–MHz electronics and phone chargers (ferrite is an insulator, so there are no eddy currents). <b>Air core</b> for radio-frequency circuits (low $k$, no core loss at all).</p></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="b"><div class="qq">1. A transformer with 500 turns on the primary and 100 on the secondary is connected to 230 V. The secondary voltage is…</div>
+<div class="opts"><button data-k="a">1150 V</button><button data-k="b">46 V</button><button data-k="c">115 V</button><button data-k="d">23 V</button></div>
+<div class="exp">$V_s=V_p\,N_s/N_p=230\times100/500=46$ V. Fewer secondary turns means a lower voltage.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">2. An ideal 2 : 1 step-down transformer ($a=2$) has a $10\ \Omega$ resistor on its secondary. The source sees…</div>
+<div class="opts"><button data-k="a">$5\ \Omega$</button><button data-k="b">$20\ \Omega$</button><button data-k="c">$40\ \Omega$</button><button data-k="d">$2.5\ \Omega$</button></div>
+<div class="exp">$Z_{in}=a^2Z_L=4\times10=40\ \Omega$. Impedance is multiplied by the <b>square</b> of the turns ratio.</div></div>
+
+<div class="quiz" data-ans="d"><div class="qq">3. Which statement about the core loss of a power transformer is correct?</div>
+<div class="opts"><button data-k="a">It grows as the square of the load current</button><button data-k="b">It is zero at no load</button><button data-k="c">It is caused by the resistance of the windings</button><button data-k="d">It stays nearly constant from no load to full load</button></div>
+<div class="exp">Core loss depends on the flux, which is fixed by the supply voltage and frequency (EMF equation), not by the load. The $I^2R$ winding loss is the copper loss.</div></div>
+
+<div class="quiz" data-ans="a"><div class="qq">4. A source of $200\ \Omega$ resistance feeds an $8\ \Omega$ load through a matching transformer. The turns ratio $N_p/N_s$ for maximum power is…</div>
+<div class="opts"><button data-k="a">5</button><button data-k="b">25</button><button data-k="c">0.2</button><button data-k="d">1.6</button></div>
+<div class="exp">$a^2R_L=R_s\Rightarrow a=\sqrt{200/8}=\sqrt{25}=5$.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">5. A transformer has a full-load copper loss of 400 W. The copper loss at half load is…</div>
+<div class="opts"><button data-k="a">200 W</button><button data-k="b">100 W</button><button data-k="c">50 W</button><button data-k="d">400 W</button></div>
+<div class="exp">Copper loss is $I^2R$. Half the current gives a quarter of the loss: $400/4=100$ W.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">6. The efficiency of a transformer is greatest when…</div>
+<div class="opts"><button data-k="a">it is running at no load</button><button data-k="b">the load power factor is zero</button><button data-k="c">the copper loss equals the core loss</button><button data-k="d">the winding resistance is largest</button></div>
+<div class="exp">Setting $d\eta/dx=0$ gives $x^2P_{cu}=P_c$: the load at which the variable (copper) loss equals the fixed (core) loss.</div></div>
+</div>
+</section>
