@@ -256,8 +256,78 @@ def phasor_add():
     f.text(550, 236, '→ 10 sin(ωt + 36.87°)', 's m')
     return f.svg('Adding two phasors')
 
+def _poly(ax, pts, cls='sv'):
+    d = 'M' + ' L'.join(f'{ax.X(x):.1f} {ax.Y(y):.1f}' for x, y in pts)
+    ax.f.path(d, cls)
+
+def h_pulses():
+    f = Fig(860, 520)
+    # (a) rectangular pulse train, period 1 (units of T)
+    def panel(x0, y0, title, ymin, ymax, xmax, draw, notes, ticks):
+        ax = Axes(f, x0 + 26, y0 + 34, 330, 110, 0, xmax, ymin, ymax)
+        ax.frame(xlabel='', ylabel='')
+        draw(ax)
+        for xv, lab in ticks:
+            f.text(ax.X(xv), ax.Y(ymin) + 16, lab, 's m')
+        f.text(x0 + 190, y0 + 16, title, 'l b ty')
+        for k, (t, c) in enumerate(notes):
+            f.text(x0 + 190, y0 + 176 + 17 * k, t, c)
+        return ax
+    def a(ax):
+        pts = [(0, 0), (0, 1), (.5, 1), (.5, 0), (1, 0), (1, 1), (1.5, 1), (1.5, 0), (2, 0), (2, 1), (2.5, 1), (2.5, 0), (3, 0)]
+        _poly(ax, pts)
+        ax.hline(.5, 'sg dash')
+        f.text(ax.X(3) - 4, ax.Y(.5) - 6, 'avg', 's tg', 'end')
+    def b(ax):
+        t = 2 / 3
+        pts = [(0, 0), (0, 1), (t, 1), (t, 0), (1, 0), (1, -1), (1 + t, -1), (1 + t, 0), (2, 0), (2, 1), (2 + t, 1), (2 + t, 0), (3, 0), (3, -1), (3 + t, -1), (3 + t, 0), (4, 0)]
+        _poly(ax, pts)
+    def c(ax):
+        N = 60
+        pts = [(0, 0)]
+        for k in range(0, 4):
+            x0 = k * PI
+            pts += [(x0 + PI / 2, 0), (x0 + PI / 2, 1)]
+            pts += [(x0 + PI / 2 + PI / 2 * i / N, math.sin(PI / 2 + PI / 2 * i / N)) for i in range(1, N + 1)]
+            pts += [(x0 + PI, 0)]
+        _poly(ax, pts)
+    def d(ax):
+        pts = [(0, 0), (1, 1), (2, 0), (3, 0), (4, 1), (5, 0), (6, 0), (7, 1)]
+        _poly(ax, pts)
+        ax.hline(1, 'sm dash')
+        f.text(ax.X(0) - 8, ax.Y(1) + 4, 'z', 's ty', 'end')
+    panel(20, 10, '12.4(a)  pulses, period T', -.15, 1.25, 3, a,
+          [('average = V/2', 's b tg'), ('RMS = V/√2 = 0.707 V', 's b tp')], [(0, '0'), (.5, 'T/2'), (1, 'T'), (1.5, '3T/2'), (2, '2T'), (2.5, '5T/2'), (3, '3T')])
+    panel(440, 10, '12.4(b)  ±V pulses, period 2T', -1.3, 1.3, 4, b,
+          [('full-cycle average = 0   (half-cycle average = 2V/3)', 's b tg'), ('RMS = V√(2/3) = 0.816 V', 's b tp')], [(0, '0'), (2 / 3, '2T/3'), (1, 'T'), (5 / 3, '5T/3'), (2, '2T'), (3, '3T'), (4, '4T')])
+    panel(20, 265, 'Extra practice  (Fig. 12.7c)  one quarter-sine per half-cycle', -.15, 1.25, 4 * PI, c,
+          [('average = Vₘ/π = 0.318 Vₘ', 's b tg'), ('RMS = Vₘ/2 = 0.500 Vₘ', 's b tp')], [(0, '0'), (PI, 'π'), (2 * PI, '2π'), (3 * PI, '3π'), (4 * PI, '4π')])
+    panel(440, 265, 'Extra practice  (Fig. 12.7d)  triangle pulses, period 3 s', -.15, 1.25, 7, d,
+          [('average = z/3 = 0.333 z', 's b tg'), ('RMS = z√2/3 = 0.471 z', 's b tp')], [(0, '0'), (1, '1'), (2, '2'), (3, '3'), (4, '4'), (5, '5'), (6, '6')])
+    return f.svg('Four waveforms from Handout 1 with their average and RMS values')
+
+def h_trap():
+    f = Fig(820, 330)
+    ax = Axes(f, 60, 40, 420, 210, 0, 8, -5.8, 5.8)
+    ax.frame(xlabel='', ylabel='')
+    pts = [(0, 0), (1, 5), (3, 5), (4, 0), (5, 0), (6, -5), (7, -5), (8, 0)]
+    _poly(ax, pts)
+    for xv in range(0, 9):
+        f.text(ax.X(xv), ax.Y(-5.8) + 16, str(xv), 's m')
+    f.text(ax.X(4), ax.Y(-5.8) + 34, 't (ms)', 's m')
+    for xv, yv, lab in [(1.25, 1.6, 'ramp up'), (2, 3.6, 'flat top'), (2.75, 1.6, 'ramp down')]:
+        f.text(ax.X(xv), ax.Y(yv), lab, 's ty')
+    f.text(ax.X(0) - 8, ax.Y(5) + 4, '5 V', 's m', 'end')
+    f.text(ax.X(2), ax.Y(5.8) - 6, 'positive half-cycle (4 ms): the only part we integrate', 's tg')
+    f.text(ax.X(6), ax.Y(2.4), 'negative half: mirror image', 's m')
+    for k, (t, c) in enumerate([('Area of the half-cycle', 'l b ty'), ('ramp up 2.5 + flat 10 + ramp down 2.5', 's'), ('= 15 V·ms → average = 15 ÷ 4 = 3.75 V', 's b tg'),
+                                ('Area of v²', 'l b ty'), ('ramps 8.33 + 8.33, flat 50', 's'), ('= 66.7 V²·ms → mean = 16.67 → RMS = 4.082 V', 's b tp')]):
+        f.text(650, 90 + 24 * k + (10 if k >= 3 else 0), t, c)
+    return f.svg('Trapezoidal voltage waveform with average and RMS')
+
 FIGS = {
     'l1_gen_end': gen_end, 'l1_sine_anatomy': sine_anatomy, 'l1_leadlag': lead_lag, 'l1_sincos': sincos,
     'l1_heat': heat, 'l1_waveforms': waveforms, 'l1_argand': argand, 'l1_jpowers': jpowers,
     'l1_poles': poles, 'l1_phasor_add': phasor_add,
+    'l1_h_pulses': h_pulses, 'l1_h_trap': h_trap,
 }

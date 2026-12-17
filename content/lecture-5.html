@@ -240,8 +240,149 @@ $$\eta=\frac{xS\cos\varphi}{xS\cos\varphi+P_c+x^2P_{cu}}\qquad
 <p>(1) Quoting the rating in watts: it is in <b>VA</b>. (2) Forgetting to refer secondary impedances with $a^2$, not $a$. (3) Using full-load copper loss at half load: it is a <b>quarter</b>, not a half. (4) Forgetting that core loss does not change with load.</p></div>
 </section>
 
+<section class="sec" id="s-hand">
+<h2><span class="n">7</span>From Handouts 6 and 7: extras and every problem solved</h2>
+<p class="lead">Handouts 6 (ideal transformer) and 7 (practical transformer) say the same things as sections 1 to 6, with a few extra ideas, a set of multiple-choice questions and some numerical problems. All of them are solved below, and every number was checked by computer.</p>
+
+<h3>7.1 What the handouts add</h3>
+<ul>
+<li><b>Why power systems need transformers.</b> A generator makes about 11 kV. To send a given power $P=VI$ over a long line, a higher voltage means a smaller current, and the heating loss in the line is $I^2r_{line}$. Stepping 11 kV up to 400 kV cuts the current by a factor $400/11\approx36$ and the line loss by $36^2\approx1300$. At the far end another transformer steps the voltage down to a safe level (pole-mounted units give 440 V line-to-line).</li>
+<li><b>The core does not choose the flux, the supply does.</b> $B_{max}=\dfrac{V}{4.44\,f\,A\,N}$ depends only on voltage, frequency, area and turns. The <i>core material</i> only decides how much current is needed to create that flux. To find the magnetising current of a given core: (1) compute $B_{max}$; (2) read $H_{max}$ off the material's B-H curve; (3) $I_{max}=H_{max}\,l/N$; (4) $I_m=I_{max}/\sqrt2$. A better material has a steeper B-H curve, a smaller $H_{max}$ and a smaller $I_m$; an "ideal" core ($\mu_r\to\infty$) needs no magnetising current at all.</li>
+<li><b>Why polarity marks work (Lenz's law).</b> When the primary's dot terminal is positive and rising, the secondary current must produce flux that <i>opposes</i> the primary flux. That forces the secondary's dot terminal to be positive too: if it were the other way, the secondary would reinforce the flux, which Lenz forbids. So the dot marks terminals that are positive at the same instant.</li>
+<li><b>Two ways to draw the phasor diagram.</b> Convention 1 draws $E_1$ opposite to $V_1$ (the induced voltage opposes the supply). Convention 2 draws $V_1$, $E_1$ and $E_2$ all pointing the same way because they rise and fall together, and you remember the power flow in your head. Pick <i>one</i>; the handout (like this site) uses convention 2, with the flux $\Phi$ lagging $E_1$ by $90^\circ$ and $I_m$ in phase with $\Phi$.</li>
+<li><b>Mmf balance is the reason the primary current grows with the load.</b> The net mmf must stay at $N_1I_m$ whatever the load, so the secondary's $N_2I_2$ is cancelled by an extra primary current $I_2'=I_2N_2/N_1=I_2/a$ (the "reflected" current).</li>
+<li><b>Rules for moving quantities between the sides</b> (turns ratio $a=N_1/N_2$):</li>
+</ul>
+<div class="tablewrap"><table class="t">
+<tr><th>Quantity</th><th>Secondary → primary</th><th>Primary → secondary</th></tr>
+<tr><td>Impedance</td><td>$Z_2'=a^2Z_2$</td><td>$Z_1'=Z_1/a^2$</td></tr>
+<tr><td>Voltage</td><td>$V_2'=aV_2$</td><td>$V_1'=V_1/a$</td></tr>
+<tr><td>Current</td><td>$I_2'=I_2/a$</td><td>$I_1'=aI_1$</td></tr>
+</table></div>
+<div class="callout key"><span class="ct">Catch your own slips</span>
+<p>Referred to the <b>LV side</b>, a current is <i>larger</i>, a voltage and an impedance are <i>smaller</i> than the same quantity referred to the HV side. If you get the opposite, you used $a$ where you needed $1/a$.</p></div>
+<ul>
+<li><b>Core loss and no-load current.</b> Core loss is practically constant from no load to full load, because the flux is fixed by the voltage. Eddy-current loss per unit volume grows with $f^2B^2t^2/\rho$ ($t$ = lamination thickness, $\rho$ = resistivity), so cores are built from thin varnished sheets (CRGO steel). Steinmetz's rule for hysteresis is $P_h=k_hB_{max}^nf$ with $n$ between 1.5 and 2.5. In a well-made power transformer the no-load current is only about <b>2 to 5 %</b> of the rated current, which is useful for a quick estimate.</li>
+</ul>
+
+<h3>7.2 Handout 6: tick the correct answer</h3>
+<div class="example"><div class="eh"><b>Questions 1 and 2</b><span>series coils and flux density</span></div><div class="eb">
+<p><b>Q1.</b> An ideal transformer has a 125-turn primary on 400 V, 50 Hz and two secondary coils of 100 and 150 turns. What voltages can the two secondaries produce when connected in series?</p>
+<ol class="steps">
+<li>Volts per turn $=400/125=3.2$ V. So the coils give $100\times3.2=320$ V and $150\times3.2=480$ V.</li>
+<li>Connected <b>aiding</b> (dots in a chain): $320+480=800$ V. Connected <b>opposing</b>: $480-320=160$ V.</li>
+</ol>
+<div class="answer">800 V or 160 V. The closest option is (D); its printed "166.5 V" is a typo for 160 V.</div>
+<p><b>Q2.</b> A 200/400 V, 50 Hz ideal transformer has $B=1.3$ T from a 200 V, 50 Hz supply on its LV side. What is $B$ with 180 V, 40 Hz?</p>
+<ol class="steps">
+<li>$B\propto V/f$. Old ratio $200/50=4$; new ratio $180/40=4.5$. So $B=1.3\times4.5/4=1.4625$ T.</li>
+</ol>
+<div class="answer">$B\approx1.46$ T: option (D). (Lower frequency at nearly the same voltage pushes the core towards saturation.)</div>
+</div></div>
+<div class="example"><div class="eh"><b>Questions 3 to 6</b><span>dots, voltmeters, impedance, flux density</span></div><div class="eb">
+<p><b>Q3 (dot markings on three coils).</b> The rule is: mark the terminal where the current <i>enters</i> to make flux in the same direction as the reference coil's. That needs the winding sense of each coil. The figure is too small for me to read the winding directions reliably, so I cannot give you a verified letter. Use the rule on your own copy: trace each coil from its dotted end the way the reference coil is traced, and compare the direction in which the flux goes round the core.</p>
+<p><b>Q4 (voltmeter readings).</b> In connection (a) the voltmeter joins the two dotted terminals while the other two terminals are tied together. The dots are at the same potential polarity, so it reads $200-100=100$ V. In connection (b) the secondary is turned round: the voltmeter now sees the primary dot and the secondary's <i>un</i>dotted terminal, so the voltages add: $200+100=300$ V.</p>
+<div class="answer">100 V and 300 V: option (A).</div>
+<p><b>Q5.</b> An impedance $32+j24=40\angle36.9^\circ$ Ω is across the 400 V (HV) side of a 200/400 V transformer; the LV side is fed with 200 V.</p>
+<ol class="steps">
+<li>HV current $=400/40=10$ A, so the supply (LV) current is $10\times2=20$ A.</li>
+<li>The impedance seen by the supply is $(32+j24)/2^2=8+j6$ Ω (magnitude 10 Ω; check $200/10=20$ A ✓).</li>
+</ol>
+<div class="answer">20 A and $8+j6$ Ω: option (B).</div>
+<p><b>Q6.</b> $N=60$, $V=250$ V, 50 Hz, core area 144 cm².</p>
+<ol class="steps">
+<li>$\Phi_m=\dfrac{250}{4.44\times50\times60}=18.77$ mWb, so $B=\dfrac{18.77\times10^{-3}}{0.0144}=1.30$ T.</li>
+</ol>
+<div class="answer">$B=1.30$ T. None of the printed options (1, 1.6, 1.4, 1.5 T) matches exactly; 1.4 T is the nearest, so check the question's numbers with your teacher.</div>
+</div></div>
+
+<h3>7.3 Handout 6: numerical problems</h3>
+<div class="example"><div class="eh"><b>Problem 1</b><span>ideal 2 : 1 transformer with a series R and C</span></div><div class="eb">
+<p><b>Problem.</b> A 200 V, 50 Hz source feeds, in series, a $4\ \Omega$ resistor and a $-j2\ \Omega$ capacitor, then an ideal 2 : 1 transformer whose secondary carries $Z_L=2+j2\ \Omega$. Draw the equivalent circuits referred to each side and find the primary and secondary currents and both power factors.</p>
+<ol class="steps">
+<li><b>Referred to the primary:</b> the load becomes $a^2Z_L=4(2+j2)=8+j8$ Ω in series with $4-j2$. Total $Z_{in}=12+j6=13.42\angle26.57^\circ$ Ω.</li>
+<li>$I_1=200/13.42=14.91$ A at $-26.57^\circ$ (lagging). Input pf $=\cos26.57^\circ=0.894$ lagging.</li>
+<li><b>Secondary current:</b> $I_2=aI_1=29.81$ A at $-26.57^\circ$.</li>
+<li><b>Referred to the secondary:</b> divide the source by $a$ and the series impedance by $a^2$: a 100 V source with $(4-j2)/4=1-j0.5$ Ω in series with $2+j2$ Ω. Total $3+j1.5$, and $I_2=100/3.354=29.81$ A ✓.</li>
+<li>Load power factor $=\cos45^\circ=0.707$ lagging (it depends only on $Z_L$).</li>
+<li>Power check: input $P=I_1^2(4+8)=2667$ W; the load gets $I_2^2\times2=1778$ W and the 4 Ω resistor $I_1^2\times4=889$ W ✓.</li>
+</ol>
+<div class="answer">$I_1=14.91$ A, $I_2=29.81$ A; input pf $0.894$ lagging, load pf $0.707$ lagging.</div>
+</div></div>
+{{fig:l5_h_fourwind|<b>Problem 2.</b> The mmf balance $N_1I_1=\sum N_kI_k$ becomes a current balance. The capacitor winding wins, so the supply sees a leading load.}}
+<div class="example"><div class="eh"><b>Problem 2</b><span>four-winding transformer</span></div><div class="eb">
+<p><b>Problem.</b> Winding 1 ($N_1=100$) is on 200 V, 50 Hz. Winding 2 ($N_2=50$) has a pure inductor $X_L=20\ \Omega$, winding 3 ($N_3=40$) a $15\ \Omega$ resistor, winding 4 ($N_4=60$) a capacitor $X_C=10\ \Omega$. Find the input current and its power factor.</p>
+<ol class="steps">
+<li>Volts per turn $=2$ V. So $V_2=100$ V, $V_3=80$ V, $V_4=120$ V.</li>
+<li>$I_2=100/(j20)=-j5$ A; $I_3=80/15=5.33$ A; $I_4=120/(-j10)=+j12$ A.</li>
+<li>In an ideal transformer the ampere-turns balance: $N_1I_1=N_2I_2+N_3I_3+N_4I_4$.</li>
+<li>$I_1=\dfrac{50(-j5)+40(5.333)+60(j12)}{100}=-j2.5+2.133+j7.2=2.133+j4.70=5.16\angle65.6^\circ$ A.</li>
+<li>The current <i>leads</i> the voltage by $65.6^\circ$: pf $=\cos65.6^\circ=0.413$ <b>leading</b>.</li>
+<li>Check: input power $200\times5.16\times0.413=426.7$ W $=V_3^2/R=80^2/15$ ✓. Reactive: $-100^2/20+120^2/10=+940$ var (capacitive).</li>
+</ol>
+<div class="answer">$I_1=5.16$ A, pf $=0.413$ leading.</div>
+</div></div>
+{{fig:l5_h_cascade|<b>Problem 3.</b> Reflect the load back through each transformer in turn. An impedance on the secondary side is <i>multiplied</i> by $(N_1/N_2)^2$ when you refer it to the primary side of that transformer.}}
+<div class="example"><div class="eh"><b>Problem 3</b><span>three transformers in cascade</span></div><div class="eb">
+<p><b>Problem.</b> $T_1$ (2:3), $T_2$ (2:1) and $T_3$ (1:3) are ideal. A 200 V source feeds $T_1$; the load is $60+j80\ \Omega$. (a) Neglecting the line, find all winding currents. (b) The line section AB (between $T_2$ and $T_3$) has $1+j3\ \Omega$. What source voltage keeps 450 V on the load, and what impedance does the source see?</p>
+<ol class="steps">
+<li><b>(a)</b> Reflect step by step: $Z_L\to Z_L\,(1/3)^2=6.67+j8.89$ at the $T_3$ primary; $\to\times(2/1)^2=26.7+j35.6$ at the $T_2$ primary ($=T_1$ secondary); $\to\times(2/3)^2=11.85+j15.80$ Ω $=19.75\angle53.13^\circ$ at the source.</li>
+<li>$I_{T1,pri}=200/19.75=10.125$ A at $-53.13^\circ$. Then each current is scaled by the inverse turns ratio: $T_1$ secondary $10.125\times2/3=6.75$ A; $T_2$ primary 6.75 A, secondary $6.75\times2=13.5$ A; $T_3$ primary 13.5 A, secondary $13.5/3=4.5$ A. (The load gets $4.5\times100=450$ V, which is why part (b) uses 450 V.)</li>
+<li><b>(b)</b> Load current for 450 V: $450/100=4.5$ A at $-53.13^\circ$ (taking $V_L$ as reference). On the $T_3$ primary side that is 13.5 A. $V_B=13.5\times(6.67+j8.89)=150\angle0^\circ$ V (the 450 V load voltage divided by 3).</li>
+<li>$V_A=V_B+13.5\angle-53.13^\circ\times(1+j3)=150+(40.5+j13.5)=190.5+j13.5=190.98\angle4.05^\circ$ V.</li>
+<li>$T_2$ is 2:1 (the primary has twice the voltage): $381.96$ V. $T_1$ is 2:3 so $V_s=381.96\times2/3=254.6$ V.</li>
+<li>The source current is still 10.125 A (the line carries the same current as before). So the source sees $Z=254.6/10.125=25.15\angle57.2^\circ$ Ω $=13.63+j21.14$ Ω, which equals $19.75\angle53.1^\circ$ plus the reflected line impedance $4\times\tfrac49\times(1+j3)=1.78+j5.33$ Ω ✓.</li>
+</ol>
+<div class="answer">(a) $T_1$: 10.125 A / 6.75 A; $T_2$: 6.75 A / 13.5 A; $T_3$: 13.5 A / 4.5 A. (b) $V_s=254.6$ V; $Z_{seen}=25.15\angle57.2^\circ\ \Omega$.</div>
+</div></div>
+
+<h3>7.4 Handout 7: tick the correct answer</h3>
+<div class="example"><div class="eh"><b>Questions 1 to 6</b><span>practical transformer</span></div><div class="eb">
+<ol class="steps">
+<li><b>Q1 (V up 50 %, f halved).</b> $B\propto V/f$ gives $1.5/0.5=3$. <b>Answer: 3 times (A).</b> The core would be deeply saturated.</li>
+<li><b>Q2 (10 kVA, 220/110 V: no-load current, LV side).</b> Rated LV current $=10000/110=90.9$ A. With the 2 to 5 % rule the no-load current is 1.8 to 4.5 A. <b>Answer: about 4.5 A (D).</b></li>
+<li><b>Q3 (same transformer, HV side).</b> Rated HV current $=10000/220=45.5$ A, so 0.9 to 2.3 A. <b>Answer: about 2.25 A (A).</b> (Half of Q2, since the HV current is half the LV current.)</li>
+<li><b>Q4 (consistent leakage impedances).</b> Referred to the HV side the impedance is $a^2$ times the LV value, so the HV figure is bigger and <i>both</i> its real and imaginary parts scale by the same factor. Only (A) $0.4+j0.6$ and $0.016+j0.024$ satisfies this (factor 25, $a=5$). In (B) and (D) the two parts scale differently; (C) is upside down. <b>Answer: (A).</b></li>
+<li><b>Q5 (200/100 V; $X_m=400\ \Omega$, $R_{cl}=250\ \Omega$ on the HV side).</b> The two branches are in parallel across 200 V: $I_c=200/250=0.8$ A, $I_m=200/400=0.5$ A, $I_0=0.8-j0.5=0.943$ A, pf $=0.8/0.943=0.848$ lagging. This does not match any printed option (2.41, 1.79, 3.26 or 4.50 A), so I think the option list has a misprint.</li>
+<li><b>Q6 ($i_0=2\cos\omega t$ from $440\cos\omega t$).</b> As printed the current is in phase with the voltage, which leaves no magnetising branch ($R_c=220\ \Omega$, $X_m=\infty$). The options fit a current that lags by about $79.8^\circ$: then $X_m=220/\sin79.8^\circ=223.6\ \Omega$ and $R_c=220/\cos79.8^\circ=1264\ \Omega$, which is option (B). So (B) is the intended answer, and a phase angle was lost when the question was typed.</li>
+</ol>
+</div></div>
+
+<h3>7.5 Handout 7: numerical problems</h3>
+<div class="example"><div class="eh"><b>Problem 1</b><span>equivalent circuits of a 5 kVA, 200/100 V transformer</span></div><div class="eb">
+<p><b>Problem.</b> HV winding $r_1=0.025\ \Omega$, $x_1=0.25\ \Omega$; LV winding $r_2=0.005\ \Omega$, $x_2=0.05\ \Omega$; core-loss resistance $400\ \Omega$ and magnetising reactance $190\ \Omega$ (both on the HV side). Give the equivalent circuit referred to the LV side and to the HV side.</p>
+<ol class="steps">
+<li>The turns ratio is $a=200/100=2$, so $a^2=4$. The circuit has the shape of the full equivalent circuit in section 4: series $r$ and $x$, then the shunt $R_c\parallel jX_m$, then the other winding's $r$ and $x$ (or, in the approximate form, one lumped $R_e+jX_e$).</li>
+<li><b>Referred to the HV side</b> (multiply LV values by 4): $r_2'=0.02$ Ω, $x_2'=0.20$ Ω; the shunt stays $R_c=400$ Ω, $X_m=190$ Ω. Equivalent series: $R_e=0.025+0.02=0.045$ Ω, $X_e=0.25+0.20=0.45$ Ω.</li>
+<li><b>Referred to the LV side</b> (divide HV values by 4): $r_1'=0.00625$ Ω, $x_1'=0.0625$ Ω; shunt $R_c'=400/4=100$ Ω, $X_m'=190/4=47.5$ Ω. Equivalent series: $R_e=0.005+0.00625=0.01125$ Ω, $X_e=0.05+0.0625=0.1125$ Ω.</li>
+</ol>
+<div class="answer">HV side: $0.025+j0.25$, shunt $400\parallel j190$, $0.02+j0.20$. LV side: $0.00625+j0.0625$, shunt $100\parallel j47.5$, $0.005+j0.05$.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 2</b><span>short-circuit voltage</span></div><div class="eb">
+<p><b>Problem.</b> A 10 kVA, 1000/200 V, 50 Hz transformer has $r_1=1.1$, $r_2=0.05$, $x_1=5.2$, $x_2=0.15$ Ω (HV and LV). What voltage on the HV side drives rated current with the LV side shorted, and what is the pf?</p>
+<ol class="steps">
+<li>$a=1000/200=5$, $a^2=25$. Referred to HV: $R_e=1.1+25(0.05)=2.35$ Ω, $X_e=5.2+25(0.15)=8.95$ Ω, so $Z_e=2.35+j8.95=9.253\angle75.3^\circ$ Ω.</li>
+<li>Rated HV current $=10000/1000=10$ A. With the LV side shorted, the circuit is just $Z_e$ (the magnetising branch carries almost nothing at this low voltage, so it is neglected).</li>
+<li>$V=10\times9.253=92.5$ V, which is 9.25 % of the rated voltage.</li>
+<li>Power factor $=R_e/Z_e=2.35/9.253=0.254$ lagging. The power taken is the full-load copper loss $10^2\times2.35=235$ W.</li>
+</ol>
+<div class="answer">$V\approx92.5$ V on the HV side, pf $\approx0.254$ lagging.</div>
+</div></div>
+{{fig:l5_h_phasors|<b>Problem 3.</b> Complete phasor diagrams of a practical transformer, referred to one side, with exaggerated drops so they can be seen. Order of construction: $V_2$, add the secondary drops to get $E_2=E_1$, draw $\Phi$ 90° behind it, $I_m$ along $\Phi$, $I_c$ along $E_1$, add $I_2'$ to get $I_1$, then add the primary drops to get $V_1$.}}
+<div class="example"><div class="eh"><b>Problem 3</b><span>phasor diagrams for a resistive and a leading load</span></div><div class="eb">
+<p><b>Problem.</b> Draw the complete phasor diagram for (i) a purely resistive load and (ii) a load with a leading power factor.</p>
+<ol class="steps">
+<li><b>Start with the secondary:</b> $V_2$ as reference. The load current $I_2$ is <b>in phase</b> with $V_2$ in case (i), and <b>ahead</b> of $V_2$ by the load angle in case (ii).</li>
+<li><b>Secondary drops:</b> $E_2=V_2+I_2r_2+jI_2x_2$. The $r_2$ drop is parallel to $I_2$; the $x_2$ drop is $90^\circ$ ahead of $I_2$. For a leading load the $jx_2$ drop points <i>backwards</i> against $V_2$, so $E_2$ can even be <i>smaller</i> than $V_2$ (the voltage rises when loaded).</li>
+<li><b>Flux and primary current:</b> $E_1=E_2$ (referred). $\Phi$ lags $E_1$ by $90^\circ$; $I_m$ is along $\Phi$; $I_c$ is along $E_1$; $I_0=I_c+I_m$. The load current reflected to the primary is $I_2'=I_2/a$. Then $I_1=I_0+I_2'$.</li>
+<li><b>Primary drops:</b> $V_1=E_1+I_1r_1+jI_1x_1$. In (i) $I_1$ lags $V_1$ slightly because of $I_m$; in (ii) $I_1$ may lead $V_1$ if the load's leading current is large enough.</li>
+</ol>
+<div class="answer">See the figure. For a resistive load the regulation is small and positive; for a leading load, $V_2$ at the secondary can be higher than $E_2$ (negative regulation).</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">7</span>Recap and quiz</h2>
+<h2><span class="n">8</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Topic</th><th>Key result</th></tr>
 <tr><td>Faraday</td><td>$e=N\,d\Phi/dt$; the same $\Phi$ links both coils</td></tr>

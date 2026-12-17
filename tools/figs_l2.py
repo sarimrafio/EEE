@@ -288,9 +288,49 @@ def ser_par_example():
     return f.svg('Series-parallel AC circuit')
 
 
+def h_voltri():
+    f = Fig(760, 330)
+    k = 1.15
+    ph = Phasors(f, 70, 280, k)
+    ph.vec(120, 0, 'V_R = 120 V', 'sv', 'fv', 'tv', ldx=0, ldy=20, anchor='middle')
+    ph.vec(13.33, 199.55, 'V_{coil} = 200 V', 'si', 'fi', 'ti', start=(120, 0), ldx=14, ldy=4)
+    ph.vec(133.33, 199.55, 'V_S = 240 V', 'sp', 'fp', 'tp', ldx=-10, ldy=-8, anchor='end')
+    ph.dash(120, 0, 133.33, 0, 'sm dash')
+    ph.dash(133.33, 0, 133.33, 199.55, 'sm dash')
+    f.text(*ph.P(145, 98), 'I·X_L = 199.6 V', 's m', 'start')
+    ph.angle(70, 0, 56.25, '56.25°', 'sy thin', 's b ty', ldx=8, ldy=-6)
+    f.rect(430, 40, 310, 230, 'bx')
+    f.text(585, 68, 'Three voltmeters, one triangle', 'b ty')
+    rows = [('5 A, 240 V supply', 's'), ('R = 120 ÷ 5 = 24 Ω', 's tv'), ('cos φ = (120² + 240² − 200²) ÷ (2·120·240) = 0.556', 's'),
+            ('total Z = 240 ÷ 5 = 48 Ω → R+r = 48·0.556 = 26.67 Ω', 's'), ('coil: r = 26.67 − 24 = 2.67 Ω', 's b tg'),
+            ('X_L = 48·sin φ = 39.9 Ω → L = 127 mH', 's b tg'), ('coil loss I²r = 66.7 W, coil pf = 0.067', 's b tp')]
+    for i, (t, c) in enumerate(rows):
+        f.text(585, 100 + 24 * i, t, c)
+    return f.svg('Voltage triangle for the iron-cored choke example')
+
+def h_curtri():
+    f = Fig(760, 320)
+    k = 62
+    ph = Phasors(f, 80, 210, k)
+    ph.vec(1.5, 0, 'I_R = 1.5 A', 'sv', 'fv', 'tv', ldx=-60, ldy=22, anchor='middle')
+    ph.vec(0.677, -0.9905, 'I_{coil} = 1.2 A', 'si', 'fi', 'ti', start=(1.5, 0), ldx=10, ldy=14)
+    ph.vec(0, 2.0, 'I_C = 2.0 A', 'sg', 'fg', 'tg', start=(2.177, -0.9905), ldx=10, ldy=-2)
+    ph.vec(2.177, 1.0095, 'I = 2.4 A', 'sp', 'fp', 'tp', ldx=-10, ldy=-10, anchor='end')
+    ph.dash(0, 0, 4.0, 0, 'sm dash')
+    f.text(*ph.P(4.0, 0), 'V (reference)', 's m', 'start')
+    ph.angle(1.0, 0, 24.87, '24.9°', 'sy thin', 's b ty', ldx=20, ldy=-12)
+    f.rect(470, 40, 270, 190, 'bx')
+    f.text(605, 68, 'Currents add tip to tail', 'b ty')
+    rows = [('|I|² = (1.5 + x)² + (2.0 − y)² = 2.4²', 's'), ('x² + y² = 1.2²  (coil)', 's'), ('→ 3x − 4y = −0.69', 's m'),
+            ('x = 0.677 A, y = 0.990 A', 's b'), ('coil pf = 0.677 ÷ 1.2 = 0.564 lag', 's b tg'), ('total pf = 2.177 ÷ 2.4 = 0.907 lead', 's b tp')]
+    for i, (t, c) in enumerate(rows):
+        f.text(605, 100 + 24 * i, t, c)
+    return f.svg('Current phasors for the parallel R, C and lossy coil problem')
+
 FIGS = {
     'l2_pure_rlc': pure_rlc, 'l2_reactance': reactance, 'l2_power_rlc': power_rlc,
     'l2_series_circuit': series_circuit, 'l2_imp_triangles': imp_triangles,
     'l2_power_triangles': power_triangles, 'l2_pfc': pfc, 'l2_parallel_circuit': parallel_circuit,
     'l2_ser_par_example': ser_par_example,
+    'l2_h_voltri': h_voltri, 'l2_h_curtri': h_curtri,
 }

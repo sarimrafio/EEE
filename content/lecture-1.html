@@ -308,8 +308,148 @@ $$z^*=x-jy=r\angle-\theta\qquad \frac1z=\frac1r\angle-\theta\qquad zz^*=r^2\ (\t
 </div></details>
 </section>
 
+<section class="sec" id="s-hand">
+<h2><span class="n">7</span>From Handouts 1 and 2: extras and every problem solved</h2>
+<p class="lead">Handouts 1 and 2 add a few definitions that the slides skip, plus two problem sets. Everything below is re-explained in plain words, and every numerical answer was checked by computer.</p>
+
+<h3>7.1 The rotating coil, in the handout's notation</h3>
+<p>The handout writes the generator with a coil of $T$ turns, length $l$ and width $b$, spinning at $n$ revolutions per second in a field $B$. The flux linking the coil is its <b>flux linkage</b> $\psi=T\,B\,l\,b$ (turns × flux per turn). As the coil turns, $\psi\cos\omega t$ goes up and down, and Faraday's law gives the EMF as $-\,d(\psi\cos\omega t)/dt$:</p>
+<div class="formula"><span class="ft">Peak EMF of a rotating coil</span>
+$$e=E_m\sin\omega t,\qquad E_m=\omega\,\psi=2\pi n\,B\,l\,b\,T$$</div>
+<p>This is the same statement as $E_m=2\pi fN\Phi_m$ from section 1, with $N=T$, $\Phi_m=Blb$ and $f=n$ for one pair of poles. Nothing new, only a different alphabet. For a machine with $P$ poles the frequency is $f=\dfrac{P}{2}\,n=\dfrac{PN_{rpm}}{120}$, and that is all that problems 12.1 to 12.3 below need.</p>
+
+<h3>7.2 Form factor and peak factor</h3>
+<p>Two ratios describe the <i>shape</i> of a wave, no matter how big it is:</p>
+<div class="two">
+<div class="formula"><span class="ft">Form factor</span>
+$$k_f=\frac{V_{rms}}{V_{avg}}$$</div>
+<div class="formula"><span class="ft">Peak (crest) factor</span>
+$$k_p=\frac{V_{max}}{V_{rms}}$$</div>
+</div>
+<div class="tablewrap"><table class="t">
+<tr><th>Wave</th><th>Average (half-cycle)</th><th>RMS</th><th>Form factor</th><th>Peak factor</th></tr>
+<tr><td>Sine</td><td>$0.637V_m$</td><td>$0.707V_m$</td><td>1.111</td><td>1.414</td></tr>
+<tr><td>Square</td><td>$V_m$</td><td>$V_m$</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>Triangle / ramp $0\to I_m$</td><td>$0.5I_m$</td><td>$0.577I_m$</td><td>1.155</td><td>1.732</td></tr>
+</table></div>
+<div class="callout key"><span class="ct">A quick sanity check</span>
+<p>RMS is never smaller than the average (of $|v|$). They are equal only for a flat-topped rectangular wave, where $v^2$ and $|v|$ are both constant. If your answer has the average bigger than the RMS, something is wrong.</p></div>
+<div class="callout warn"><span class="ct">Watch the definition your teacher uses</span>
+<p>The handout's triangle and trapezoid examples divide the peak by the <i>average</i> and call that the peak factor (2.0 and 1.333). The usual textbook definition is peak ÷ <i>RMS</i> (1.732 and 1.225 for the same waves). The form factor, RMS ÷ average, is the same everywhere. Use whichever your exam paper defines, and write the definition next to the number.</p></div>
+
+<h3>7.3 The trapezoid example, step by step</h3>
+{{fig:l1_h_trap|<b>The handout's trapezoidal voltage.</b> Period 8 ms; the positive half-cycle is a 1 ms ramp to 5 V, a 2 ms flat top and a 1 ms ramp back down. The negative half is its mirror image, so one half-cycle is enough.}}
+<div class="example"><div class="eh"><b>Worked example</b><span>average, RMS, form factor of a trapezoid</span></div><div class="eb">
+<p><b>Problem.</b> Find $V_{avg}$, $V_{rms}$ and the form factor of the wave in the figure.</p>
+<ol class="steps">
+<li><b>Average.</b> Area of the half-cycle: the two ramps are triangles of area $\tfrac12(1\text{ ms})(5\text{ V})=2.5$ each, the flat top is $2\times5=10$. Total $=15$ V·ms. Divide by the half-cycle length 4 ms: $V_{avg}=3.75$ V.</li>
+<li><b>RMS.</b> A ramp $v=5t$ (t in ms) has $\int_0^1(5t)^2dt=25/3=8.33$; there are two ramps, so 16.67. The flat top gives $5^2\times2=50$. Total $66.67$ V²·ms, divide by 4 ms: mean square $=16.67$ V².</li>
+<li>$V_{rms}=\sqrt{16.67}=4.082$ V.</li>
+<li>Form factor $=4.082/3.75=1.089$. Peak ÷ RMS $=5/4.082=1.225$.</li>
+</ol>
+<div class="answer">$V_{avg}=3.75$ V, $V_{rms}=4.082$ V ($=\sqrt{50/3}$), form factor $1.089$.</div>
+</div></div>
+
+<h3>7.4 Handout 1, problems 12.1 to 12.4</h3>
+<div class="example"><div class="eh"><b>Problem 12.1</b><span>speed of a 4-pole generator</span></div><div class="eb">
+<p><b>Problem.</b> What speed in rpm does a 4-pole generator need to produce 50 Hz?</p>
+<ol class="steps">
+<li>$f=\dfrac{PN}{120}\Rightarrow N=\dfrac{120f}{P}=\dfrac{120\times50}{4}$.</li>
+</ol>
+<div class="answer">$N=1500$ rpm &nbsp;(option b)</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 12.2</b><span>poles needed at 1000 rpm</span></div><div class="eb">
+<p><b>Problem.</b> How many poles does a generator running at 1000 rpm need for 50 Hz?</p>
+<ol class="steps">
+<li>$P=\dfrac{120f}{N}=\dfrac{120\times50}{1000}=6$.</li>
+</ol>
+<div class="answer">6 poles &nbsp;(option c)</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 12.3</b><span>speed of a 24-pole generator</span></div><div class="eb">
+<p><b>Problem.</b> What speed gives 50 Hz from a 24-pole generator?</p>
+<ol class="steps">
+<li>$N=\dfrac{120\times50}{24}=250$ rpm. (Many poles means slow rotation, which is why hydro-turbine generators have lots of poles.)</li>
+</ol>
+<div class="answer">$N=250$ rpm &nbsp;(option b)</div>
+</div></div>
+
+{{fig:l1_h_pulses|<b>Problem 12.4 (top row)</b> with two extra waveforms from the handout's Fig. 12.7 for practice (bottom row). Each panel shows the average and RMS that we derive below.}}
+<div class="example"><div class="eh"><b>Problem 12.4(a)</b><span>pulse train</span></div><div class="eb">
+<p><b>Problem.</b> $v=V$ for half of every period $T$ and $0$ for the other half. Find the average and RMS values.</p>
+<ol class="steps">
+<li><b>Average.</b> Area per period is $V\cdot T/2$. Divide by $T$: $V_{avg}=V/2$.</li>
+<li><b>RMS.</b> $v^2$ is $V^2$ for half the period and 0 for the rest, so its mean is $V^2/2$. Take the square root: $V_{rms}=V/\sqrt2$.</li>
+</ol>
+<div class="answer">$V_{avg}=\dfrac V2=0.5V$, &nbsp;$V_{rms}=\dfrac V{\sqrt2}=0.707V$. (RMS is bigger than the average, as it must be.)</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 12.4(b)</b><span>±V pulses, period 2T</span></div><div class="eb">
+<p><b>Problem.</b> The wave is $+V$ from $0$ to $2T/3$, zero until $T$, then $-V$ from $T$ to $5T/3$, zero until $2T$, and then it repeats. Find the average and RMS values.</p>
+<ol class="steps">
+<li>The period is $2T$, not $T$. The positive and negative areas are equal, so the <b>full-cycle average is 0</b>, which is no use. As in section 4, quote the <b>half-cycle average</b> instead (the half-cycle is $0\to T$).</li>
+<li>Half-cycle average $=\dfrac{V\cdot(2T/3)}{T}=\dfrac{2V}3=0.667V$.</li>
+<li>$v^2=V^2$ for $2T/3$ out of every $T$, in both halves, so the mean square is $\tfrac23V^2$ and $V_{rms}=V\sqrt{2/3}=0.816V$.</li>
+</ol>
+<div class="answer">Full-cycle average $=0$; half-cycle average $=\tfrac23V$; $V_{rms}=0.816V$.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Extra practice</b><span>Fig. 12.7(c) and (d) of the handout</span></div><div class="eb">
+<p><b>Problem.</b> (c) A pulse train in which each pulse is the quarter of a sine from $\pi/2$ to $\pi$, repeating every $\pi$. (d) Triangular pulses rising from 0 to $z$ in 1 s and falling back in 1 s, repeating every 3 s.</p>
+<ol class="steps">
+<li><b>(c)</b> One pulse per period $\pi$: $\displaystyle V_{avg}=\frac1\pi\int_{\pi/2}^{\pi}V_m\sin\theta\,d\theta=\frac{V_m}{\pi}$. For RMS, $\displaystyle\int_{\pi/2}^{\pi}\sin^2\theta\,d\theta=\frac\pi4$, so the mean square is $V_m^2/4$.</li>
+<li><b>(d)</b> One triangle has area $\tfrac12(2)(z)=z$, so the average over 3 s is $z/3$. Each ramp gives $\int_0^1(zt)^2dt=z^2/3$, two ramps give $2z^2/3$, and the mean square is $2z^2/9$.</li>
+</ol>
+<div class="answer">(c) $V_{avg}=V_m/\pi=0.318V_m$, $V_{rms}=V_m/2=0.5V_m$. &nbsp; (d) $V_{avg}=z/3=0.333z$, $V_{rms}=z\sqrt2/3=0.471z$.</div>
+</div></div>
+
+<h3>7.5 Handout 2: the same phasor, three ways of drawing it</h3>
+<ul>
+<li><b>Peak or RMS length.</b> A phasor can be drawn with length $V_m$ (then its vertical shadow is exactly $v(t)$) or with length $V=V_m/\sqrt2$ (then the shadow is $v(t)/\sqrt2$). Circuit books use the RMS length because power is $VI\cos\varphi$ with RMS values. The shape of the diagram and every angle are identical, only the scale changes.</li>
+<li><b>Who leads.</b> If $v=\sqrt2V\sin\theta$ and $i=\sqrt2I\sin(\theta+\varphi)$, the current reaches each peak earlier by $\varphi$, so <b>$i$ leads $v$</b> (equivalently $v$ lags $i$). Both phasors turn anticlockwise, and the one that is "ahead" in the anticlockwise direction leads.</li>
+<li><b>What can be added, and what can be multiplied.</b> Add or subtract only things of the same kind: phasor with phasor (V + V), or impedance with impedance. Multiply a phasor by an <i>impedance or admittance</i> ($V=IZ$, $I=VY$). Multiplying two phasors ($V\times I$) is not a phasor at all; it is a power, and has its own rule $S=VI^*$ (Lecture 2).</li>
+<li><b>Division trick.</b> To divide in rectangular form multiply top and bottom by the <i>conjugate</i> of the bottom, which makes the bottom a real number: $\dfrac{a+jb}{c+jd}=\dfrac{(a+jb)(c-jd)}{c^2+d^2}$.</li>
+<li><b>Quadrant check.</b> A calculator's $\tan^{-1}(y/x)$ only returns angles between $-90^\circ$ and $+90^\circ$. If $x<0$ you must add or subtract $180^\circ$. Always sketch the point first.</li>
+</ul>
+<div class="example"><div class="eh"><b>Worked example</b><span>the handout's $A=-2+j4$ and $B=6+j6$</span></div><div class="eb">
+<p><b>Problem.</b> Find $A+B$, $A-B$, $AB$ and $A/B$.</p>
+<ol class="steps">
+<li><b>Polar forms.</b> $A$ is in the second quadrant: $|A|=\sqrt{4+16}=4.472$, angle $=180^\circ-63.43^\circ=116.57^\circ$ (not $-63.43^\circ$). $B=8.485\angle45^\circ$.</li>
+<li>$A+B=(−2+6)+j(4+6)=4+j10=10.77\angle68.2^\circ$.</li>
+<li>$A-B=(−2−6)+j(4−6)=-8-j2=8.246\angle-166.0^\circ$ (third quadrant).</li>
+<li>$AB$: multiply magnitudes, add angles: $4.472\times8.485=37.95$, $116.57^\circ+45^\circ=161.57^\circ$. Check in rectangular: $(-2+j4)(6+j6)=-12-j12+j24-24=-36+j12$. ✓</li>
+<li>$A/B=\dfrac{4.472}{8.485}\angle(116.57^\circ-45^\circ)=0.527\angle71.57^\circ=0.167+j0.5$.</li>
+</ol>
+<div class="answer">$10.77\angle68.2^\circ$; &nbsp;$8.246\angle-166.0^\circ$; &nbsp;$37.95\angle161.57^\circ=-36+j12$; &nbsp;$0.527\angle71.57^\circ=0.167+j0.5$.</div>
+</div></div>
+
+<h3>7.6 Handout 2, problems 13.1 and 13.2</h3>
+<div class="example"><div class="eh"><b>Problem 13.1</b><span>add sinusoids with phasors</span></div><div class="eb">
+<p><b>Problem.</b> Use phasors to simplify
+$$i(t)=150\cos(100t-45^\circ)+500\sin(100t)+\frac{d}{dt}\Big[\cos(100t-30^\circ)\Big]$$
+and find its value at $t=10$ ms.</p>
+<ol class="steps">
+<li>Use <b>cosine</b> as the reference ($\omega=100$ rad/s). First term: $150\angle-45^\circ$.</li>
+<li>$\sin(100t)=\cos(100t-90^\circ)$, so the second term is $500\angle-90^\circ$.</li>
+<li>Differentiating multiplies the phasor by $j\omega$, i.e. by $100\angle90^\circ$: third term $=100\angle(−30^\circ+90^\circ)=100\angle60^\circ$.</li>
+<li>Rectangular: $150\angle-45^\circ=106.07-j106.07$; $\;500\angle-90^\circ=-j500$; $\;100\angle60^\circ=50+j86.60$.</li>
+<li>Sum: $(106.07+0+50)+j(-106.07-500+86.60)=156.07-j519.46=542.40\angle-73.28^\circ$.</li>
+<li>So $i(t)=542.40\cos(100t-73.28^\circ)$ A. At $t=0.010$ s, $100t=1$ rad $=57.30^\circ$, giving $542.40\cos(57.30^\circ-73.28^\circ)=542.40\cos(-15.98^\circ)=521.4$ A.</li>
+<li><b>Check</b> by brute force: put $t=10$ ms straight into the three original terms (the derivative term is $-100\sin(100t-30^\circ)$). They are $146.56$, $420.74$ and $-45.86$, which add to $521.4$ A. ✓</li>
+</ol>
+<div class="answer">$i(t)=542.4\cos(100t-73.28^\circ)$ A, and $i(10\text{ ms})\approx521.4$ A.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 13.2</b><span>complex arithmetic, four parts</span></div><div class="eb">
+<p><b>Problem.</b> Give each result in rectangular and polar form.</p>
+<ol class="steps">
+<li><b>(a)</b> $\dfrac{5-j12}{15\angle53.1^\circ}$. Convert the top: $5-j12=13\angle-67.38^\circ$. Divide: $\dfrac{13}{15}\angle(-67.38^\circ-53.1^\circ)=0.8667\angle-120.48^\circ=-0.440-j0.747$.</li>
+<li><b>(b)</b> $(5-j12)+15\angle-53.1^\circ$. Add, so go rectangular: $15\angle-53.1^\circ=9.00-j12.00$. Sum $=14.01-j24.00=27.78\angle-59.73^\circ$.</li>
+<li><b>(c)</b> $\dfrac{2\angle30^\circ-4\angle210^\circ}{5\angle450^\circ}$. Note $210^\circ=30^\circ+180^\circ$, so $-4\angle210^\circ=+4\angle30^\circ$ and the top is $6\angle30^\circ$. Also $450^\circ=90^\circ$. So the result is $\dfrac65\angle(30^\circ-90^\circ)=1.2\angle-60^\circ=0.6-j1.039$.</li>
+<li><b>(d)</b> $\Big(5\angle0^\circ+\dfrac1{3\sqrt2\angle-45^\circ}\Big)\cdot2\angle210^\circ$. The fraction is $\dfrac1{4.243}\angle45^\circ=0.1667+j0.1667$. Bracket $=5.1667+j0.1667=5.169\angle1.85^\circ$. Multiply: $10.339\angle(1.85^\circ+210^\circ)=10.339\angle211.85^\circ=10.339\angle-148.15^\circ=-8.782-j5.455$.</li>
+</ol>
+<div class="answer">(a) $0.8667\angle-120.48^\circ$ &nbsp;(b) $27.78\angle-59.73^\circ$ &nbsp;(c) $1.2\angle-60^\circ$ &nbsp;(d) $10.34\angle-148.15^\circ$</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">7</span>Recap and self-check</h2>
+<h2><span class="n">8</span>Recap and self-check</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Idea</th><th>Formula / rule</th></tr>
 <tr><td>Generated EMF</td><td>$e=NBA\omega\sin\omega t$, $E_m=2\pi fN\Phi_m$</td></tr>
@@ -318,6 +458,7 @@ $$z^*=x-jy=r\angle-\theta\qquad \frac1z=\frac1r\angle-\theta\qquad zz^*=r^2\ (\t
 <tr><td>Sine ↔ cosine</td><td>$\cos\omega t=\sin(\omega t+90^\circ)$</td></tr>
 <tr><td>Average (half-cycle sine)</td><td>$2V_m/\pi=0.637V_m$</td></tr>
 <tr><td>RMS (sine)</td><td>$V_m/\sqrt2=0.707V_m$; form factor $=1.11$</td></tr>
+<tr><td>Wave-shape factors</td><td>form factor $=V_{rms}/V_{avg}$; peak factor $=V_{max}/V_{rms}$ (sine: 1.11 and 1.414)</td></tr>
 <tr><td>Phasor</td><td>$V_m\cos(\omega t+\varphi)\leftrightarrow V_m\angle\varphi$ ; $d/dt\leftrightarrow j\omega$</td></tr>
 <tr><td>Complex arithmetic</td><td>add in rectangular, multiply/divide in polar, $j$ = +90°</td></tr>
 </table></div>

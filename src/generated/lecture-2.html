@@ -275,8 +275,227 @@ $$R_p=\frac{R_s^2+X_s^2}{R_s},\qquad X_p=\frac{R_s^2+X_s^2}{X_s}$$
 <p>Choose any numbers for a circuit like Example 5 and solve it by hand, then rebuild the same circuit in your head as admittances. The two routes must agree. Use the <b>Series RLC explorer</b> and <b>Parallel RLC explorer</b> to check the simple building blocks.</p></div>
 </section>
 
+<section class="sec" id="s-hand">
+<h2><span class="n">6</span>From Handouts 3 and 5: extras and every problem solved</h2>
+<p class="lead">These handouts are the "textbook version" of sections 2 to 5. Below are the ideas they add, then all their worked examples and problems, solved step by step. Handout 4 turned out to be a second copy of Handout 3, so it adds nothing new.</p>
+
+<h3>6.1 What the handouts add</h3>
+<div class="tablewrap"><table class="t">
+<tr><th>Circuit</th><th>Reactive part</th><th>Inductive (current lags) when</th><th>Capacitive (current leads) when</th><th>Balanced ($\varphi=0$)</th></tr>
+<tr><td><b>Series</b> R, L, C</td><td>$X=\omega L-\dfrac1{\omega C}$</td><td>$\omega L\gt\dfrac1{\omega C}$</td><td>$\omega L\lt\dfrac1{\omega C}$</td><td>$|Z|=R$ is the <b>smallest</b>, $I$ the largest</td></tr>
+<tr><td><b>Parallel</b> R, L, C</td><td>$B=\omega C-\dfrac1{\omega L}$</td><td>$\dfrac1{\omega L}\gt\omega C$, i.e. $\omega L\lt\dfrac1{\omega C}$</td><td>$\omega C\gt\dfrac1{\omega L}$</td><td>$|Y|=G$ is the smallest, $|Z|$ the <b>largest</b>, $I$ the smallest</td></tr>
+</table></div>
+<div class="callout warn"><span class="ct">The comparison flips between series and parallel</span>
+<p>In series the <i>bigger reactance</i> decides the character of the circuit. In parallel the <i>bigger branch current</i> does, and a smaller reactance carries more current. So "$\omega L\lt1/\omega C$" means capacitive in series but inductive in parallel. Always ask: "which element is pulling harder?"</p></div>
+<ul>
+<li><b>Where the series formula comes from.</b> Put $i=\sqrt2I\sin(\omega t-\varphi)$ into $v=Ri+L\,di/dt+\frac1C\int i\,dt$. The inductor gives a cosine with weight $\omega L$, the capacitor gives a cosine with weight $-1/\omega C$, and matching the sine and cosine parts of both sides gives $\tan\varphi=(\omega L-1/\omega C)/R$ and $I=V/Z$. The complex-number route $Z=R+jX$ is the same result in one line.</li>
+<li><b>Voltages can be bigger than the supply.</b> In the series circuit, $V_L=IX_L$ and $V_C=IX_C$ can each exceed $V$, because they point in opposite directions and mostly cancel. Example 6.2 below shows 379 V and 458 V from a 150 V supply.</li>
+<li><b>Which phasor is the reference.</b> Series circuit: take the common <i>current</i> as reference. Parallel circuit: take the common <i>voltage</i>. Series-parallel: start from whichever quantity the question gives you (Examples 6.5 and 6.8).</li>
+<li><b>Real power only in resistors.</b> $P=VI\cos\varphi=\sum I_k^2R_k$. Inductors and capacitors never dissipate power. This gives an independent check of any answer, and it is the key to Example 6.9.</li>
+<li><b>Series-parallel recipe.</b> $Z_{BC}=\dfrac{Z_2Z_3}{Z_2+Z_3}$ for the parallel part, add the series branch, find the supply current, then split it with the current divider $I_2=I\,\dfrac{Z_3}{Z_2+Z_3}$.</li>
+</ul>
+
+<h3>6.2 Series circuits (Handout 3)</h3>
+<figure class="fig"><svg viewBox="0 0 760 330" role="img" aria-label="Voltage triangle for the iron-cored choke example" xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="280" x2="198" y2="280" class="sv"/><polygon points="208,280 198,284.2 198,275.8" class="fv"/><text x="208" y="300" class="tv b" text-anchor="middle">V<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 120 V</tspan></text><line x1="208" y1="280" x2="222.66" y2="60.5" class="si"/><polygon points="223.33,50.52 226.85,60.78 218.47,60.22" class="fi"/><text x="237.33" y="54.52" class="ti b" text-anchor="start">V<tspan dy="4" font-size="74%">coil</tspan><tspan dy="-4"> = 200 V</tspan></text><line x1="70" y1="280" x2="217.77" y2="58.83" class="sp"/><polygon points="223.33,50.52 221.27,61.17 214.28,56.5" class="fp"/><text x="213.33" y="42.52" class="tp b" text-anchor="end">V<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> = 240 V</tspan></text><line x1="208" y1="280" x2="223.33" y2="280" class="sm dash"/><line x1="223.33" y1="280" x2="223.33" y2="50.52" class="sm dash"/><text x="236.75" y="167.3" class="s m" text-anchor="start">I·X<tspan dy="4" font-size="74%">L</tspan><tspan dy="-4"> = 199.6 V</tspan></text><path d="M150.5 280 A80.5 80.5 0 0 0 114.72 213.07" class="sy thin"/><text x="161.34" y="233.45" class="s b ty" text-anchor="middle">56.25°</text><rect x="430" y="40" width="310" height="230" rx="8" class="bx"/><text x="585" y="68" class="b ty" text-anchor="middle">Three voltmeters, one triangle</text><text x="585" y="100" class="s" text-anchor="middle">5 A, 240 V supply</text><text x="585" y="124" class="s tv" text-anchor="middle">R = 120 ÷ 5 = 24 Ω</text><text x="585" y="148" class="s" text-anchor="middle">cos φ = (120² + 240² − 200²) ÷ (2·120·240) = 0.556</text><text x="585" y="172" class="s" text-anchor="middle">total Z = 240 ÷ 5 = 48 Ω → R+r = 48·0.556 = 26.67 Ω</text><text x="585" y="196" class="s b tg" text-anchor="middle">coil: r = 26.67 − 24 = 2.67 Ω</text><text x="585" y="220" class="s b tg" text-anchor="middle">X<tspan dy="4" font-size="74%">L</tspan><tspan dy="-4"> = 48·sin φ = 39.9 Ω → L = 127 mH</tspan></text><text x="585" y="244" class="s b tp" text-anchor="middle">coil loss I²r = 66.7 W, coil pf = 0.067</text></svg><figcaption><b>Example 6.1.</b> Three voltmeter readings (120 V, 200 V, 240 V) and one ammeter reading are enough to find a coil's resistance and inductance, using only the cosine rule on the voltage triangle.</figcaption></figure>
+<div class="example"><div class="eh"><b>Example 6.1</b><span>handout Example 15.1: the iron-cored choke</span></div><div class="eb">
+<p><b>Problem.</b> A resistor $R$ is in series with a choke coil (resistance $r$ plus inductance $L$). The circuit draws 5 A at 240 V, 50 Hz. The voltage across $R$ is 120 V and across the coil 200 V. Find the coil's resistance, reactance and impedance, the power the coil absorbs, and the input power factor.</p>
+<ol class="steps">
+<li>$R=120/5=24$ Ω. The coil's impedance is $|Z_L|=200/5=40$ Ω. The whole circuit has $|Z|=240/5=48$ Ω.</li>
+<li>The three voltages form a triangle with sides 120, 200, 240 (they do not add arithmetically!). The angle between the supply voltage and the current is found with the cosine rule: $\cos\varphi=\dfrac{120^2+240^2-200^2}{2\cdot120\cdot240}=0.556$, so $\varphi=56.25^\circ$ (lagging).</li>
+<li>Total resistance $R+r=48\times0.556=26.67$ Ω, so the coil's resistance is $r=26.67-24=2.67$ Ω.</li>
+<li>Total reactance $X_L=48\sin56.25^\circ=39.9$ Ω, so $L=39.9/(2\pi\cdot50)=127$ mH. Check: $\sqrt{2.67^2+39.9^2}=40.0$ Ω ✓.</li>
+<li>Coil power (its copper loss) $=I^2r=25\times2.67=66.7$ W. The coil's own power factor is $r/|Z_L|=0.067$ lagging: almost purely inductive.</li>
+</ol>
+<div class="answer">$r=2.67$ Ω, $X_L=39.9$ Ω, $|Z_L|=40$ Ω, $L=127$ mH; coil power $66.7$ W; input pf $=0.556$ lagging.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Example 6.2</b><span>handout Example 15.2: series R-L-C</span></div><div class="eb">
+<p><b>Problem.</b> A coil with $8\ \Omega$ and $80$ mH is in series with a $100\ \mu$F capacitor across 150 V, 50 Hz. Find the current, the power factor and the voltage across the coil and across the capacitor.</p>
+<ol class="steps">
+<li>$X_L=2\pi\cdot50\cdot0.08=25.13$ Ω and $X_C=1/(2\pi\cdot50\cdot100\mu)=31.83$ Ω.</li>
+<li>$Z=8+j(25.13-31.83)=8-j6.70=10.43\angle-39.94^\circ$ Ω. The reactance is negative, so the circuit is <b>capacitive</b>.</li>
+<li>$I=150/10.43=14.38$ A, <b>leading</b> the supply by $39.94^\circ$. Power factor $=\cos39.94^\circ=0.767$ leading.</li>
+<li>Coil voltage: $|Z_{coil}|=\sqrt{8^2+25.13^2}=26.38$ Ω, so $V_{coil}=14.38\times26.38=379.2$ V (at $72.3^\circ$ ahead of the current).</li>
+<li>Capacitor voltage: $V_C=14.38\times31.83=457.6$ V (at $90^\circ$ behind the current).</li>
+</ol>
+<div class="answer">$I=14.38$ A, pf $0.767$ leading, $V_{coil}=379.2$ V, $V_C=457.6$ V. Both are much larger than the 150 V supply.</div>
+</div></div>
+
+<h3>6.3 Parallel circuits (Handout 3 problems and Handout 5 examples)</h3>
+<div class="example"><div class="eh"><b>Problem 15.1</b><span>four parallel circuits on 200 V</span></div><div class="eb">
+<p><b>Problem.</b> Find the supply current and power factor of (a) $R=20\ \Omega\parallel jX_L=j25\ \Omega$; (b) $R=25\ \Omega\parallel -j20\ \Omega$; (c) $R=15\ \Omega\parallel j25\ \Omega\parallel-j20\ \Omega$; (d) $(15\ \Omega-j20\ \Omega)\parallel(-j25\ \Omega)$. All fed from 200 V.</p>
+<ol class="steps">
+<li>Use the voltage as reference, $V=200\angle0^\circ$, and add branch currents. A resistor's current is $200/R$ (real). An inductor's is $200/(jX_L)=-j200/X_L$ (lags). A capacitor's is $200/(-jX_C)=+j200/X_C$ (leads).</li>
+<li><b>(a)</b> $10-j8=12.81\angle-38.66^\circ$ A. pf $=\cos38.66^\circ=0.781$ lagging.</li>
+<li><b>(b)</b> $8+j10=12.81\angle51.34^\circ$ A. pf $=0.625$ leading.</li>
+<li><b>(c)</b> $13.33-j8+j10=13.33+j2=13.48\angle8.53^\circ$ A. pf $=0.989$ leading (the L and C almost cancel).</li>
+<li><b>(d)</b> Branch 1: $200/(15-j20)=4.8+j6.4$ A (magnitude 8 A). Branch 2: $200/(-j25)=+j8$ A. Total $=4.8+j14.4=15.18\angle71.57^\circ$ A. pf $=0.316$ leading.</li>
+<li><b>Check with power</b> $P=\sum I^2R$: (a) $10^2\cdot20=2000$ W $=200\times12.81\times0.781$ ✓. (d) only the 15 Ω resistor dissipates: $8^2\cdot15=960$ W $=200\times15.18\times0.316$ ✓.</li>
+</ol>
+<div class="answer">(a) 12.81 A, 0.781 lag · (b) 12.81 A, 0.625 lead · (c) 13.48 A, 0.989 lead · (d) 15.18 A, 0.316 lead.</div>
+<p class="note">The handout's figure (d) draws the second element as an inductor coil but labels it $-j20\ \Omega$. A minus sign means capacitive, so I used the label. If your copy shows $+j20$, then branch 1 is $15+j20$ and the numbers change.</p>
+</div></div>
+<figure class="fig"><svg viewBox="0 0 760 320" role="img" aria-label="Current phasors for the parallel R, C and lossy coil problem" xmlns="http://www.w3.org/2000/svg"><line x1="80" y1="210" x2="163" y2="210" class="sv"/><polygon points="173,210 163,214.2 163,205.8" class="fv"/><text x="113" y="232" class="tv b" text-anchor="middle">I<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 1.5 A</tspan></text><line x1="173" y1="210" x2="209.33" y2="263.16" class="si"/><polygon points="214.97,271.41 205.86,265.53 212.8,260.79" class="fi"/><text x="224.97" y="285.41" class="ti b" text-anchor="start">I<tspan dy="4" font-size="74%">coil</tspan><tspan dy="-4"> = 1.2 A</tspan></text><line x1="214.97" y1="271.41" x2="214.97" y2="157.41" class="sg"/><polygon points="214.97,147.41 219.17,157.41 210.77,157.41" class="fg"/><text x="224.97" y="145.41" class="tg b" text-anchor="start">I<tspan dy="4" font-size="74%">C</tspan><tspan dy="-4"> = 2.0 A</tspan></text><line x1="80" y1="210" x2="205.9" y2="151.62" class="sp"/><polygon points="214.97,147.41 207.67,155.43 204.14,147.81" class="fp"/><text x="204.97" y="137.41" class="tp b" text-anchor="end">I = 2.4 A</text><line x1="80" y1="210" x2="328" y2="210" class="sm dash"/><text x="328" y="210" class="s m" text-anchor="start">V (reference)</text><path d="M142 210 A62 62 0 0 0 136.25 183.93" class="sy thin"/><text x="174.22" y="185.63" class="s b ty" text-anchor="middle">24.9°</text><rect x="470" y="40" width="270" height="190" rx="8" class="bx"/><text x="605" y="68" class="b ty" text-anchor="middle">Currents add tip to tail</text><text x="605" y="100" class="s" text-anchor="middle">|I|² = (1.5 + x)² + (2.0 − y)² = 2.4²</text><text x="605" y="124" class="s" text-anchor="middle">x² + y² = 1.2²  (coil)</text><text x="605" y="148" class="s m" text-anchor="middle">→ 3x − 4y = −0.69</text><text x="605" y="172" class="s b" text-anchor="middle">x = 0.677 A, y = 0.990 A</text><text x="605" y="196" class="s b tg" text-anchor="middle">coil pf = 0.677 ÷ 1.2 = 0.564 lag</text><text x="605" y="220" class="s b tp" text-anchor="middle">total pf = 2.177 ÷ 2.4 = 0.907 lead</text></svg><figcaption><b>Problem 15.2.</b> The resistor, capacitor and lossy coil carry 1.5 A, 2.0 A and 1.2 A, yet the supply current is only 2.4 A. The currents add as phasors, not as numbers.</figcaption></figure>
+<div class="example"><div class="eh"><b>Problem 15.2</b><span>R, C and a lossy coil in parallel</span></div><div class="eb">
+<p><b>Problem.</b> 200 V is applied to a resistor, a pure capacitor and a coil (with resistance) in parallel. The total current is 2.4 A and the branch currents are 1.5 A, 2.0 A and 1.2 A respectively. Find the total power factor and the coil's power factor.</p>
+<ol class="steps">
+<li>Reference: $V$. Resistor: $1.5\angle0^\circ$. Capacitor: $+j2.0$. Coil: unknown angle, current magnitude 1.2 A, lagging, so $x-jy$ with $x^2+y^2=1.2^2$.</li>
+<li>Total: $(1.5+x)+j(2.0-y)$, and its magnitude is 2.4: $(1.5+x)^2+(2.0-y)^2=5.76$.</li>
+<li>Expand: $2.25+3x+x^2+4-4y+y^2=5.76$. Substitute $x^2+y^2=1.44$: $3x-4y=-0.69$.</li>
+<li>Solve with $x^2+y^2=1.44$: $x=0.677$ A, $y=0.990$ A.</li>
+<li>Coil pf $=x/1.2=0.564$ lagging ($55.6^\circ$).</li>
+<li>Total current $=2.177+j1.010$ A $=2.4\angle24.9^\circ$, pf $=2.177/2.4=0.907$, <b>leading</b> because the capacitor current is bigger than the coil's reactive current.</li>
+</ol>
+<div class="answer">Coil pf $0.564$ lagging; total pf $0.907$ leading. (Power check: $200\times2.177=435.5$ W $=200\times1.5+200\times0.677$ ✓.)</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 15.3</b><span>lamp with a choke, then a capacitor</span></div><div class="eb">
+<p><b>Problem.</b> A lamp rated 100 V, 200 W is run on a 200 V, 50 Hz supply in series with a pure inductance $L$, so that it still takes 200 W. Find $L$. Then a capacitor across the supply brings the supply pf to unity: find $C$.</p>
+<ol class="steps">
+<li>Lamp resistance $R=100^2/200=50$ Ω; its rated current is $200/100=2$ A.</li>
+<li>For $P=I^2R=200$ W we need $I=2$ A, so $|Z|=200/2=100$ Ω. Then $X_L=\sqrt{100^2-50^2}=86.6$ Ω and $L=86.6/(2\pi\cdot50)=0.2757$ H. (pf $=50/100=0.5$ lagging.)</li>
+<li>Reactive power drawn: $Q=P\tan\varphi=200\times1.732=346.4$ var.</li>
+<li>The capacitor must supply this $Q$: $X_C=V^2/Q=200^2/346.4=115.5$ Ω, so $C=\dfrac1{2\pi\cdot50\cdot115.5}=27.57\ \mu$F.</li>
+<li>Afterwards the supply current is $P/V=200/200=1$ A, down from 2 A, at unity pf. The lamp and choke still carry 2 A: only the supply sees the improvement.</li>
+</ol>
+<div class="answer">$L=0.2757$ H, $C=27.57\ \mu$F.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Example 6.3</b><span>handout Example 16.1: two impedances in parallel</span></div><div class="eb">
+<p><b>Problem.</b> $Z_1=8+j15\ \Omega$ and $Z_2=6-j8\ \Omega$ are in parallel and the supply current is 10 A. Find both branch currents and the supply voltage.</p>
+<ol class="steps">
+<li>$Z_1=17\angle61.93^\circ$, $Z_2=10\angle-53.13^\circ$ and $Z_1+Z_2=14+j7=15.65\angle26.57^\circ$ Ω.</li>
+<li>$Z=\dfrac{Z_1Z_2}{Z_1+Z_2}=\dfrac{170\angle8.80^\circ}{15.65\angle26.57^\circ}=10.86\angle-17.77^\circ=10.34-j3.31$ Ω.</li>
+<li>Take the supply current as reference, $I=10\angle0^\circ$. Then $V=IZ=108.6\angle-17.77^\circ$ V.</li>
+<li>Current divider: $I_1=I\dfrac{Z_2}{Z_1+Z_2}=10\cdot\dfrac{10\angle-53.13^\circ}{15.65\angle26.57^\circ}=6.39\angle-79.70^\circ$ A.</li>
+<li>$I_2=I\dfrac{Z_1}{Z_1+Z_2}=10\cdot\dfrac{17\angle61.93^\circ}{15.65\angle26.57^\circ}=10.86\angle35.36^\circ$ A. Check: $I_1+I_2=(1.14-j6.29)+(8.86+j6.29)=10$ ✓.</li>
+</ol>
+<div class="answer">$V=108.6$ V; $I_1=6.39$ A, $I_2=10.86$ A (the two branch currents are 115° apart, so they sum to only 10 A).</div>
+</div></div>
+<div class="example"><div class="eh"><b>Example 6.4</b><span>handout Example 16.2: power-factor correction</span></div><div class="eb">
+<p><b>Problem.</b> An inductive load takes 2.5 kW at pf 0.71 lagging from 230 V, 50 Hz. What capacitor, in parallel, makes the supply pf 0.866 lagging?</p>
+<ol class="steps">
+<li>$\varphi_1=\cos^{-1}0.71=44.8^\circ$, $Q_1=P\tan\varphi_1=2500\times0.992=2480$ var.</li>
+<li>$\varphi_2=\cos^{-1}0.866=30^\circ$, $Q_2=2500\times0.577=1444$ var. The capacitor supplies the difference $Q_C=1036$ var; real power is unchanged.</li>
+<li>$C=\dfrac{Q_C}{\omega V^2}=\dfrac{1036}{314.16\times230^2}=62.3\ \mu$F.</li>
+<li>Currents: the load takes $2500/(230\times0.71)=15.31$ A; after correction the supply gives $2500/(230\times0.866)=12.55$ A; the capacitor carries $1036/230=4.50$ A.</li>
+</ol>
+<div class="answer">$C\approx62.3\ \mu$F (the handout gets 62.33 µF); supply current falls from 15.31 A to 12.55 A.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Example 6.5</b><span>handout Example 16.3: find R and L from a phase angle</span></div><div class="eb">
+<p><b>Problem.</b> A coil (R in series with L) is in parallel with a 12.5 µF capacitor on 100 V, $\omega\approx200$ rad/s (31.8 Hz). The coil current is 0.5 A and the angle between the coil current and the capacitor current is $120^\circ$. Find $R$, $L$ and the total current.</p>
+<ol class="steps">
+<li>$X_C=1/(200\times12.5\mu)=400$ Ω, so $I_C=100/400=0.25$ A, <b>leading</b> $V$ by $90^\circ$.</li>
+<li>The coil current lags $V$ by $\varphi_1$. The angle between $I_1$ and $I_C$ is $90^\circ+\varphi_1=120^\circ$, so $\varphi_1=30^\circ$ and $I_1=0.5\angle-30^\circ=0.433-j0.25$ A.</li>
+<li>$Z_{coil}=\dfrac{100}{0.5\angle-30^\circ}=200\angle30^\circ=173.2+j100$ Ω. So $R=173.2$ Ω, $X_L=100$ Ω, $L=100/200=0.5$ H.</li>
+<li>Total: $I=(0.433-j0.25)+j0.25=0.433\angle0^\circ$ A. The capacitor's $+j0.25$ cancels the coil's $-j0.25$ exactly, so the circuit looks like a pure resistor $100/0.433=231$ Ω.</li>
+</ol>
+<div class="answer">$R=173.2$ Ω, $L=0.5$ H, $I=0.433$ A in phase with the voltage (pf = 1).</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 16.2</b><span>(R ∥ C) in series with a pure inductor</span></div><div class="eb">
+<p><b>Problem.</b> $R=50\ \Omega$ in parallel with $C=40\ \mu$F, in series with $L=30$ mH, on 100 V, 50 Hz. Find the total current and the capacitor current.</p>
+<ol class="steps">
+<li>$X_C=1/(2\pi\cdot50\cdot40\mu)=79.58$ Ω, $X_L=2\pi\cdot50\cdot0.03=9.425$ Ω.</li>
+<li>Parallel part: $Z_p=\dfrac{50\,(-j79.58)}{50-j79.58}=35.85-j22.52$ Ω.</li>
+<li>Total: $Z=Z_p+jX_L=35.85-j13.10=38.17\angle-20.07^\circ$ Ω.</li>
+<li>$I=100/38.17=2.62$ A, leading the supply by $20.07^\circ$.</li>
+<li>Voltage across the parallel part: $V_p=I\,|Z_p|=2.62\times42.34=110.9$ V (larger than the 100 V supply!). Then $I_C=V_p/X_C=110.9/79.58=1.394$ A and $I_R=110.9/50=2.22$ A.</li>
+</ol>
+<div class="answer">Total current $2.62$ A (leading by $20.1^\circ$); capacitor current $1.39$ A.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 16.1</b><span>two impedances that turn out purely resistive</span></div><div class="eb">
+<p><b>Problem.</b> Find $Z_{ab}$ for (a) $(1+j1)\parallel(1-j1)$ Ω, and (b) $(-j2)\parallel(1+j1)$ Ω.</p>
+<ol class="steps">
+<li>Use admittances (add them). (a) $\dfrac1{1+j}=\dfrac{1-j}2$ and $\dfrac1{1-j}=\dfrac{1+j}2$, so $Y=1$ S and $Z_{ab}=1$ Ω.</li>
+<li>(b) $\dfrac1{-j2}=+j0.5$ and $\dfrac1{1+j}=0.5-j0.5$, so $Y=0.5$ S and $Z_{ab}=2$ Ω.</li>
+<li>In both cases the susceptances cancel and the parallel pair behaves like a pure resistor at this frequency. This is the idea of <i>parallel resonance</i> (Lecture 6).</li>
+</ol>
+<div class="answer">(a) $Z_{ab}=1\ \Omega$; (b) $Z_{ab}=2\ \Omega$.</div>
+</div></div>
+
+<h3>6.4 Series-parallel circuits (Handout 5)</h3>
+<div class="example"><div class="eh"><b>Example 6.6</b><span>handout Example 16.4: work backwards from one current</span></div><div class="eb">
+<p><b>Problem.</b> Between A and D: $R_1=5\ \Omega$ in series with $L_1$ ($X_1=8\ \Omega$), in parallel with $R_2=8\ \Omega$ in series with $C$ ($X_C=10\ \Omega$). Then in series from D to B: $R_3=7\ \Omega$ with $L_3$ ($X_3=12\ \Omega$), at 50 Hz. What input voltage makes the capacitor branch carry 8 A?</p>
+<ol class="steps">
+<li>Take $I_2=8\angle0^\circ$ as reference. $Z_2=8-j10=12.81\angle-51.34^\circ$ Ω, so $V_{AD}=8\times Z_2=102.45\angle-51.34^\circ=64-j80$ V.</li>
+<li>The other parallel branch has the same voltage: $Z_1=5+j8=9.43\angle58^\circ$ Ω, so $I_1=V_{AD}/Z_1=10.86\angle-109.3^\circ=-3.60-j10.25$ A.</li>
+<li>Both branch currents flow in the series part: $I=I_1+I_2=4.40-j10.25=11.15\angle-66.8^\circ$ A.</li>
+<li>$Z_3=7+j12=13.89\angle59.7^\circ$ Ω, so $V_{DB}=I\,Z_3=154.9\angle-7.0^\circ=153.8-j18.9$ V.</li>
+<li>$V_{AB}=V_{AD}+V_{DB}=(64+153.8)+j(-80-18.9)=217.8-j98.9=239.2\angle-24.4^\circ$ V.</li>
+</ol>
+<div class="answer">$V_{AB}\approx239.2$ V. (Voltages of the parts add as phasors: $102.5+154.9=257$ would be wrong.)</div>
+</div></div>
+<div class="example"><div class="eh"><b>Example 6.7</b><span>handout Example 16.5: choose C for unity power factor</span></div><div class="eb">
+<p><b>Problem.</b> A $50\ \Omega$ resistor in parallel with an inductor, in series with a capacitor $C$, on 220 V, 50 Hz. Choose $C$ so that the supply current is at unity pf, and find the total current and the inductor current.</p>
+<ol class="steps">
+<li>For unity pf the imaginary part of the total impedance must vanish: the capacitor's $-jX_C$ must cancel the positive imaginary part of $Z_{AD}=R\parallel jX_L$. So $X_C=\operatorname{Im}Z_{AD}$.</li>
+<li>With the handout's value $X_L=94.24\ \Omega$: $Z_{AD}=39.02+j20.70$ Ω, so $X_C=20.70$ Ω and $C=1/(314.16\times20.70)=153.8\ \mu$F.</li>
+<li>Now the circuit is purely resistive, $Z=39.02$ Ω, so $I=220/39.02=5.64$ A, in phase with the supply.</li>
+<li>Voltage on the parallel part: $V_{AD}=5.64\times44.17=249.0$ V. Inductor current $=249.0/94.24=2.64$ A (lagging $V_{AD}$ by $90^\circ$); resistor current $=249.0/50=4.98$ A.</li>
+</ol>
+<div class="answer">$C=153.8\ \mu$F, $I=5.64$ A, $I_L=2.64$ A.</div>
+<div class="callout warn"><span class="ct">A slip in the handout</span>
+<p>The handout says the inductor is $30$ mH but uses $X_L=94.24\ \Omega$. For 30 mH, $X_L=2\pi\cdot50\cdot0.03=9.42\ \Omega$; $94.24\ \Omega$ belongs to <b>300 mH</b>. With the 30 mH as printed, $Z_{AD}=1.72+j9.10$ Ω, so $C=349.7\ \mu$F, $I=128$ A and $I_L=126$ A, which is a near-resonant circuit with huge currents. The method is identical; check which value your teacher intends before you copy numbers.</p></div>
+</div></div>
+<div class="example"><div class="eh"><b>Example 6.8</b><span>handout Example 16.6: use the wattmeter</span></div><div class="eb">
+<p><b>Problem.</b> The source feeds $R_1=10\ \Omega$ in series with a parallel pair: a capacitor, and a coil $R_2=6\ \Omega$ with $X_L=8\ \Omega$. The wattmeter reads 960 W and the ammeter (in the $R_1$ line) reads 6 A. Find $V_S$, $V_C$, $I_C$, $I_L$ and $X_C$.</p>
+<ol class="steps">
+<li>Only resistors dissipate power: $960=I^2R_1+I_L^2R_2=36\times10+6I_L^2$, so $I_L^2=100$ and $I_L=10$ A.</li>
+<li>The coil has $|Z|=\sqrt{6^2+8^2}=10$ Ω, so the voltage across the parallel pair is $V_C=10\times10=100$ V. Take it as reference: $I_L=(100\angle0^\circ)/(10\angle53.13^\circ)=6-j8$ A.</li>
+<li>Total current $=I_L+I_C=6+j(I_C-8)$ must have magnitude 6 A, so $I_C=8$ A (the capacitor cancels the coil's reactive current) and the total current is $6\angle0^\circ$, in phase with $V_C$.</li>
+<li>$X_C=100/8=12.5$ Ω.</li>
+<li>$V_{AD}=I R_1=60$ V, in phase with $V_C$, so $V_S=60+100=160$ V (they add arithmetically only because they happen to be in phase).</li>
+</ol>
+<div class="answer">$I_L=10$ A, $V_C=100$ V, $I_C=8$ A, $X_C=12.5\ \Omega$, $V_S=160$ V.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 16.3</b><span>series-parallel with three impedances</span></div><div class="eb">
+<p><b>Problem.</b> Branches $Z_A$ and $Z_B$ are in parallel, in series with $Z_C=10+j8$ Ω. The voltage across $Z_C$ is $150\angle0^\circ$ V, $Z_A=5+j6$ Ω and $Z_B=6-j8$ Ω. Find $I_A$, $I_B$, the angle between them and the input voltage.</p>
+<ol class="steps">
+<li>$I_C=150/(10+j8)=11.71\angle-38.66^\circ=9.15-j7.32$ A. This is also the total current of the parallel pair.</li>
+<li>$Z_{AB}=\dfrac{Z_AZ_B}{Z_A+Z_B}=\dfrac{(7.81\angle50.19^\circ)(10\angle-53.13^\circ)}{11-j2}=6.99\angle7.37^\circ=6.93+j0.90$ Ω.</li>
+<li>Voltage on the pair: $V_{AB}=I_CZ_{AB}=81.82\angle-31.29^\circ=69.9-j42.5$ V.</li>
+<li>$I_A=V_{AB}/Z_A=10.48\angle-81.49^\circ$ A and $I_B=V_{AB}/Z_B=8.18\angle21.84^\circ$ A. Check: they add to $9.15-j7.32$ ✓.</li>
+<li>Angle between them: $21.84^\circ-(-81.49^\circ)=103.3^\circ$ ($I_B$ ahead of $I_A$).</li>
+<li>Input voltage: $V=V_{AB}+150=219.9-j42.5=224.0\angle-10.94^\circ$ V.</li>
+</ol>
+<div class="answer">$I_A=10.48$ A, $I_B=8.18$ A, $103.3^\circ$ apart, $V_{in}=224.0$ V.</div>
+<p class="note">The problem text prints $Z_A=5+j$ but the figure shows $5+j6$; I used the figure. With $5+j1$ the answers would be $I_A=8.98$ A, $I_B=4.58$ A, $64.4^\circ$ apart and $V_{in}=183.8$ V.</p>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 16.4</b><span>find the input voltage from the line current</span></div><div class="eb">
+<p><b>Problem.</b> $R_1=25\ \Omega$ in parallel with $C=60\ \mu$F, in series with $R_2=30\ \Omega$ and $L=50$ mH. The line current is 1 A at 50 Hz. Find the input voltage.</p>
+<ol class="steps">
+<li>$X_C=1/(314.16\times60\mu)=53.05$ Ω; $X_L=314.16\times0.05=15.71$ Ω.</li>
+<li>Parallel part: $Z_{AB}=\dfrac{25(-j53.05)}{25-j53.05}=20.46-j9.64=22.61\angle-25.2^\circ$ Ω.</li>
+<li>Series part: $Z_2=30+j15.71=33.86\angle27.6^\circ$ Ω.</li>
+<li>Total $Z=50.46+j6.07=50.82\angle6.86^\circ$ Ω, and with $I=1\angle0^\circ$: $V=50.8$ V, leading the current by $6.86^\circ$ (slightly inductive overall).</li>
+</ol>
+<div class="answer">$V\approx50.8$ V ($V_{AB}=22.6$ V, voltage across $R_2$-$L$ $=33.9$ V).</div>
+</div></div>
+
+<h3>6.5 Two more from the mixed problem page of Handout 3</h3>
+<div class="example"><div class="eh"><b>Problem 1(a)</b><span>maximum power transfer</span></div><div class="eb">
+<p><b>Problem.</b> Which load resistance $R_L$ takes the most power from a real source $V_S$ with series resistance $R_S$?</p>
+<ol class="steps">
+<li>$I=V_S/(R_S+R_L)$, so $P_L=\dfrac{V_S^2R_L}{(R_S+R_L)^2}$.</li>
+<li>Setting $dP_L/dR_L=0$ gives $R_S+R_L=2R_L$, i.e. $R_L=R_S$.</li>
+</ol>
+<div class="answer">$R_L=R_S$, and then $P_{max}=\dfrac{V_S^2}{4R_S}$ (half the power is lost inside the source; the efficiency is only 50 %). See Lecture 4 for the AC version.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Problem 4(b)</b><span>a coil with a capacitor across it, fed by a real source</span></div><div class="eb">
+<p><b>Problem.</b> A coil of 1 mH with 1 Ω series resistance is in parallel with a capacitor $C$. The pair is fed from a 100 mV, 1 kHz source with 10 Ω internal resistance. The circuit draws power at unity power factor. Find $C$, the coil's quality factor and the power drawn.</p>
+<ol class="steps">
+<li>$X_L=2\pi\cdot1000\cdot0.001=6.283$ Ω. The coil's admittance is $\dfrac{1}{1+j6.283}=\dfrac{1-j6.283}{1+39.48}=0.0247-j0.1552$ S.</li>
+<li>Unity pf means the capacitor's susceptance cancels $-0.1552$: $\omega C=0.1552$ S, so $C=\dfrac{0.1552}{6283}=24.70\ \mu$F.</li>
+<li>Quality factor of the coil $Q=\omega L/r=6.283$.</li>
+<li>What remains is a pure conductance $0.0247$ S, i.e. a resistance $1/0.0247=40.48$ Ω ($=(r^2+X_L^2)/r$). With the 10 Ω source resistance, the total is 50.48 Ω, so $I=0.1/50.48=1.981$ mA.</li>
+<li>Power from the source $=0.1\times1.981\ \text{mA}=198.1\ \mu$W. Of this, $I^2\times40.48=158.9\ \mu$W is in the coil's resistance and $I^2\times10=39.2\ \mu$W in the source's internal resistance.</li>
+</ol>
+<div class="answer">$C=24.70\ \mu$F, $Q_{coil}=6.28$, power $\approx198\ \mu$W ($159\ \mu$W in the circuit, $39\ \mu$W lost inside the source).</div>
+<p class="note">Notice $1/(\omega^2L)=25.33\ \mu$F, the textbook resonance value. The unity-power-factor value is slightly smaller because this coil has a low $Q$. For a high-$Q$ coil the two agree (Lecture 6).</p>
+</div></div>
+<div class="callout book"><span class="ct">Missing figures in the PDF</span>
+<p>Six parts of the mixed problem page in Handout 3 (1(b), 2(a), 2(b), 3(a), 3(b) and 4(a)) refer to figures that are not printed in the file, so I cannot solve them as given. Send me the figures and I will add them. Judging by their wording they are a network voltage, a Thévenin equivalent, an R-L-C voltmeter problem, a three-phase load, a switched RC circuit and an average/RMS waveform, which belong to Lectures 3, 4, 6, 8 and 1.</p></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">6</span>Recap and self-check</h2>
+<h2><span class="n">7</span>Recap and self-check</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Idea</th><th>Formula / rule</th></tr>
 <tr><td>Inductor</td><td>$Z_L=j\omega L$; voltage leads current by 90° (ELI)</td></tr>

@@ -283,7 +283,95 @@ def efficiency():
     return f.svg('Transformer efficiency against load')
 
 
+# ------------------------------------------------------------------ handout figures
+def h_cascade():
+    f = Fig(900, 440)
+    yt, yb = 80, 190
+    f.comp('AC', 60, yb, 60, yt, 'V_s', '200 V', pos='left')
+    f.wire((60, yt), (170, yt)); f.wire((60, yb), (170, yb))
+    f.transformer(170, 240, yt, yb)
+    f.text(205, yb + 28, 'T1 (2 : 3)', 's b ty')
+    f.wire((240, yt), (350, yt)); f.wire((240, yb), (350, yb))
+    f.transformer(350, 420, yt, yb)
+    f.text(385, yb + 28, 'T2 (2 : 1)', 's b ty')
+    f.wire((420, yt), (470, yt)); f.node(470, yt, 'A', 'top')
+    f.comp('Z', 470, yt, 580, yt, 'Z_{AB}', '1 + j3 Ω', pos='top')
+    f.node(580, yt, 'B', 'top'); f.wire((580, yt), (640, yt))
+    f.wire((420, yb), (640, yb))
+    f.transformer(640, 710, yt, yb)
+    f.text(675, yb + 28, 'T3 (1 : 3)', 's b ty')
+    f.wire((710, yt), (800, yt)); f.wire((710, yb), (800, yb))
+    f.comp('Z', 800, yt, 800, yb, 'Z_L', '60 + j80 Ω', pos='right')
+    f.rect(40, 250, 820, 170, 'bxg', 10)
+    f.text(450, 276, 'Work from the load back to the source: Z_{in} = (N_1/N_2)² × Z_{load}', 's b ty')
+    f.text(450, 306, '(a) ideal lines:  Z_L ÷ 9 = 6.67 + j8.89   →   ×4 = 26.7 + j35.6   →   ×(2/3)² = 11.85 + j15.80 = 19.75∠53.1° Ω', 's')
+    f.text(450, 330, 'I_s = 200 ÷ 19.75 = 10.125 A   (T1: 10.125 / 6.75 A,   T2: 6.75 / 13.5 A,   T3: 13.5 / 4.5 A)', 's b tg')
+    f.text(450, 366, '(b) with Z_AB, 450 V on load:  I_L = 4.5 A → 13.5 A in AB → V_B = 150 V → V_A = 190.98 V', 's')
+    f.text(450, 390, 'V_s = 190.98 × 2 × 2/3 = 254.6 V     Z seen = 254.6 ÷ 10.125 = 25.15∠57.2° Ω', 's b tp')
+    return f.svg('Three ideal transformers in cascade feeding a load through a line')
+
+def h_fourwind():
+    f = Fig(860, 330)
+    ph = Phasors(f, 90, 215, 30)
+    ph.vec(2.133, 0, '', 'sg', 'fg', 'tg')
+    f.text(*ph.P(1.07, 0), 'R winding: 2.13 A', 's b tg', 'middle', ) if False else None
+    ph.vec(0, -2.5, '', 'si', 'fi', 'ti', start=(2.133, 0))
+    ph.vec(0, 7.2, '', 'sv', 'fv', 'tv', start=(2.133, -2.5))
+    ph.vec(2.133, 4.7, 'I_1 = 5.16 A', 'sp', 'fp', 'tp', ldx=-10, ldy=-10, anchor='end')
+    f.text(*ph.P(1.07, 0.0), '(N₃/N₁)I₃', 's b tg', 'middle', extra='') if False else None
+    f.text(ph.P(1.07, 0)[0], ph.P(1.07, 0)[1] + 36, '0.4 × 5.33 = 2.13 A', 's b tg')
+    f.text(ph.P(2.133, -1.2)[0] + 10, ph.P(2.133, -1.2)[1] + 4, '0.5 × 5 = 2.5 A (inductor, lags)', 's b ti', 'start')
+    f.text(ph.P(2.133, 2.3)[0] + 10, ph.P(2.133, 2.3)[1], '0.6 × 12 = 7.2 A (capacitor, leads)', 's b tv', 'start')
+    ph.dash(0, 0, 7, 0, 'sm dash'); f.text(*ph.P(7, 0), 'V₁', 's m', 'start')
+    ph.angle(1.6, 0, 65.59, '65.6°', 'sy thin', 's b ty', ldx=-26, ldy=-4)
+    f.rect(500, 40, 330, 240, 'bx')
+    f.text(665, 68, 'Four windings, one balance', 'b ty')
+    rows = ['V₂ = 100 V, V₃ = 80 V, V₄ = 120 V (V·N/100)', 'I₂ = 100/20 = 5 A (lagging 90°)', 'I₃ = 80/15 = 5.33 A (in phase)', 'I₄ = 120/10 = 12 A (leading 90°)',
+            'N₁I₁ = N₂I₂ + N₃I₃ + N₄I₄', 'I₁ = 2.13 + j4.70 = 5.16∠65.6° A', 'pf = 0.413 LEADING (capacitor wins)', 'P = 200·5.16·0.413 = 426.7 W = V₃²/R ✓']
+    for i, t in enumerate(rows):
+        f.text(665, 98 + 24 * i, t, 's b tp' if i in (5, 6) else 's')
+    return f.svg('Current phasors for the four-winding transformer problem')
+
+def h_phasors():
+    f = Fig(900, 420)
+    def cx(m, a): return complex(m * math.cos(math.radians(a)), m * math.sin(math.radians(a)))
+    r1 = r2 = 0.08; x1 = x2 = 0.22
+    def panel(ox, oy, theta, title, note):
+        k = 225
+        ph = Phasors(f, ox, oy, k)
+        V2 = 1 + 0j
+        I2 = cx(0.85, theta)
+        E = V2 + I2 * complex(r2, x2)
+        ang = math.degrees(math.atan2(E.imag, E.real))
+        Ic = cx(0.14, ang); Im = cx(0.30, ang - 90)
+        I0 = Ic + Im; I1 = I0 + I2
+        V1 = E + I1 * complex(r1, x1)
+        phi = cx(0.62, ang - 90)
+        def v(z, lab, cls, fc, tc, start=0, ldx=8, ldy=-6, anchor='start'):
+            ph.vec(z.real, z.imag, lab, cls, fc, tc, start=(start.real, start.imag) if start else (0, 0), ldx=ldx, ldy=ldy, anchor=anchor, head=8)
+        v(V2, 'V₂', 'sv', 'fv', 'tv', ldx=4, ldy=16, anchor='start')
+        ph.vec((I2 * r2).real, (I2 * r2).imag, '', 'sv thin', 'fv', 'tv', start=(1, 0), head=5)
+        s1 = V2 + I2 * r2
+        ph.vec((I2 * 1j * x2).real, (I2 * 1j * x2).imag, '', 'sv thin', 'fv', 'tv', start=(s1.real, s1.imag), head=5)
+        v(E, 'E₂=E₁', 'sy', 'fy', 'ty', ldx=-8, ldy=-8, anchor='end')
+        v(phi, 'Φ', 'sg', 'fg', 'tg', ldx=8, ldy=12)
+        v(I2, "I₂'", 'si', 'fi', 'ti', ldx=8, ldy=-2)
+        v(Ic, '', 'sp dash', 'fp', 'tp'); v(Im, 'Iₘ', 'sp', 'fp', 'tp', ldx=-8, ldy=22, anchor='end')
+        v(I0, 'I₀', 'sp', 'fp', 'tp', ldx=14, ldy=16)
+        v(I1, 'I₁', 'sr', 'fr', 'tr', ldx=-6, ldy=-6, anchor='end')
+        v(V1, 'V₁', 'spu', 'fpu', 'tpu', ldx=8, ldy=-6)
+        ph.vec((I1 * r1).real, (I1 * r1).imag, '', 'spu thin', 'fpu', 'tpu', start=(E.real, E.imag), head=5)
+        s2 = E + I1 * r1
+        ph.vec((I1 * 1j * x1).real, (I1 * 1j * x1).imag, '', 'spu thin', 'fpu', 'tpu', start=(s2.real, s2.imag), head=5)
+        f.text(ox + 150, 34, title, 'l b ty')
+        f.text(ox + 150, oy + 165, note, 's m')
+        return V1, I1
+    panel(40, 215, 0, 'Resistive load (I₂ in phase with V₂)', 'I₂ drops r₂ and jx₂ lift V₂ up to E₂')
+    panel(480, 215, 38, 'Leading load (I₂ ahead of V₂)', 'V₂ is now larger than E₂: a voltage rise')
+    return f.svg('Complete phasor diagrams of a practical transformer for a resistive load and a leading load')
+
 FIGS = {
+    'l5_h_cascade': h_cascade, 'l5_h_fourwind': h_fourwind, 'l5_h_phasors': h_phasors,
     'l5_mutual': mutual,
     'l5_ideal': ideal,
     'l5_reflect': reflect,
