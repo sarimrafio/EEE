@@ -1,0 +1,342 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">Every circuit you have met so far was driven at <i>one</i> frequency. Real signals contain many: speech, music, a radio band, mains hum. A <b>filter</b> is a circuit whose gain depends on frequency, so it can keep the frequencies you want and throw away the rest. This lecture builds filters from the R, L and C you already know, and then learns the engineer's shorthand for describing them: the <b>decibel</b> and the <b>Bode plot</b>.</p>
+
+<div class="hflow">
+<div class="st"><b>1 · Decibels</b>A logarithmic way to say "how many times bigger", so that gains add instead of multiply.</div>
+<div class="st"><b>2 · What a filter is</b>Pass-band, stop-band, cutoff frequency and the 0.707 (−3 dB) rule.</div>
+<div class="st"><b>3 · RC filters</b>One resistor and one capacitor make a low-pass or a high-pass filter.</div>
+<div class="st"><b>4 · RLC filters</b>Band-pass and band-stop: resonance (Lecture 6) used on purpose.</div>
+<div class="st"><b>5 · Bode plots</b>Sketch any frequency response from straight lines, in two minutes.</div>
+</div>
+
+<div class="callout intuition"><span class="ct">One idea for the whole lecture</span>
+<p>A capacitor's opposition to current, $X_C=1/(2\pi fC)$, changes with frequency: huge at low $f$ (it looks like an open circuit), tiny at high $f$ (it looks like a short circuit). An inductor does the opposite, $X_L=2\pi fL$. Put such a part in a voltage divider and the <b>division ratio depends on frequency</b>. That is all a filter is.</p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Boylestad <i>Introductory Circuit Analysis</i>, Ch. 22 (decibels, filters); Hambley <i>Electrical Engineering: Principles and Applications</i>, §6.4 (Bode plots); Sadiku <i>Fundamentals of Electric Circuits</i>, Ch. 14 (Bode examples 14.3 and 14.4).</p></div>
+</section>
+
+<section class="sec" id="s-db">
+<h2><span class="n">1</span>Decibels: gains that add</h2>
+<h3>1.1 Why a logarithm?</h3>
+<p>A hi-fi amplifier may multiply a signal's voltage by 1000. A filter may cut some frequency by a factor of 0.001. Plotting numbers that span six orders of magnitude on a linear axis is hopeless: the big ones squash everything else flat. A logarithmic axis fixes that, and it has a second benefit: when two stages are connected one after the other their gains <b>multiply</b>, and the logarithm of a product is a <b>sum</b>.</p>
+
+<h3>1.2 The definitions</h3>
+<p>The <b>bel</b> compares two powers: $B=\log_{10}(P_2/P_1)$. It is inconveniently large, so we use a tenth of it, the <b>decibel</b>:</p>
+<div class="formula"><span class="ft">Power gain in decibels</span>
+$$\text{dB}=10\log_{10}\frac{P_2}{P_1}$$
+</div>
+<p>Power in a resistor is $V^2/R$, so for the <i>same</i> resistance at input and output, a voltage ratio $V_2/V_1$ is a power ratio $(V_2/V_1)^2$. Because $\log x^2=2\log x$:</p>
+<div class="formula"><span class="ft">Voltage gain in decibels (equal resistances)</span>
+$$\text{dB}=20\log_{10}\frac{V_2}{V_1}\qquad(\text{and the same with currents})$$
+</div>
+<div class="callout warn"><span class="ct">10 or 20?</span>
+<p><b>Powers</b> use $10\log$; <b>voltages and currents</b> use $20\log$. They agree: a power ratio of 100 is $10\log100=20$ dB, and it is a voltage ratio of 10, $20\log10=20$ dB.</p></div>
+
+{{fig:l7_db_scale|<b>The decibel scale.</b> On a logarithmic voltage-ratio axis the dB value is a straight line. Positive dB means gain, negative dB means attenuation, 0 dB means the output equals the input.}}
+
+<h3>1.3 The landmarks to remember</h3>
+<div class="tablewrap"><table class="t">
+<tr><th>Voltage ratio</th><th>dB</th><th>Power ratio</th><th>dB</th></tr>
+<tr><td>1000</td><td>60</td><td>1000</td><td>30</td></tr>
+<tr><td>100</td><td>40</td><td>100</td><td>20</td></tr>
+<tr><td>10</td><td>20</td><td>10</td><td>10</td></tr>
+<tr><td>2</td><td>6.02</td><td>2</td><td>3.01</td></tr>
+<tr><td>$\sqrt2=1.414$</td><td>3.01</td><td>—</td><td>—</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>$1/\sqrt2=0.707$</td><td>−3.01</td><td>½</td><td>−3.01</td></tr>
+<tr><td>½</td><td>−6.02</td><td>¼</td><td>−6.02</td></tr>
+<tr><td>0.1</td><td>−20</td><td>0.1</td><td>−10</td></tr>
+</table></div>
+<div class="callout key"><span class="ct">The "3 dB point" is the half-power point</span>
+<p>A voltage ratio of $0.707$ means the <b>power</b> is $0.707^2=\tfrac12$ of its maximum. So −3 dB, 0.707 and "half power" are three names for the same thing. This is where a filter's pass-band is said to end.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 1</b><span>decibel arithmetic</span></div><div class="eb">
+<p><b>Problem.</b> (a) An amplifier takes 5 W in and gives 100 W out. Find the power gain in dB. (b) A cable attenuator takes 2 V in and gives 50 mV out. (c) Three stages in cascade have gains $+20$ dB, $-6$ dB and $+12$ dB. Find the total gain in dB and as a voltage ratio. (d) What voltage ratio and power ratio is "−3 dB"?</p>
+<ol class="steps">
+<li>(a) $10\log_{10}(100/5)=10\log_{10}20=13.01$ dB.</li>
+<li>(b) $20\log_{10}(0.05/2)=20\log_{10}0.025=-32.04$ dB.</li>
+<li>(c) Gains in dB simply add: $20-6+12=26$ dB. As a ratio: $10^{26/20}=19.95\approx20$. Check by multiplying the ratios: $10\times0.5\times3.98=19.9$ ✓.</li>
+<li>(d) $10^{-3/20}=0.708$ in voltage; $10^{-3/10}=0.501$ in power.</li>
+</ol>
+<div class="answer">(a) 13.01 dB (b) −32.04 dB (c) 26 dB, a voltage ratio of about 20 (d) 0.708 in voltage, 0.501 (about half) in power.</div>
+</div></div>
+
+<h3>1.4 Per decade and per octave</h3>
+<p>Frequency is also plotted on a log axis. A <b>decade</b> is a factor of 10 in frequency; an <b>octave</b> is a factor of 2. A response that falls by 20 dB every time the frequency is multiplied by 10 has a slope of <b>−20 dB/decade</b>. Because $20\log_{10}2=6.02$, that is also <b>−6 dB/octave</b>.</p>
+<div class="callout exam"><span class="ct">dBm in one line</span>
+<p>Radio and audio engineers measure absolute power in <b>dBm</b>: decibels relative to 1 mW. So $20$ mW $=10\log_{10}20=13.0$ dBm, and $0$ dBm is exactly 1 mW.</p></div>
+</section>
+
+<section class="sec" id="s-filters">
+<h2><span class="n">2</span>What a filter does</h2>
+<p>A filter is any network (passive: R, L, C; or active: with transistors or op-amps) that <b>passes</b> some band of frequencies and <b>rejects</b> others. We describe it by its <b>transfer function</b>, the ratio of output to input phasor:</p>
+$$H(j\omega)=\frac{V_o}{V_i}\qquad |H|=\text{gain},\quad \angle H=\text{phase shift}$$
+<p>The <b>cutoff frequency</b> $f_c$ is where the gain has dropped to $1/\sqrt2=0.707$ of its pass-band value (−3 dB, half power). There are four basic shapes:</p>
+
+{{fig:l7_filter_types|<b>The four basic filters.</b> Low-pass and high-pass have one cutoff; band-pass and band-stop have two ($f_1$ and $f_2$), and the distance between them is the <b>bandwidth</b>.}}
+
+<div class="tablewrap"><table class="t">
+<tr><th>Type</th><th>Passes</th><th>Typical use</th></tr>
+<tr><td>Low-pass</td><td>below $f_c$</td><td>remove high-frequency noise; the treble-cut knob; smoothing</td></tr>
+<tr><td>High-pass</td><td>above $f_c$</td><td>block DC and rumble; the bass-cut; coupling between amplifier stages</td></tr>
+<tr><td>Band-pass</td><td>between $f_1$ and $f_2$</td><td>tuning a radio station</td></tr>
+<tr><td>Band-stop (notch)</td><td>outside $f_1$ to $f_2$</td><td>remove 50 Hz mains hum</td></tr>
+</table></div>
+</section>
+
+<section class="sec" id="s-rc">
+<h2><span class="n">3</span>RC filters: low-pass and high-pass</h2>
+{{fig:l7_rc_circuits|<b>Same two parts, swapped.</b> Take the output across the capacitor and you get a low-pass filter; take it across the resistor and you get a high-pass filter.}}
+
+<h3>3.1 RC low-pass</h3>
+<p>The two parts form a voltage divider with the output across C:</p>
+$$H(j\omega)=\frac{1/(j\omega C)}{R+1/(j\omega C)}=\frac{1}{1+j\omega RC}=\frac{1}{1+j\,f/f_c},\qquad f_c=\frac1{2\pi RC}$$
+<div class="formula"><span class="ft">Low-pass magnitude and phase</span>
+$$|H|=\frac1{\sqrt{1+(f/f_c)^2}},\qquad \angle H=-\arctan\frac f{f_c}$$
+</div>
+<p>At $f=f_c$ we have $X_C=R$, so $|H|=1/\sqrt2=0.707$ and the output lags the input by $45^\circ$. (Check: $X_C=R$ gives $f=1/(2\pi RC)$, which is the definition of $f_c$.)</p>
+
+<h3>3.2 RC high-pass</h3>
+<p>Now the output is across R:</p>
+$$H(j\omega)=\frac{R}{R+1/(j\omega C)}=\frac{j\omega RC}{1+j\omega RC}=\frac{j\,f/f_c}{1+j\,f/f_c}$$
+<div class="formula"><span class="ft">High-pass magnitude and phase</span>
+$$|H|=\frac{f/f_c}{\sqrt{1+(f/f_c)^2}},\qquad \angle H=90^\circ-\arctan\frac f{f_c}$$
+</div>
+<p>It has the <b>same</b> $f_c=1/(2\pi RC)$; the output now <i>leads</i> the input, by $45^\circ$ at $f_c$ and by up to $90^\circ$ at low frequency.</p>
+
+<div class="tablewrap"><table class="t">
+<tr><th>$f/f_c$</th><th>LP gain</th><th>LP dB</th><th>LP phase</th><th>HP gain</th><th>HP dB</th><th>HP phase</th></tr>
+<tr><td>0.1</td><td>0.995</td><td>−0.04</td><td>−5.7°</td><td>0.0995</td><td>−20.04</td><td>+84.3°</td></tr>
+<tr><td>0.5</td><td>0.894</td><td>−0.97</td><td>−26.6°</td><td>0.447</td><td>−6.99</td><td>+63.4°</td></tr>
+<tr><td><b>1</b></td><td><b>0.707</b></td><td><b>−3.01</b></td><td><b>−45°</b></td><td><b>0.707</b></td><td><b>−3.01</b></td><td><b>+45°</b></td></tr>
+<tr><td>2</td><td>0.447</td><td>−6.99</td><td>−63.4°</td><td>0.894</td><td>−0.97</td><td>+26.6°</td></tr>
+<tr><td>10</td><td>0.0995</td><td>−20.04</td><td>−84.3°</td><td>0.995</td><td>−0.04</td><td>+5.7°</td></tr>
+</table></div>
+
+{{fig:l7_rc_resp|<b>Gain and phase of both filters.</b> The two shapes are mirror images about $f_c$. In both cases the −3 dB point sits exactly at $f_c$ with $\pm45^\circ$ of phase.}}
+
+<div class="example"><div class="eh"><b>Worked example 2</b><span>RC low-pass, numbers</span></div><div class="eb">
+<p><b>Problem.</b> $R=10\ \text{k}\Omega$ and $C=16\ \text{nF}$ form a low-pass filter. Find $f_c$, and the gain (ratio, dB) and phase at 100 Hz, 500 Hz and 5 kHz. At what frequency is the gain 0.1?</p>
+<ol class="steps">
+<li>$f_c=\dfrac1{2\pi RC}=\dfrac1{2\pi\times10^4\times16\times10^{-9}}=994.7$ Hz.</li>
+<li>$f=100$ Hz: $u=f/f_c=0.1005$; gain $=1/\sqrt{1+u^2}=0.995$ ($-0.04$ dB); phase $=-\arctan u=-5.7^\circ$.</li>
+<li>$f=500$ Hz: $u=0.503$; gain $0.893$ ($-0.98$ dB); phase $-26.7^\circ$.</li>
+<li>$f=5$ kHz: $u=5.03$; gain $0.195$ ($-14.19$ dB); phase $-78.7^\circ$.</li>
+<li>Gain $=0.1$ means $\sqrt{1+u^2}=10$, so $u=\sqrt{99}=9.95$ and $f=9.9$ kHz, almost exactly $10f_c$ (that is the "−20 dB per decade" rule at work).</li>
+</ol>
+<div class="answer">$f_c=995$ Hz. Gains 0.995 / 0.893 / 0.195 and phases −5.7° / −26.7° / −78.7°. Gain 0.1 at 9.9 kHz.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Worked example 3</b><span>RC high-pass against mains hum</span></div><div class="eb">
+<p><b>Problem.</b> A high-pass filter has $R=2.2\ \text{k}\Omega$ and $C=47\ \text{nF}$. How much is 50 Hz hum reduced, and what happens to a 15.4 kHz tone?</p>
+<ol class="steps">
+<li>$f_c=\dfrac1{2\pi\times2200\times47\times10^{-9}}=1539$ Hz.</li>
+<li>At 50 Hz: $u=0.0325$, gain $=u/\sqrt{1+u^2}=0.0325$, which is $-29.8$ dB (a 31-fold reduction). Phase $90^\circ-\arctan u=+88.1^\circ$.</li>
+<li>At 15.39 kHz ($=10f_c$): gain $0.995$, $-0.04$ dB: passed, with a phase lead of only $5.7^\circ$.</li>
+</ol>
+<div class="answer">$f_c=1.54$ kHz; 50 Hz is cut to 3.2 % ($-29.8$ dB); the 15.4 kHz tone passes almost untouched.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Worked example 4</b><span>designing a coupling capacitor</span></div><div class="eb">
+<p><b>Problem.</b> An audio amplifier has an input resistance of $47\ \text{k}\Omega$. A series capacitor must block DC but pass everything above about 20 Hz. Choose $C$.</p>
+<ol class="steps">
+<li>The capacitor and the input resistance form an RC high-pass filter. Set $f_c=20$ Hz: $C=\dfrac1{2\pi R f_c}=\dfrac1{2\pi\times47\,000\times20}=169$ nF.</li>
+<li>Use the next standard value, 220 nF. Then $f_c=\dfrac1{2\pi\times47\,000\times220\times10^{-9}}=15.4$ Hz, a little lower, so it passes 20 Hz comfortably.</li>
+<li>Check 20 Hz: $u=20/15.39=1.30$, gain $=1.30/\sqrt{1+1.69}=0.79$, i.e. $-2.0$ dB.</li>
+</ol>
+<div class="answer">$C\approx169$ nF; use 220 nF ($f_c=15.4$ Hz).</div>
+</div></div>
+
+<div class="widget" data-w="l7-rc" data-title="Try it: RC low-pass and high-pass" data-desc="Change R and C and watch the corner slide along the frequency axis; move the probe to see gain, phase, and the error of the straight-line approximation."></div>
+
+<div class="callout warn"><span class="ct">Filters have a source and a load</span>
+<p>All the formulas above assume an ideal source (zero output resistance) and a load that draws no current. A real source resistance adds to R, and a real load in parallel with C (or R) shifts $f_c$. Keep the load resistance at least 10 times bigger than $R$ if you want the formulas to hold.</p></div>
+</section>
+
+<section class="sec" id="s-band">
+<h2><span class="n">4</span>Band-pass and band-stop filters</h2>
+<h3>4.1 Band-pass by cascading</h3>
+<p>Put a high-pass section (corner $f_1$) in front of a low-pass section (corner $f_2$), with $f_1\lt f_2$. Frequencies below $f_1$ are removed by the first section, those above $f_2$ by the second, and the band between survives. If the sections do not load each other, the overall gain is simply the <i>product</i> of the two gains (in dB: the sum). The centre of the band on a log axis is the geometric mean $f_0=\sqrt{f_1f_2}$.</p>
+
+<div class="example"><div class="eh"><b>Worked example 5</b><span>cascade band-pass (course Example 22.8)</span></div><div class="eb">
+<p><b>Problem.</b> In the filter below, $C_1=1500$ pF, $R_1=1\ \text{k}\Omega$, $R_2=40\ \text{k}\Omega$, $C_2=4$ pF. (a) Find the two section corner frequencies. (b) Find $V_o/V_i$ at $f_2$ and compare it with the level that defines the band edge.</p>
+<ol class="steps">
+<li>(a) High-pass: $f_1=\dfrac1{2\pi R_1C_1}=\dfrac1{2\pi\times1000\times1500\times10^{-12}}=106.1$ kHz. Low-pass: $f_2=\dfrac1{2\pi R_2C_2}=\dfrac1{2\pi\times40\,000\times4\times10^{-12}}=994.7$ kHz.</li>
+<li>(b) At $f_2$: $X_{C_1}=107\ \Omega$, so the high-pass half passes $0.976/(0.976-j0.107)=0.994\angle6.3^\circ$ (with $R_1$ in parallel with the large $R_2-jX_{C_2}$ branch, about $0.976\ \text{k}\Omega$). The low-pass half then gives $0.707\angle-45^\circ$. Overall $V_o=0.994\times0.707=0.703\,V_i\ \angle-38.7^\circ$ (a full calculation that also lets the two sections load each other gives 0.702, essentially the same).</li>
+<li>But the pass-band is <b>not</b> flat: its maximum is only about $0.90V_i$ (at 325 kHz, which is $\sqrt{f_1f_2}$ as predicted), because the two corners are only a decade apart and the sections overlap. The band edges are defined at $0.707\times0.90=0.636$, so $0.703$ at 994.7 kHz is <i>above</i> the edge level. The true upper edge is therefore higher than $f_2$.</li>
+<li>Solving $|H|=0.636$ numerically gives edges at about <b>88.5 kHz</b> and <b>1.19 MHz</b>, so the true bandwidth is about 1.1 MHz, wider than $f_2-f_1=0.89$ MHz.</li>
+</ol>
+<div class="answer">$f_1=106.1$ kHz, $f_2=994.7$ kHz. At $f_2$, $V_o=0.703V_i\angle-39^\circ$, above the 0.636 edge level, so the real edges lie outside these first estimates: about 88.5 kHz and 1.19 MHz.</div>
+</div></div>
+
+{{fig:l7_bp_cascade|<b>Cascade band-pass.</b> The dashed curves are each section on its own; the gold curve is the real circuit. Using the section corners as band edges is only a first estimate when the corners are close together.}}
+
+<h3>4.2 Series RLC: band-pass and band-stop</h3>
+<p>You met the series RLC circuit in Lecture 6. Its current peaks at resonance, $f_0=1/(2\pi\sqrt{LC})$, where $X_L=X_C$ and the impedance is just $R$. That immediately gives two filters, depending on where you take the output:</p>
+<ul>
+<li><b>Band-pass:</b> take $V_o$ across $R$. At $f_0$ all of $V_i$ appears on $R$ (gain 1); away from $f_0$ the L and C impedance steals the voltage.</li>
+<li><b>Band-stop:</b> take $V_o$ across the series $L$ and $C$ together. At $f_0$ they cancel, the combination is a short, and $V_o=0$.</li>
+</ul>
+<p>Both have the same sharpness, set by $Q$ exactly as in Lecture 6:</p>
+<div class="formula"><span class="ft">RLC filter parameters</span>
+$$f_0=\frac1{2\pi\sqrt{LC}},\qquad Q=\frac{\omega_0L}R,\qquad \text{BW}=f_2-f_1=\frac{f_0}Q=\frac R{2\pi L}$$
+$$f_{1,2}=f_0\left(\sqrt{1+\frac1{4Q^2}}\mp\frac1{2Q}\right)\approx f_0\mp\frac{\text{BW}}2\quad(\text{for }Q\gt10)$$
+</div>
+
+{{fig:l7_rlc_filters|<b>Series RLC filters.</b> The same R, L and C produce either a peak or a notch at $f_0$, depending only on where the output is taken.}}
+
+<div class="example"><div class="eh"><b>Worked example 6</b><span>series RLC band-stop (course example)</span></div><div class="eb">
+<p><b>Problem.</b> A series RLC band-stop filter has $R=250\ \Omega$, $L=1$ mH, $C=40$ pF. Find (a) the centre frequency, (b) the bandwidth and half-power frequencies, (c) the quality factor.</p>
+<ol class="steps">
+<li>(a) $f_0=\dfrac1{2\pi\sqrt{10^{-3}\times40\times10^{-12}}}=\dfrac1{2\pi\times2\times10^{-7}}=795.8$ kHz.</li>
+<li>(b) $\text{BW}=\dfrac R{2\pi L}=\dfrac{250}{2\pi\times10^{-3}}=39.8$ kHz.</li>
+<li>Half-power frequencies: $f_{1,2}=f_0\mp\text{BW}/2$ to a good approximation, $=776$ kHz and $816$ kHz. (The exact formula gives 776.1 kHz and 815.9 kHz.)</li>
+<li>(c) $Q=f_0/\text{BW}=795.8/39.8=20.0$. Check: $\omega_0L/R=(2\pi\times795.8\times10^3\times10^{-3})/250=20.0$ ✓.</li>
+</ol>
+<div class="answer">$f_0=795.8$ kHz, BW $=39.8$ kHz, $f_1=776$ kHz, $f_2=816$ kHz, $Q=20$.</div>
+<div class="callout warn"><span class="ct">A slip to avoid in the lecture slide</span>
+<p>The slide's line for part (b) writes $R/L=250$ and then calls the answer "250 kHz". But $R/L=250\times10^{3}$ rad/s is a bandwidth in <b>radians per second</b>. To get hertz you must divide by $2\pi$, which gives 39.8 kHz. With the slide's 250 kHz you would get edges at 671 and 921 kHz and $Q=3.18$, which cannot be right for these parts, since $Q=\omega_0L/R=20$. Always check $Q$ both ways.</p></div>
+</div></div>
+
+<div class="widget" data-w="l7-band" data-title="Try it: RLC band-pass and band-stop" data-desc="Switch between the two filters and change R, L and C. The frequency axis is in units of f₀, so only Q changes the shape."></div>
+
+<div class="callout analogy"><span class="ct">Tuning and notching</span>
+<p>The band-pass is the radio tuner of Lecture 6, with the volume knob replaced by an output at $R$. The band-stop is what you want to remove a single interfering frequency, like 50 Hz hum from a microphone: a high-Q notch removes the hum and barely touches the voice.</p></div>
+
+<h3>4.3 Band-stop by combining filters in parallel</h3>
+<p>A band-stop can also be built from a low-pass (corner $f_1$) and a high-pass (corner $f_2$, with $f_2\gt f_1$) fed from the <i>same</i> input and added at the output. The low-pass passes everything below $f_1$, the high-pass everything above $f_2$, and the band in between is blocked by both. This is the parallel arrangement; the cascade arrangement of §4.1 gives the band-pass instead.</p>
+</section>
+
+<section class="sec" id="s-bode">
+<h2><span class="n">5</span>Bode plots</h2>
+<h3>5.1 The idea</h3>
+<p>A <b>Bode plot</b> is two graphs against frequency on a logarithmic axis: the <b>magnitude</b> in dB, and the <b>phase</b> in degrees. Because the transfer function of a circuit is a product of simple factors, and the logarithm turns products into sums, each factor can be sketched separately as a straight line and the lines <b>added</b>. With practice you can sketch the whole response in a couple of minutes, with no calculator.</p>
+
+<h3>5.2 Standard form and the five building blocks</h3>
+<p>First write $H(j\omega)$ with every pole and zero in the form $(1+j\omega/\omega_c)$, pulling all the leftover constants into one number $K$:</p>
+$$H(j\omega)=K\,\frac{(j\omega)^{n}\,(1+j\omega/z_1)(1+j\omega/z_2)\cdots}{(1+j\omega/p_1)(1+j\omega/p_2)\cdots}$$
+<p>Every factor is one of five types:</p>
+{{fig:l7_bode_blocks|<b>The five blocks.</b> Gold lines are the straight-line sketch; the thin curves are exact. A pole or zero changes the slope at its <i>corner frequency</i> $\omega_c$.}}
+
+<div class="tablewrap"><table class="t">
+<tr><th>Factor</th><th>Magnitude (dB)</th><th>Phase</th></tr>
+<tr><td>constant $K$</td><td>flat at $20\log_{10}|K|$</td><td>$0^\circ$ (or $180^\circ$ if $K\lt0$)</td></tr>
+<tr><td>$(j\omega)^{n}$ at the origin</td><td>slope $+20n$ dB/dec through 0 dB at $\omega=1$</td><td>$+90^\circ n$</td></tr>
+<tr><td>zero $(1+j\omega/\omega_c)$</td><td>0 dB until $\omega_c$, then +20 dB/dec</td><td>0° up to $0.1\omega_c$, rising to +90° at $10\omega_c$ (+45° at $\omega_c$)</td></tr>
+<tr><td>pole $1/(1+j\omega/\omega_c)$</td><td>0 dB until $\omega_c$, then −20 dB/dec</td><td>0° up to $0.1\omega_c$, falling to −90° at $10\omega_c$ (−45° at $\omega_c$)</td></tr>
+<tr><td>repeated factor (power $m$)</td><td>$m$ times the slope</td><td>$m$ times the phase</td></tr>
+</table></div>
+
+<div class="callout key"><span class="ct">How accurate is the straight-line sketch?</span>
+<p>For a single pole or zero the sketch is off by a maximum of <b>3 dB at the corner</b>, by about 1 dB one octave either side ($\omega_c/2$ and $2\omega_c$), and by almost nothing a decade away. For the phase, the sketch's worst error is about $5.7^\circ$ at the two ends of the ramp. That is accurate enough to read a filter's behaviour at a glance.</p></div>
+
+<h3>5.3 The recipe</h3>
+<ol class="steps">
+<li><b>Standard form.</b> Divide numerator and denominator so that every pole and zero reads $(1+j\omega/\omega_c)$.</li>
+<li><b>Constant.</b> Compute $K$ and $20\log_{10}|K|$.</li>
+<li><b>Corners.</b> List every $\omega_c$ in increasing order.</li>
+<li><b>Starting line.</b> At the lowest frequencies only $K$ and the $(j\omega)^n$ term count: a line of slope $20n$ through the value $20\log|K|$ at $\omega=1$.</li>
+<li><b>Bend.</b> At each zero's corner the slope goes up by 20 dB/dec; at each pole's corner it goes down by 20.</li>
+<li><b>Phase.</b> Start at $90^\circ n$. Each zero adds a ramp of +90°, each pole a ramp of −90°, spread across $0.1\omega_c$ to $10\omega_c$.</li>
+</ol>
+
+<div class="example"><div class="eh"><b>Worked example 7</b><span>Sadiku Example 14.3</span></div><div class="eb">
+<p><b>Problem.</b> Construct the Bode plots for $H(\omega)=\dfrac{200\,j\omega}{(j\omega+2)(j\omega+10)}$.</p>
+<ol class="steps">
+<li><b>Standard form.</b> Divide each bracket by its constant: $(j\omega+2)=2(1+j\omega/2)$ and $(j\omega+10)=10(1+j\omega/10)$. So $H=\dfrac{200}{2\times10}\cdot\dfrac{j\omega}{(1+j\omega/2)(1+j\omega/10)}=\dfrac{10\,j\omega}{(1+j\omega/2)(1+j\omega/10)}$.</li>
+<li><b>Constant:</b> $20\log_{10}10=20$ dB. One zero at the origin. Two poles, at $\omega=2$ and $\omega=10$ rad/s.</li>
+<li><b>Magnitude.</b> The $j\omega$ line rises at +20 dB/dec and passes through $+20$ dB at $\omega=1$ (because of $K$). Starting from there: <b>+20 dB/dec</b> up to $\omega=2$ (reaching $20+6.02=26.0$ dB); then flat, <b>0 dB/dec</b> from 2 to 10 (the first pole cancels the rise); then <b>−20 dB/dec</b> above 10.</li>
+<li><b>Phase.</b> Start at $+90^\circ$. The pole at 2 pulls it down through $0.2$ to $20$; the pole at 10 through $1$ to $100$. At the far right it ends at $90^\circ-90^\circ-90^\circ=-90^\circ$.</li>
+<li><b>Check against the exact curve.</b> $\omega=1$: exact $18.99$ dB, sketch $20$; $\omega=2$: exact $22.84$ dB, sketch $26.02$ (−3.2 dB, the corner error); $\omega=5$: exact $24.41$ dB and $-4.8^\circ$ (the flat part, with the phase passing through zero at $\omega=\sqrt{20}=4.47$); $\omega=10$: $22.84$ dB, $-33.7^\circ$.</li>
+</ol>
+<div class="answer">Slopes: +20, 0, −20 dB/dec with breaks at 2 and 10 rad/s; plateau at 26 dB; phase from +90° to −90°, passing through 0° near 4.5 rad/s. This is a band-pass shape.</div>
+</div></div>
+
+{{fig:l7_bode_ex143|<b>Example 14.3.</b> Dashed grey: the individual factors $j\omega$ (rising line), and the two poles. Gold: sum of the sketches. Orange and green: exact magnitude and phase.}}
+
+<div class="example"><div class="eh"><b>Worked example 8</b><span>Sadiku Example 14.4, with a double pole</span></div><div class="eb">
+<p><b>Problem.</b> Sketch the Bode plots for $H(\omega)=\dfrac{j\omega+10}{j\omega\,(j\omega+5)^2}$.</p>
+<ol class="steps">
+<li><b>Standard form.</b> Numerator $10(1+j\omega/10)$; denominator $j\omega\times25(1+j\omega/5)^2$. So $H=\dfrac{10}{25}\cdot\dfrac{1+j\omega/10}{j\omega\,(1+j\omega/5)^2}=0.4\,\dfrac{1+j\omega/10}{j\omega\,(1+j\omega/5)^2}$.</li>
+<li><b>Constant:</b> $20\log_{10}0.4=-7.96$ dB. One pole at the origin. A zero at 10. A <b>double</b> pole at 5.</li>
+<li><b>Magnitude.</b> The line $-7.96-20\log\omega$ has slope <b>−20 dB/dec</b> and passes through $-7.96$ dB at $\omega=1$. At $\omega=5$ the double pole makes the slope change by $2\times(-20)$, to <b>−60 dB/dec</b> (the value there is $-21.9$ dB). At $\omega=10$ the zero adds $+20$, giving <b>−40 dB/dec</b> (the value at 10 is $-40.0$ dB, and at 100 it is $-80$ dB).</li>
+<li><b>Phase.</b> Start at $-90^\circ$ (pole at origin). The zero at 10 adds a $+90^\circ$ ramp over 1 to 100; the double pole at 5 subtracts $180^\circ$ over $0.5$ to $50$. The final value is $-90^\circ+90^\circ-180^\circ=-180^\circ$.</li>
+<li><b>Check.</b> Exact values: $\omega=1$: $-8.26$ dB, $-106.9^\circ$; $\omega=10$: $-38.93$ dB, $-171.9^\circ$; $\omega=100$: $-79.98$ dB, $-180.0^\circ$ ✓.</li>
+</ol>
+<div class="answer">Slopes −20, −60, −40 dB/dec, with breaks at 5 and 10 rad/s; phase from −90° to −180°.</div>
+</div></div>
+
+{{fig:l7_bode_ex144|<b>Example 14.4.</b> The sketch's phase dips a little below −180° between the corners; the exact phase never does. That overshoot is a known artefact of the straight-line method.}}
+
+<div class="widget" data-w="l7-bode" data-title="Try it: build a Bode plot from poles and zeros" data-desc="Switch poles and zeros on and off and slide their corner frequencies; the gold sketch bends at each one while the exact curve follows."></div>
+
+<h3>5.4 Practice problems (with answers)</h3>
+<div class="example"><div class="eh"><b>Practice 14.3</b><span>try, then check</span></div><div class="eb">
+<p><b>Problem.</b> Sketch $H(\omega)=\dfrac{5\,(j\omega+2)}{j\omega\,(j\omega+10)}$.</p>
+<ol class="steps">
+<li>Standard form: $\dfrac{5\times2\,(1+j\omega/2)}{10\,j\omega\,(1+j\omega/10)}=\dfrac{1+j\omega/2}{j\omega\,(1+j\omega/10)}$. So $K=1$ (0 dB); one pole at the origin; a zero at 2; a pole at 10.</li>
+<li>Magnitude: <b>−20</b> dB/dec for $\omega\lt2$ (through 0 dB at $\omega=1$); <b>0</b> dB/dec for $2\lt\omega\lt10$ (flat at $-6.02$ dB); <b>−20</b> dB/dec beyond 10.</li>
+<li>Phase: starts at $-90^\circ$, rises towards $0^\circ$ around the zero, then falls back to $-90^\circ$ around the pole.</li>
+</ol>
+<div class="answer">Slopes −20, 0, −20 dB/dec; breaks at 2 and 10 rad/s; phase starts and ends at −90°.</div>
+</div></div>
+<div class="example"><div class="eh"><b>Practice 14.4</b><span>try, then check</span></div><div class="eb">
+<p><b>Problem.</b> Sketch $H(\omega)=\dfrac{50\,j\omega}{(j\omega+4)(j\omega+10)^2}$.</p>
+<ol class="steps">
+<li>Standard form: the constants are $4\times10^2=400$, so $H=\dfrac{50}{400}\cdot\dfrac{j\omega}{(1+j\omega/4)(1+j\omega/10)^2}=0.125\,\dfrac{j\omega}{(1+j\omega/4)(1+j\omega/10)^2}$.</li>
+<li>$K=0.125$: $20\log_{10}0.125=-18.06$ dB (this is the slide's "$-20\log_{10}8$"). A zero at the origin, a pole at 4 and a <b>double</b> pole at 10.</li>
+<li>Magnitude: <b>+20</b> dB/dec up to $\omega=4$ (reaching $-6.02$ dB); <b>0</b> from 4 to 10; then $0-40=$ <b>−40</b> dB/dec above 10.</li>
+<li>Phase: starts at $+90^\circ$ and ends at $90^\circ-90^\circ-180^\circ=-180^\circ$.</li>
+<li>Check: exact $\omega=4$: $-10.3$ dB (the sketch says $-6.0$; the three corners are close so the errors add); $\omega=100$: $-46.1$ dB, which matches the sketch exactly.</li>
+</ol>
+<div class="answer">Slopes +20, 0, −40 dB/dec with breaks at 4 and 10 rad/s; phase from +90° to −180°.</div>
+</div></div>
+{{fig:l7_bode_pp|<b>The two practice problems.</b> Compare your own sketch with the gold lines.}}
+
+<div class="callout exam"><span class="ct">Exam checklist</span>
+<p>(1) $20\log$ for voltages and currents, $10\log$ for powers. (2) $f_c=1/(2\pi RC)$ for both RC filters; −3 dB and $\pm45^\circ$ at $f_c$. (3) Bandwidth in <b>hertz</b> is $R/2\pi L$, not $R/L$. (4) $f_0=\sqrt{f_1f_2}$. (5) For Bode plots: standard form first, then list the corners, then change the slope by ±20 dB/dec (×multiplicity) at each. (6) Give the slope in dB/decade <i>and</i> say where it changes.</p></div>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">6</span>Recap and quiz</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Topic</th><th>Key result</th></tr>
+<tr><td>Decibels</td><td>$10\log P_2/P_1$; $20\log V_2/V_1$; ×10 = 20 dB, ×2 = 6 dB, 0.707 = −3 dB; gains in dB add</td></tr>
+<tr><td>Cutoff</td><td>gain drops to $1/\sqrt2$ (−3 dB, half power) of its pass-band value</td></tr>
+<tr><td>RC low-pass</td><td>$H=1/(1+jf/f_c)$, $f_c=1/2\pi RC$; phase $0\to-90^\circ$; −20 dB/dec above $f_c$</td></tr>
+<tr><td>RC high-pass</td><td>$H=jf/f_c\,/\,(1+jf/f_c)$; phase $+90^\circ\to0$; +20 dB/dec below $f_c$</td></tr>
+<tr><td>Band-pass</td><td>high-pass then low-pass, $f_0=\sqrt{f_1f_2}$; or series RLC with $V_o$ across R</td></tr>
+<tr><td>Band-stop</td><td>series RLC with $V_o$ across L + C; BW $=R/2\pi L$, $Q=f_0/\text{BW}$</td></tr>
+<tr><td>Bode plot</td><td>standard form; each pole −20, each zero +20 dB/dec at its corner; 3 dB error at a corner</td></tr>
+</table></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="b"><div class="qq">1. An amplifier has a voltage gain of 100. In decibels this is…</div>
+<div class="opts"><button data-k="a">20 dB</button><button data-k="b">40 dB</button><button data-k="c">100 dB</button><button data-k="d">4.6 dB</button></div>
+<div class="exp">$20\log_{10}100=20\times2=40$ dB.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">2. An RC filter has $R=1.59\ \text{k}\Omega$ and $C=0.1\ \mu$F. Its cutoff frequency is about…</div>
+<div class="opts"><button data-k="a">100 Hz</button><button data-k="b">1 kHz</button><button data-k="c">10 kHz</button><button data-k="d">159 Hz</button></div>
+<div class="exp">$f_c=1/(2\pi RC)=1/(2\pi\times1590\times10^{-7})=1001$ Hz.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">3. The gain of an RC low-pass filter at ten times its cutoff frequency is about…</div>
+<div class="opts"><button data-k="a">−3 dB</button><button data-k="b">−10 dB</button><button data-k="c">−20 dB</button><button data-k="d">−40 dB</button></div>
+<div class="exp">$|H|=1/\sqrt{1+100}=0.0995$, i.e. $-20.04$ dB: the slope is −20 dB per decade.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">4. At its cutoff frequency, the output of an RC <b>high-pass</b> filter…</div>
+<div class="opts"><button data-k="a">lags the input by 45°</button><button data-k="b">leads the input by 45°</button><button data-k="c">leads the input by 90°</button><button data-k="d">is in phase with the input</button></div>
+<div class="exp">$\angle H=90^\circ-\arctan(1)=+45^\circ$.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">5. A series RLC band-stop filter has $R=100\ \Omega$ and $L=1$ mH. Its bandwidth is…</div>
+<div class="opts"><button data-k="a">100 kHz</button><button data-k="b">15.9 kHz</button><button data-k="c">100 Hz</button><button data-k="d">628 kHz</button></div>
+<div class="exp">$\text{BW}=R/(2\pi L)=100/(2\pi\times10^{-3})=15\,915$ Hz. ($R/L=100$ krad/s is <i>not</i> hertz.)</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">6. $H(j\omega)=\dfrac{1+j\omega/10}{(1+j\omega/100)^2}$. Beyond $\omega=100$ rad/s the Bode magnitude slope is…</div>
+<div class="opts"><button data-k="a">+20 dB/decade</button><button data-k="b">−20 dB/decade</button><button data-k="c">−40 dB/decade</button><button data-k="d">0 dB/decade</button></div>
+<div class="exp">The zero at 10 adds +20; the double pole at 100 adds $-40$. Slope: 0 up to 10, then +20, then $+20-40=-20$ dB/decade above 100.</div></div>
+</div>
+</section>
