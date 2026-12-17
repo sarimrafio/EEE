@@ -1,0 +1,308 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">Everything so far used <i>one</i> source and <i>one</i> load. Power stations do not work like that. They generate, and factories use, <b>three</b> sinusoidal voltages at once, all with the same frequency but shifted 120° from each other. This is a <b>three-phase (polyphase) system</b>. It is cheaper to build, runs motors more smoothly and wastes less copper than single-phase, and it is the reason the lines you see on pylons come in threes.</p>
+
+<div class="hflow">
+<div class="st"><b>1 · The generator</b>Three coils, 120° apart, one rotating magnet: three voltages whose sum is always zero.</div>
+<div class="st"><b>2 · Phase sequence</b>ABC or ACB: which phase peaks first. Swap two lines and it reverses.</div>
+<div class="st"><b>3 · The Y connection</b>Line voltage = √3 × phase voltage, 30° ahead. Line current = phase current.</div>
+<div class="st"><b>4 · The Δ connection</b>Line voltage = phase voltage. Line current = √3 × phase current.</div>
+<div class="st"><b>5 · Three-phase power</b>$P=\sqrt3\,V_LI_L\cos\varphi$, and the total power never pulsates.</div>
+<div class="st"><b>6 · Measuring and unbalance</b>Two wattmeters measure everything; an unbalanced Y needs a neutral wire.</div>
+</div>
+
+<div class="callout intuition"><span class="ct">One idea for the whole lecture</span>
+<p>Treat a balanced three-phase circuit as <b>one phase</b> and multiply by three. Everything is the same in the other two phases, just shifted by 120° and 240°. So you only ever solve a single-phase circuit, and the only new facts are the $\sqrt3$ and the $30^\circ$ that appear when you go between a <i>line</i> quantity (between two wires) and a <i>phase</i> quantity (across one winding or one load branch).</p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Boylestad <i>Introductory Circuit Analysis</i>, Ch. 24 (Examples 24.1 and 24.2 are worked here); Sadiku <i>Fundamentals of Electric Circuits</i>, Ch. 12 (three-phase circuits, unbalanced systems and the two-wattmeter method).</p></div>
+</section>
+
+<section class="sec" id="s-gen">
+<h2><span class="n">1</span>The three-phase generator</h2>
+<h3>1.1 One magnet, three coils</h3>
+<p>A single-phase generator has one coil. Spin a magnet past it and you get one sinusoid. A <b>three-phase generator</b> puts <b>three identical coils</b>, A, B and C, round the stator, spaced <b>120°</b> apart in space. The same rotating magnet sweeps past each coil in turn, so each coil gives the same sinusoid, but <b>delayed by one third of a cycle</b> from the previous one.</p>
+
+{{fig:l8_generator|<b>A three-phase generator.</b> The rotating magnet cuts coil A first, then coil B 120° later, then coil C. The voltage frequency depends on the pole count and speed: $f=Pn/120$.}}
+
+<p>With the phase-A voltage as the reference:</p>
+<div class="formula"><span class="ft">The three phase voltages (sequence ABC)</span>
+$$e_{AN}=E_m\sin\omega t,\qquad e_{BN}=E_m\sin(\omega t-120^\circ),\qquad e_{CN}=E_m\sin(\omega t-240^\circ)=E_m\sin(\omega t+120^\circ)$$
+</div>
+<p>As phasors (rms): $\mathbf E_{AN}=E\angle0^\circ$, $\mathbf E_{BN}=E\angle-120^\circ$, $\mathbf E_{CN}=E\angle+120^\circ$. The letter N stands for the common <b>neutral</b> point where the three coils are joined.</p>
+
+<div class="callout key"><span class="ct">The sum is always zero</span>
+<p>Three equal phasors 120° apart form a closed equilateral triangle when placed tip to tail, so $\mathbf E_{AN}+\mathbf E_{BN}+\mathbf E_{CN}=0$. In the time domain: at every instant $e_{AN}+e_{BN}+e_{CN}=0$. Check at $\omega t=0$: $0+\sin(-120^\circ)+\sin(120^\circ)=-0.866+0.866=0$ ✓. This is why a balanced three-phase system needs <b>no return current</b> in a neutral wire.</p></div>
+
+{{fig:l8_waves|<b>Three sinusoids and their phasors.</b> The three curves are identical but shifted by 120°. Add the three heights at any angle and you get zero (gold line).}}
+
+<div class="widget" data-w="l8-phasors" data-title="Try it: rotating phasors and the zero sum" data-desc="Drag ωt and watch the three phasors turn together. The height of each tip is that phase's voltage. Switch the sequence to ACB."></div>
+
+<h3>1.2 Why use three phases?</h3>
+<div class="tablewrap"><table class="t">
+<tr><th>Advantage</th><th>Why</th></tr>
+<tr><td>Less copper</td><td>For the same power, same line voltage and same line losses, three wires need about <b>75 %</b> of the copper of a single-phase line (Example 1, below), a saving of 25 %.</td></tr>
+<tr><td>Steady power</td><td>The total instantaneous power is <b>constant</b> (Section 5). Single-phase power pulsates at twice the line frequency.</td></tr>
+<tr><td>Self-starting motors</td><td>Three coils give a <b>rotating</b> magnetic field, so a three-phase induction motor starts by itself, with nearly constant torque.</td></tr>
+<tr><td>Higher efficiency and power factor</td><td>A three-phase machine is smaller, lighter and more efficient than a single-phase machine of the same rating.</td></tr>
+<tr><td>Two voltages in one</td><td>A Y system supplies both a line voltage (for big loads) and a lower phase voltage (for small loads).</td></tr>
+</table></div>
+<p>The disadvantages are modest: more wires and more expensive switchgear, more maintenance, and somewhat more noise. For anything above a few kilowatts they are well worth paying.</p>
+
+<div class="example"><div class="eh"><b>Worked example 1</b><span>how much copper does three-phase save?</span></div><div class="eb">
+<p><b>Problem.</b> The same power $P$ at the same load voltage $V$ (unity power factor) is delivered either by a single-phase two-wire line or a balanced three-phase three-wire line. Both lines must have the <b>same total copper loss</b>. Compare the copper needed.</p>
+<ol class="steps">
+<li>Single-phase: current $I_1=P/V$, two wires of resistance $R_1$ each, loss $=2I_1^2R_1$.</li>
+<li>Three-phase with line voltage $V$: current $I_3=P/(\sqrt3V)=I_1/\sqrt3$, three wires of resistance $R_3$, loss $=3I_3^2R_3=3\cdot\dfrac{I_1^2}{3}R_3=I_1^2R_3$.</li>
+<li>Equal loss: $I_1^2R_3=2I_1^2R_1$, so $R_3=2R_1$. A wire with twice the resistance has <b>half the cross-section</b>: $A_3=A_1/2$.</li>
+<li>Copper volume is proportional to (number of wires) × (area): single phase $2A_1$; three-phase $3\times A_1/2=1.5A_1$.</li>
+<li>Ratio $=1.5/2=0.75$.</li>
+</ol>
+<div class="answer">Three-phase needs 75 % of the copper: a 25 % saving, which is the figure on the slides.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-seq">
+<h2><span class="n">2</span>Phase sequence</h2>
+<p>The <b>phase sequence</b> tells you the order in which the phase voltages reach their positive peaks. Picture the three phasors rotating counter-clockwise past a fixed point $P$ on the page. If they pass in the order A, then B, then C, the sequence is <b>ABC</b> (also called positive sequence). If they pass A, C, B, it is <b>ACB</b> (negative sequence).</p>
+
+{{fig:l8_sequence|<b>Phase sequence.</b> Rotating counter-clockwise, ABC passes the fixed point P in the order A, B, C. Swapping the labels of B and C gives ACB.}}
+
+<div class="callout key"><span class="ct">Why you must care</span>
+<p>Sequence decides the <b>direction a three-phase motor turns</b>. Swap any two of the three supply lines and the sequence reverses, and so does the motor. For a Y-connected source, ABC means $\mathbf E_{BN}$ lags $\mathbf E_{AN}$ by 120°. In this lecture every example uses <b>ABC</b> unless it says otherwise.</p></div>
+
+<div class="callout warn"><span class="ct">Convention check</span>
+<p>Always draw $\mathbf V_{AN}$ at $0^\circ$ for ABC, with $\mathbf V_{BN}$ at $-120^\circ$ and $\mathbf V_{CN}$ at $+120^\circ$. If your textbook example sets a <i>line</i> voltage to $0^\circ$ instead (as Example 2 does with $\mathbf E_{AB}$), every phase voltage shifts by 30° with it.</p></div>
+</section>
+
+<section class="sec" id="s-y">
+<h2><span class="n">3</span>The Y (star) connection</h2>
+<h3>3.1 Joining the coils</h3>
+<p>Join one end of each of the three generator coils at a common point, the <b>neutral</b>. The three free ends become the three <b>lines</b> A, B, C. The load can be wired in the same pattern, giving a <b>Y–Y</b> system. If a fourth wire joins the two neutral points, it is a <b>four-wire</b> system; without it, a three-wire system.</p>
+
+{{fig:l8_y_connection|<b>A Y–Y four-wire system.</b> Each load branch is in series with one generator coil, so the line current equals the phase current. The line voltage is measured between two lines.}}
+
+<h3>3.2 Line and phase quantities</h3>
+<p>Two words must be kept apart:</p>
+<ul>
+<li><b>Phase voltage</b> $V_\varphi$ and <b>phase current</b> $I_\varphi$: across, and through, one coil or one load branch.</li>
+<li><b>Line voltage</b> $V_L$ and <b>line current</b> $I_L$: between two lines, and in one line.</li>
+</ul>
+<p>In a Y connection each line is in series with one phase, so</p>
+<div class="formula"><span class="ft">Y connection, currents</span>
+$$I_L=I_\varphi$$
+</div>
+<p>The line voltage is the difference of two phase voltages: going from line B to line A through the neutral, $\mathbf V_{AB}=\mathbf V_{AN}-\mathbf V_{BN}$.</p>
+
+{{fig:l8_line_phase|<b>Where the √3 and the 30° come from.</b> Subtracting $\mathbf V_{BN}$ from $\mathbf V_{AN}$ means adding $-\mathbf V_{BN}$ (dashed). The two phasors are 60° apart, so the sum has length $2V_\varphi\cos30^\circ=\sqrt3V_\varphi$ and sits halfway between them, 30° ahead of $\mathbf V_{AN}$.}}
+
+<div class="formula"><span class="ft">Y connection, voltages (sequence ABC)</span>
+$$V_L=\sqrt3\,V_\varphi,\qquad \mathbf V_{AB}=\sqrt3\,V_\varphi\angle30^\circ,\quad \mathbf V_{BC}=\sqrt3\,V_\varphi\angle-90^\circ,\quad \mathbf V_{CA}=\sqrt3\,V_\varphi\angle150^\circ$$
+</div>
+<p>Each line voltage <b>leads</b> its first phase voltage by $30^\circ$. The three line voltages are themselves a balanced set, also 120° apart, and also summing to zero.</p>
+<div class="callout exam"><span class="ct">Numbers to recognise</span>
+<p>A 400 V supply is $V_L=400$ V, so the phase voltage is $400/\sqrt3=230.9$ V. An 11 kV line has a phase voltage of $11/\sqrt3=6.35$ kV. A 120 V phase gives a 207.8 V line voltage. Three-phase ratings are always quoted as <b>line voltage</b> unless stated.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 2</b><span>Y–Y four-wire (Boylestad Example 24.1)</span></div><div class="eb">
+<p><b>Problem.</b> A Y-connected generator, sequence ABC, has phase voltage $E_\varphi=120$ V. It feeds a balanced Y-connected load with $\mathbf Z_\varphi=3+j4\ \Omega$ per phase through four wires. Find the line voltage, the line currents, the neutral current and the power.</p>
+<ol class="steps">
+<li>Line voltage $=\sqrt3\times120=207.8$ V.</li>
+<li>Load impedance: $\mathbf Z_\varphi=3+j4=5\angle53.13^\circ\ \Omega$.</li>
+<li>Phase A: $\mathbf I_A=\dfrac{120\angle0^\circ}{5\angle53.13^\circ}=24\angle-53.13^\circ$ A. The other two phases are the same size and shifted by 120°: $\mathbf I_B=24\angle-173.13^\circ$ A, $\mathbf I_C=24\angle+66.87^\circ$ A.</li>
+<li>Line current = phase current in a Y, so $I_L=24$ A.</li>
+<li>Neutral current: $\mathbf I_N=\mathbf I_A+\mathbf I_B+\mathbf I_C=0$, because the three currents form a closed triangle.</li>
+<li>Power: $P=3I^2R=3\times24^2\times3=5184$ W. Check with the three-phase formula: $\sqrt3\times207.8\times24\times\cos53.13^\circ=\sqrt3\times207.8\times24\times0.6=5184$ W ✓. Also $S=3\times120\times24=8640$ VA, $Q=6912$ var.</li>
+</ol>
+<div class="answer">$V_L=207.8$ V; $I_A=24\angle-53.13^\circ$, $I_B=24\angle-173.13^\circ$, $I_C=24\angle66.87^\circ$ A; $I_N=0$; $P=5184$ W, $Q=6912$ var, $S=8640$ VA.</div>
+</div></div>
+
+{{fig:l8_yy_example|<b>Example 2 as phasors.</b> Each current lags its own phase voltage by 53.13° (the load angle). Placed tip to tail the three currents close into a triangle, which is why no current flows in the neutral wire.}}
+
+<div class="callout analogy"><span class="ct">Why the neutral carries nothing</span>
+<p>Think of three people rowing in a boat, each pulling with the same force but at 120° from each other. The boat does not move: the pulls cancel. The neutral wire is the "anchor" that would have to take up any leftover pull, and when the load is balanced there is none. If the loads are unequal (Section 6) the leftover appears as neutral current.</p></div>
+</section>
+
+<section class="sec" id="s-delta">
+<h2><span class="n">4</span>The Δ (delta) connection</h2>
+<h3>4.1 The triangle</h3>
+<p>Join the three branches end to end in a closed triangle and take a line from each corner. This is the <b>Δ connection</b>. It has no neutral point, so it is always a three-wire system. Now each branch sits <b>directly between two lines</b>, so:</p>
+<div class="formula"><span class="ft">Δ connection, voltages</span>
+$$V_L=V_\varphi$$
+</div>
+<p>At each corner the line current splits into two branch currents. Applying Kirchhoff's current law at corner A: $\mathbf I_A=\mathbf I_{AB}-\mathbf I_{CA}$. The same geometry as before gives</p>
+<div class="formula"><span class="ft">Δ connection, currents (sequence ABC)</span>
+$$I_L=\sqrt3\,I_\varphi,\qquad \mathbf I_A=\sqrt3\,I_\varphi\angle(\theta-30^\circ)\ \text{ if }\ \mathbf I_{AB}=I_\varphi\angle\theta$$
+</div>
+<p>So each <b>line current lags</b> its phase current by 30° (the mirror image of the Y voltages, which lead).</p>
+
+{{fig:l8_delta|<b>The Δ connection.</b> Each branch has the full line voltage across it. Subtracting two phase currents gives a line current √3 times larger and turned by −30°.}}
+
+<h3>4.2 Summary of the two connections</h3>
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>Y (star)</th><th>Δ (delta)</th></tr>
+<tr><td>Line voltage</td><td>$V_L=\sqrt3\,V_\varphi$, leading by 30°</td><td>$V_L=V_\varphi$</td></tr>
+<tr><td>Line current</td><td>$I_L=I_\varphi$</td><td>$I_L=\sqrt3\,I_\varphi$, lagging by 30°</td></tr>
+<tr><td>Neutral wire</td><td>Available (4-wire)</td><td>None</td></tr>
+<tr><td>Power per phase</td><td colspan="2">$V_\varphi I_\varphi\cos\varphi$, so the total is $3V_\varphi I_\varphi\cos\varphi$ in both cases</td></tr>
+</table></div>
+
+<div class="example"><div class="eh"><b>Worked example 3</b><span>Y source, Δ load (Boylestad Example 24.2)</span></div><div class="eb">
+<p><b>Problem.</b> A three-wire, Y-connected generator, sequence ABC, has line voltage $\mathbf E_{AB}=150\angle0^\circ$ V. It feeds a balanced Δ load of $\mathbf Z_\varphi=6+j8\ \Omega$ per branch. Find the phase currents in the load, the line currents, the generator phase voltage and the power.</p>
+<ol class="steps">
+<li>The Δ branches are across the lines, so each branch voltage is $150$ V: $\mathbf V_{ab}=150\angle0^\circ$, $\mathbf V_{bc}=150\angle-120^\circ$, $\mathbf V_{ca}=150\angle+120^\circ$.</li>
+<li>$\mathbf Z_\varphi=6+j8=10\angle53.13^\circ\ \Omega$, so $\mathbf I_{ab}=\dfrac{150\angle0^\circ}{10\angle53.13^\circ}=15\angle-53.13^\circ$ A, $\mathbf I_{bc}=15\angle-173.13^\circ$ A, $\mathbf I_{ca}=15\angle66.87^\circ$ A.</li>
+<li>Line current: $I_L=\sqrt3\times15=25.98$ A. In phasors, $\mathbf I_A=\mathbf I_{ab}-\mathbf I_{ca}=25.98\angle-83.13^\circ$ A, then $\mathbf I_B=25.98\angle156.87^\circ$ A and $\mathbf I_C=25.98\angle36.87^\circ$ A. (The slide quotes 25.95 A; the exact value is 25.98 A.)</li>
+<li>Generator phase voltage: $150/\sqrt3=86.6$ V, so $\mathbf E_{AN}=86.6\angle-30^\circ$ V (a line voltage set to $0^\circ$ puts the phase voltage 30° behind it).</li>
+<li>Power: $P=3\times15^2\times6=4050$ W; $Q=3\times15^2\times8=5400$ var; $S=6750$ VA. Check: $\sqrt3\times150\times25.98\times0.6=4050$ W ✓.</li>
+</ol>
+<div class="answer">$I_\varphi=15$ A, $I_L=25.98$ A, $E_\varphi=86.6$ V, $P=4050$ W, $Q=5400$ var, $S=6750$ VA.</div>
+</div></div>
+
+<h3>4.3 Δ–Y equivalence: turning a Δ into a Y</h3>
+<p>To analyse a Δ load with the single-phase method, replace it with the Y that draws the <b>same line currents</b>. For a balanced load the branch impedances are related by</p>
+<div class="formula"><span class="ft">Balanced Δ to Y</span>
+$$\mathbf Z_Y=\frac{\mathbf Z_\Delta}{3}$$
+</div>
+<p>Check with Example 3: the equivalent Y has $\mathbf Z_Y=(6+j8)/3=3.33\angle53.13^\circ\ \Omega$ and phase voltage $86.6\angle-30^\circ$ V, giving $\mathbf I_A=\dfrac{86.6\angle-30^\circ}{3.33\angle53.13^\circ}=25.98\angle-83.13^\circ$ A, exactly the Δ answer ✓.</p>
+
+<div class="example"><div class="eh"><b>Worked example 4</b><span>same three resistors, Y or Δ?</span></div><div class="eb">
+<p><b>Problem.</b> Three $10\ \Omega$ resistors are connected across a 400 V three-phase supply, first in Y and then in Δ. Find the line current and total power each time.</p>
+<ol class="steps">
+<li><b>Y:</b> $V_\varphi=400/\sqrt3=230.94$ V; $I_L=I_\varphi=230.94/10=23.09$ A; $P=3\times23.09^2\times10=16\,000$ W.</li>
+<li><b>Δ:</b> $V_\varphi=400$ V; $I_\varphi=400/10=40$ A; $I_L=\sqrt3\times40=69.28$ A; $P=3\times40^2\times10=48\,000$ W.</li>
+<li>Ratio: $48\,000/16\,000=3$ and $69.28/23.09=3$.</li>
+</ol>
+<div class="answer">Y: 23.09 A and 16 kW. Δ: 69.28 A and 48 kW. The Δ draws exactly <b>three times</b> the line current and the power.</div>
+</div></div>
+
+<div class="widget" data-w="l8-yd" data-title="Try it: the same load in Y and in Δ" data-desc="Change the line voltage and the load per phase, then flip between Y and Δ to see every phase and line quantity. The curves show that Δ always gives three times the power."></div>
+</section>
+
+<section class="sec" id="s-power">
+<h2><span class="n">5</span>Three-phase power</h2>
+<h3>5.1 Balanced power in one formula</h3>
+<p>Each phase delivers $P_\varphi=V_\varphi I_\varphi\cos\varphi$, where $\varphi$ is the angle between that phase's voltage and its current, that is, the <b>load</b> impedance angle. For three balanced phases the total is three times that. Writing it with line quantities (this works for Y and for Δ):</p>
+<div class="formula"><span class="ft">Total three-phase power</span>
+$$P=3V_\varphi I_\varphi\cos\varphi=\sqrt3\,V_LI_L\cos\varphi\qquad Q=\sqrt3\,V_LI_L\sin\varphi\qquad S=\sqrt3\,V_LI_L$$
+</div>
+<div class="callout warn"><span class="ct">Which angle?</span>
+<p>$\varphi$ is the angle of the <b>load impedance</b> (the angle between one phase voltage and the current in <i>that same phase</i>), not the 30° between line and phase voltages. The power factor $\cos\varphi$ is the same in each phase of a balanced load.</p></div>
+
+<h3>5.2 The total power never pulsates</h3>
+<p>In one phase, $p=v\,i$ has a constant part and a part at <b>twice</b> the line frequency: $p_A=V_\varphi I_\varphi[\cos\varphi-\cos(2\omega t-\varphi)]$. The other two phases are the same with $\omega t$ shifted by 120° and 240°, so their ripples are shifted by 240° and 480° (=120°). Three equal sinusoids spaced 120° apart add to zero, so</p>
+<div class="formula"><span class="ft">Instantaneous total power</span>
+$$p_A+p_B+p_C=3V_\varphi I_\varphi\cos\varphi=\text{constant}$$
+</div>
+
+{{fig:l8_power_wave|<b>Why three-phase motors run smoothly.</b> A single phase delivers power in pulses (and briefly returns some). Three phases, 120° apart, fill each other's gaps and add up to a perfectly flat line.}}
+
+<div class="widget" data-w="l8-power" data-title="Try it: single-phase ripple against steady three-phase power" data-desc="Change the load angle. The total always stays flat, whatever the power factor."></div>
+
+<div class="example"><div class="eh"><b>Worked example 5</b><span>motor current and power-factor correction</span></div><div class="eb">
+<p><b>Problem.</b> A balanced three-phase load takes $15$ kW at power factor $0.85$ lagging from a $400$ V, $50$ Hz supply. (a) Find the line current, $S$ and $Q$. (b) What capacitor per phase, connected in Δ or in Y, brings the power factor to unity?</p>
+<ol class="steps">
+<li>(a) $I_L=\dfrac{P}{\sqrt3V_L\cos\varphi}=\dfrac{15\,000}{\sqrt3\times400\times0.85}=25.47$ A.</li>
+<li>$S=P/\cos\varphi=15\,000/0.85=17.65$ kVA. $\sin\varphi=\sqrt{1-0.85^2}=0.527$, so $Q=S\sin\varphi=9.296$ kvar.</li>
+<li>(b) To reach unity the capacitors must supply all of $Q$: $Q_C=9.296$ kvar in total, i.e. $3.099$ kvar per phase.</li>
+<li><b>Δ-connected capacitors:</b> each has $V=400$ V, so $C=\dfrac{Q_\varphi}{\omega V^2}=\dfrac{3099}{2\pi\cdot50\cdot400^2}=61.6\ \mu$F.</li>
+<li><b>Y-connected capacitors:</b> each has $V=230.9$ V, so $C=\dfrac{3099}{2\pi\cdot50\cdot230.9^2}=184.9\ \mu$F: three times larger.</li>
+<li>After correction the line current is $P/(\sqrt3V_L)=15\,000/(\sqrt3\times400)=21.65$ A, down from 25.47 A.</li>
+</ol>
+<div class="answer">(a) $I_L=25.47$ A, $S=17.65$ kVA, $Q=9.30$ kvar. (b) $61.6\ \mu$F per phase in Δ, or $184.9\ \mu$F per phase in Y. Δ-connected capacitors need only one third of the capacitance.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-meas">
+<h2><span class="n">6</span>Measuring power, and unbalanced loads</h2>
+<h3>6.1 The two-wattmeter method</h3>
+<p>To measure the total power of a <b>three-wire</b> system, whatever the load, you only need <b>two</b> wattmeters. Put the current coil of each in two of the lines, and join both voltage coils to the third line, the common one.</p>
+
+{{fig:l8_two_watt|<b>Two-wattmeter connection.</b> The sum of the two readings is the total power for any balanced or unbalanced three-wire load.}}
+
+<p>For a balanced load of angle $\varphi$ the readings are</p>
+<div class="formula"><span class="ft">Two-wattmeter readings (balanced)</span>
+$$W_1=V_LI_L\cos(30^\circ-\varphi),\quad W_2=V_LI_L\cos(30^\circ+\varphi),\quad P=W_1+W_2=\sqrt3\,V_LI_L\cos\varphi$$
+$$\tan\varphi=\sqrt3\,\frac{W_1-W_2}{W_1+W_2}$$
+</div>
+<div class="callout key"><span class="ct">Reading the meters</span>
+<ul>
+<li>At unity power factor ($\varphi=0$) both read the same, $\tfrac{\sqrt3}2V_LI_L$.</li>
+<li>At $\cos\varphi=0.5$ ($\varphi=60^\circ$) one meter reads <b>zero</b>.</li>
+<li>Below 0.5 the second meter reads <b>backwards</b>: reverse its voltage coil and treat the reading as negative.</li>
+<li>If the load is purely reactive, the two readings are equal and opposite and the total is zero.</li>
+</ul></div>
+
+<div class="widget" data-w="l8-twowatt" data-title="Try it: the two wattmeters" data-desc="Change the load angle and watch the two readings split apart, one going to zero at 60° and negative beyond it."></div>
+
+<div class="example"><div class="eh"><b>Worked example 6</b><span>two-wattmeter method</span></div><div class="eb">
+<p><b>Problem.</b> (a) A balanced load with $V_L=400$ V, $I_L=10$ A, power factor $0.8$ lagging is measured by two wattmeters. Find both readings. (b) In another test the readings are $W_1=1500$ W and $W_2=500$ W. Find the total power and the power factor. (c) What are the readings at power factor 0.3 lagging with $V_L=400$ V, $I_L=10$ A?</p>
+<ol class="steps">
+<li>(a) $\varphi=\arccos0.8=36.87^\circ$. $W_1=4000\cos(30^\circ-36.87^\circ)=4000\cos(-6.87^\circ)=3971.3$ W; $W_2=4000\cos(66.87^\circ)=1571.3$ W. Sum $=5542.6$ W $=\sqrt3\times400\times10\times0.8$ ✓.</li>
+<li>(b) $P=1500+500=2000$ W. $\tan\varphi=\sqrt3\times\dfrac{1000}{2000}=0.866$, so $\varphi=40.89^\circ$ and $\cos\varphi=0.756$ lagging.</li>
+<li>(c) $\varphi=\arccos0.3=72.54^\circ$. $W_1=4000\cos(-42.54^\circ)=2947$ W; $W_2=4000\cos(102.54^\circ)=-868.6$ W (a <b>negative</b> reading). Total $=2078$ W $=\sqrt3\times4000\times0.3$ ✓.</li>
+</ol>
+<div class="answer">(a) 3971 W and 1571 W. (b) 2000 W, power factor 0.756. (c) 2947 W and −869 W, total 2078 W.</div>
+</div></div>
+
+<h3>6.2 Unbalanced loads</h3>
+<p>If the three load impedances differ, the three currents differ in size and angle, and they no longer add to zero. What happens next depends on whether there is a neutral wire.</p>
+<ul>
+<li><b>Four-wire Y:</b> the neutral wire holds the load neutral $n$ at the source neutral $N$, so each phase still sees exactly its own phase voltage. Solve each phase on its own; the neutral carries the leftover $\mathbf I_N=\mathbf I_A+\mathbf I_B+\mathbf I_C$.</li>
+<li><b>Three-wire Y:</b> with no neutral wire, the load neutral <b>floats</b> to a voltage $\mathbf V_{nN}$ away from the source neutral. Then the phase voltages across the loads are no longer equal; some loads get too much and some too little. This is the main reason that unbalanced loads use a neutral wire.</li>
+</ul>
+
+<div class="example"><div class="eh"><b>Worked example 7</b><span>unbalanced Y, with and without a neutral</span></div><div class="eb">
+<p><b>Problem.</b> A four-wire Y supply with $V_\varphi=120$ V, sequence ABC, feeds $\mathbf Z_a=10\ \Omega$, $\mathbf Z_b=6+j8\ \Omega$, $\mathbf Z_c=8-j6\ \Omega$. Find the line currents, the neutral current and the total power. Then find the neutral shift and the line currents if the neutral wire breaks.</p>
+<ol class="steps">
+<li>With the neutral present: $\mathbf I_a=\dfrac{120\angle0^\circ}{10}=12\angle0^\circ$ A; $\mathbf I_b=\dfrac{120\angle-120^\circ}{10\angle53.13^\circ}=12\angle-173.13^\circ$ A; $\mathbf I_c=\dfrac{120\angle120^\circ}{10\angle-36.87^\circ}=12\angle156.87^\circ$ A.</li>
+<li>All three are 12 A but they no longer sum to zero: $\mathbf I_N=\mathbf I_a+\mathbf I_b+\mathbf I_c=(12-11.914-11.039)+j(-1.435+4.706)=-10.95+j3.27=11.43\angle163.3^\circ$ A.</li>
+<li>Power: only the resistive parts dissipate: $P=12^2(10+6+8)=3456$ W.</li>
+<li>Without the neutral, the shift of the load neutral is $\mathbf V_{nN}=\dfrac{\mathbf V_{AN}/\mathbf Z_a+\mathbf V_{BN}/\mathbf Z_b+\mathbf V_{CN}/\mathbf Z_c}{1/\mathbf Z_a+1/\mathbf Z_b+1/\mathbf Z_c}=47.46\angle168.1^\circ$ V.</li>
+<li>Each load current is now $(\mathbf V_{xN}-\mathbf V_{nN})/\mathbf Z_x$: $\mathbf I_a=16.67\angle-3.4^\circ$ A, $\mathbf I_b=11.45\angle-149.9^\circ$ A, $\mathbf I_c=9.51\angle135.1^\circ$ A. They now sum to zero, but load A carries 16.67 A instead of 12 A and load C only 9.51 A.</li>
+</ol>
+<div class="answer">With neutral: 12 A in every line, $I_N=11.43$ A, $P=3456$ W. Without neutral: $V_{nN}=47.5$ V, line currents 16.67 A, 11.45 A and 9.51 A.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">7</span>Recap and quiz</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Topic</th><th>Key result</th></tr>
+<tr><td>Phase voltages</td><td>Equal size, 120° apart: $0^\circ$, $-120^\circ$, $+120^\circ$ for ABC; their sum is zero</td></tr>
+<tr><td>Phase sequence</td><td>ABC or ACB; swapping any two lines reverses it (and a motor's direction)</td></tr>
+<tr><td>Y connection</td><td>$V_L=\sqrt3V_\varphi$ (leads by 30°), $I_L=I_\varphi$, neutral available</td></tr>
+<tr><td>Δ connection</td><td>$V_L=V_\varphi$, $I_L=\sqrt3I_\varphi$ (lags by 30°), no neutral</td></tr>
+<tr><td>Δ ↔ Y</td><td>$\mathbf Z_Y=\mathbf Z_\Delta/3$; the same load in Δ draws 3× the power of Y</td></tr>
+<tr><td>Power</td><td>$P=\sqrt3V_LI_L\cos\varphi$, $Q=\sqrt3V_LI_L\sin\varphi$, $S=\sqrt3V_LI_L$; total instantaneous power is constant</td></tr>
+<tr><td>Two wattmeters</td><td>$P=W_1+W_2$; $\tan\varphi=\sqrt3(W_1-W_2)/(W_1+W_2)$; one reads zero at pf 0.5</td></tr>
+<tr><td>Unbalanced</td><td>Four-wire: $I_N=I_A+I_B+I_C$; three-wire: the neutral floats and the phase voltages become unequal</td></tr>
+</table></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="c"><div class="qq">1. A Y-connected supply has a line voltage of 400 V. The phase voltage is about…</div>
+<div class="opts"><button data-k="a">133 V</button><button data-k="b">400 V</button><button data-k="c">231 V</button><button data-k="d">693 V</button></div>
+<div class="exp">$V_\varphi=V_L/\sqrt3=400/1.732=230.9$ V.</div></div>
+
+<div class="quiz" data-ans="a"><div class="qq">2. A balanced Δ load has a phase current of 10 A. The line current is…</div>
+<div class="opts"><button data-k="a">17.3 A</button><button data-k="b">10 A</button><button data-k="c">5.77 A</button><button data-k="d">30 A</button></div>
+<div class="exp">In a Δ, $I_L=\sqrt3I_\varphi=1.732\times10=17.3$ A.</div></div>
+
+<div class="quiz" data-ans="d"><div class="qq">3. A balanced load has $V_L=400$ V, $I_L=10$ A and power factor 0.5. The total power is…</div>
+<div class="opts"><button data-k="a">2000 W</button><button data-k="b">6928 W</button><button data-k="c">1155 W</button><button data-k="d">3464 W</button></div>
+<div class="exp">$P=\sqrt3\times400\times10\times0.5=3464$ W.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">4. Two of the three supply lines to a three-phase motor are swapped. The motor…</div>
+<div class="opts"><button data-k="a">stops</button><button data-k="b">runs in the opposite direction</button><button data-k="c">runs at double speed</button><button data-k="d">draws no current</button></div>
+<div class="exp">Swapping two lines turns ABC into ACB, which reverses the direction of the rotating magnetic field.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">5. Two wattmeters read 1500 W and 500 W. The total power is…</div>
+<div class="opts"><button data-k="a">1000 W</button><button data-k="b">3464 W</button><button data-k="c">2000 W</button><button data-k="d">750 W</button></div>
+<div class="exp">$P=W_1+W_2=1500+500=2000$ W. (The difference is only used to find the angle.)</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">6. The same three impedances, first connected in Δ and then reconnected in Y on the same supply. The power in Y is…</div>
+<div class="opts"><button data-k="a">three times larger</button><button data-k="b">one third as large</button><button data-k="c">the same</button><button data-k="d">$\sqrt3$ times larger</button></div>
+<div class="exp">In Y each impedance sees $V_L/\sqrt3$ instead of $V_L$, so its power falls by a factor $3$.</div></div>
+</div>
+</section>
