@@ -12,35 +12,36 @@ interactive simulations you can drag sliders on, fully worked examples and a sho
 > (examples are the same *type* as the course examples, with different numbers).
 > Always cross-check with your own lecture slides and textbook.
 
-## Deploy on Vercel
-
-This is a plain static site, so there is **no build step**.
-
-1. On [vercel.com](https://vercel.com) choose **Add New → Project** and import this GitHub repository.
-2. Leave **Framework Preset** as **Other**. Leave Build Command and Install Command empty.
-   Leave **Output Directory** as the project root (the included `vercel.json` already sets this).
-3. Press **Deploy**. Every later `git push` to `main` redeploys automatically.
-
-(It also works on any other static host, for example GitHub Pages: Settings → Pages →
-Deploy from a branch → `main` / root.)
-
-## Open it on your computer
-
-Open `index.html` in any browser. Everything (including the maths font) is bundled, so
-it also works offline.
-
-## Rebuild after editing
-
-The pages are generated from `src/` by a small Python script (Python 3, no packages needed):
+## Run it
 
 ```
-python3 tools/build.py
+npm ci
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
 ```
 
-* `src/*.html` — lecture text (KaTeX maths between `$...$`)
-* `tools/figs_lN.py` — the diagrams for lecture N, drawn as SVG by `tools/svglib.py`
-* `assets/js/lecN.js` — the interactive simulations for lecture N
-* `assets/css/style.css` — the black-and-gold theme (light theme via the ☀ button)
+Built with React 19, Vite, TypeScript and the [Astryx](https://astryx.design) design system
+(app shell, navigation, outline, buttons, theme). The home-page figure is an isometric
+[Hairline](https://github.com/lucasmarkes/hairline) drawing (`public/hairline-dynamo.html`).
+
+## Deploy
+
+* **Vercel**: import the repo (or run `vercel --prod`). `vercel.json` sets the Vite preset, `dist` output and SPA rewrites.
+* **Render**: New → Blueprint, pick this repo. `render.yaml` creates a static site (`npm ci && npm run build`, publish `dist`, rewrite `/*` to `/index.html`).
+
+## Where things are
+
+* `content/lecture-N.html`: lecture text (KaTeX maths between `$...$`) with `{{fig:name|caption}}` placeholders
+* `tools/figs_lN.py`: diagrams for lecture N, drawn as SVG by `tools/svglib.py`
+* `public/assets/js/lecN.js`: interactive simulations for lecture N
+* `src/styles/content.css`: lecture-body styles, all colours from Astryx tokens
+* `src/themes/acs/acsTheme.ts`: the gold accent theme
+
+After editing `content/` or `tools/figs_*.py`, regenerate the page bodies (Python 3, no packages) and commit `src/generated/`:
+
+```
+npm run content
+```
 
 ## Progress
 
