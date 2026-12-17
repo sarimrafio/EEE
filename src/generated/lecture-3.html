@@ -1,0 +1,285 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">Series and parallel reduction only gets you so far. Real circuits have several sources, loops that share branches, and bridges that cannot be reduced by eye. This lecture gives you <b>two systematic methods</b> that always work, <b>mesh analysis</b> (use KVL) and <b>nodal analysis</b> (use KCL), plus two tools that make circuits easier to attack: <b>source conversion</b> and the <b>Δ–Y transformation</b>.</p>
+
+<div class="hflow">
+<div class="st"><b>1 · Sources</b>Independent vs dependent. Know what each symbol promises.</div>
+<div class="st"><b>2 · Convert</b>Voltage source + Z ⇄ current source ∥ Z.</div>
+<div class="st"><b>3 · Mesh</b>Unknowns are loop currents; write KVL; solve.</div>
+<div class="st"><b>4 · Nodal</b>Unknowns are node voltages; write KCL; solve.</div>
+<div class="st"><b>5 · Δ ⇄ Y</b>Rewire three impedances to un-stick a bridge.</div>
+</div>
+
+<div class="callout intuition"><span class="ct">The one idea behind everything here</span>
+<p>Nothing new is being invented. Kirchhoff's two laws, plus Ohm's law with impedance ($\mathbf V=\mathbf I\mathbf Z$), already describe <b>every</b> linear AC circuit. Mesh and nodal analysis are just two disciplined ways of writing those laws down so that you end up with <i>exactly as many equations as unknowns</i>. The only difference from DC is that the numbers are complex.</p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Boylestad Ch. 18 (Methods of analysis and selected topics, ac) for sources, mesh, nodal and Δ–Y. Sadiku Ch. 10 (§10.2 nodal, §10.3 mesh) for the examples with supernodes and supermeshes.</p></div>
+</section>
+
+<section class="sec" id="s-src">
+<h2><span class="n">1</span>Independent and dependent sources</h2>
+<p>An <b>independent source</b> keeps its value no matter what is connected to it. It is drawn as a <b>circle</b>. A <b>dependent</b> (or <i>controlled</i>) source has a value that is set by a voltage or current <i>somewhere else</i> in the same circuit. It is drawn as a <b>diamond</b>.</p>
+
+<figure class="fig"><svg viewBox="0 0 900 368" role="img" aria-label="Symbols of independent and dependent sources" xmlns="http://www.w3.org/2000/svg"><text x="450" y="24" class="l b" text-anchor="middle">Independent sources: circle</text><text x="450" y="190" class="l b" text-anchor="middle">Dependent (controlled) sources: diamond</text><g transform="translate(250 130) rotate(-90)"><path d="M0 0 L17 0 M53 0 L70 0" class="w"/><circle cx="35" cy="0" r="18" class="bx"/><path d="M39 0 L47 0 M43 -4 L43 4 M23 0 L31 0" class="w thin"/></g><text x="277" y="93" class="l b" text-anchor="start">E</text><text x="277" y="109" class="s m" text-anchor="start">fixed value</text><g transform="translate(650 130) rotate(-90)"><path d="M0 0 L17 0 M53 0 L70 0" class="w"/><circle cx="35" cy="0" r="18" class="bx"/><path d="M26 0 L44 0" class="w thin"/><polygon points="44,0 37,-4.5 37,4.5" class="fw"/></g><text x="677" y="93" class="l b" text-anchor="start">I</text><text x="677" y="109" class="s m" text-anchor="start">fixed value</text><circle cx="250" cy="130" r="4" class="w fs"/><circle cx="250" cy="60" r="4" class="w fs"/><circle cx="650" cy="130" r="4" class="w fs"/><circle cx="650" cy="60" r="4" class="w fs"/><text x="250" y="160" class="s m" text-anchor="middle">its value never changes</text><text x="650" y="160" class="s m" text-anchor="middle">whatever the rest of the circuit does</text><g transform="translate(120 310) rotate(-90)"><path d="M0 0 L13 0 M57 0 L70 0" class="w"/><polygon points="35,-22 57,0 35,22 13,0" class="bx"/><path d="M40 0 L48 0 M44 -4 L44 4 M22 0 L30 0" class="w thin"/></g><text x="151" y="280" class="l b" text-anchor="start">μ V<tspan dy="4" font-size="74%">x</tspan></text><circle cx="120" cy="310" r="4" class="w fs"/><circle cx="120" cy="240" r="4" class="w fs"/><text x="120" y="338" class="s m" text-anchor="middle">voltage-controlled</text><text x="120" y="352" class="s m" text-anchor="middle">voltage source (VCVS)</text><g transform="translate(340 310) rotate(-90)"><path d="M0 0 L13 0 M57 0 L70 0" class="w"/><polygon points="35,-22 57,0 35,22 13,0" class="bx"/><path d="M25 0 L45 0" class="w thin"/><polygon points="45,0 38,-4.5 38,4.5" class="fw"/></g><text x="371" y="280" class="l b" text-anchor="start">g V<tspan dy="4" font-size="74%">x</tspan></text><circle cx="340" cy="310" r="4" class="w fs"/><circle cx="340" cy="240" r="4" class="w fs"/><text x="340" y="338" class="s m" text-anchor="middle">voltage-controlled</text><text x="340" y="352" class="s m" text-anchor="middle">current source (VCCS)</text><g transform="translate(560 310) rotate(-90)"><path d="M0 0 L13 0 M57 0 L70 0" class="w"/><polygon points="35,-22 57,0 35,22 13,0" class="bx"/><path d="M40 0 L48 0 M44 -4 L44 4 M22 0 L30 0" class="w thin"/></g><text x="591" y="280" class="l b" text-anchor="start">r I<tspan dy="4" font-size="74%">x</tspan></text><circle cx="560" cy="310" r="4" class="w fs"/><circle cx="560" cy="240" r="4" class="w fs"/><text x="560" y="338" class="s m" text-anchor="middle">current-controlled</text><text x="560" y="352" class="s m" text-anchor="middle">voltage source (CCVS)</text><g transform="translate(780 310) rotate(-90)"><path d="M0 0 L13 0 M57 0 L70 0" class="w"/><polygon points="35,-22 57,0 35,22 13,0" class="bx"/><path d="M25 0 L45 0" class="w thin"/><polygon points="45,0 38,-4.5 38,4.5" class="fw"/></g><text x="811" y="280" class="l b" text-anchor="start">β I<tspan dy="4" font-size="74%">x</tspan></text><circle cx="780" cy="310" r="4" class="w fs"/><circle cx="780" cy="240" r="4" class="w fs"/><text x="780" y="338" class="s m" text-anchor="middle">current-controlled</text><text x="780" y="352" class="s m" text-anchor="middle">current source (CCCS)</text><text x="450" y="214" class="s m" text-anchor="middle">value = (a constant) × (a voltage or current somewhere else in the circuit)</text></svg><figcaption><b>Independent sources</b> (circles) are fixed by themselves. <b>Dependent sources</b> (diamonds) are tied to a controlling voltage $V_x$ or current $I_x$ elsewhere in the circuit.</figcaption></figure>
+
+<p>There are four kinds of dependent source, named by <i>what controls them</i> and <i>what they produce</i>:</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Name</th><th>Produces</th><th>Controlled by</th><th>Equation</th><th>Gain has units of</th></tr>
+<tr><td>VCVS</td><td>voltage</td><td>a voltage</td><td>$E=\mu V_x$</td><td>none (V/V)</td></tr>
+<tr><td>VCCS</td><td>current</td><td>a voltage</td><td>$I=gV_x$</td><td>siemens (A/V)</td></tr>
+<tr><td>CCVS</td><td>voltage</td><td>a current</td><td>$E=rI_x$</td><td>ohms (V/A)</td></tr>
+<tr><td>CCCS</td><td>current</td><td>a current</td><td>$I=\beta I_x$</td><td>none (A/A)</td></tr>
+</table></div>
+
+<div class="callout analogy"><span class="ct">Think of a thermostat</span>
+<p>An independent source is a battery: 12 V, full stop. A dependent source is a heater driven by a thermostat: how much heat it produces depends on a reading taken somewhere else in the room. Transistors and op-amps are modelled this way: a small input voltage or current <i>controls</i> a larger output.</p></div>
+
+<div class="callout key"><span class="ct">The rule for dependent sources</span>
+<p>Treat a dependent source <b>exactly like an independent one while writing the equations</b>. Then, as a last step, replace the controlling quantity $V_x$ or $I_x$ by the unknowns (mesh currents or node voltages). That adds one equation's worth of substitution, nothing more.</p></div>
+</section>
+
+<section class="sec" id="s-conv">
+<h2><span class="n">2</span>Source conversion</h2>
+<p>A voltage source $\mathbf E$ in <b>series</b> with an impedance $\mathbf Z$ behaves, from the outside, exactly like a current source $\mathbf I$ in <b>parallel</b> with the same $\mathbf Z$ when</p>
+<div class="formula"><span class="ft">Source conversion</span>
+$$\mathbf I=\frac{\mathbf E}{\mathbf Z}\qquad\Longleftrightarrow\qquad \mathbf E=\mathbf I\,\mathbf Z$$
+</div>
+
+<figure class="fig"><svg viewBox="0 0 900 330" role="img" aria-label="Source conversion between a voltage source with series impedance and a current source with parallel impedance" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 250) rotate(-90)"><path d="M0 0 L62 0 M98 0 L160 0" class="w"/><circle cx="80" cy="0" r="18" class="bx"/><path d="M84 0 L92 0 M88 -4 L88 4 M68 0 L76 0" class="w thin"/></g><text x="53" y="175" class="l b" text-anchor="end">E</text><path d="M80 90 L110 90" class="w"/><g transform="translate(110 90) rotate(0)"><path d="M0 0 L47 0 M103 0 L150 0" class="w"/><rect x="47" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="185" y="68" class="l b" text-anchor="middle">Z</text><path d="M260 90 L320 90" class="w"/><path d="M80 250 L320 250" class="w"/><circle cx="320" cy="90" r="4" class="w fs"/><text x="330" y="95" class="l b" text-anchor="start">a</text><circle cx="320" cy="250" r="4" class="w fs"/><text x="330" y="255" class="l b" text-anchor="start">b</text><text x="200" y="292" class="l b" text-anchor="middle">Voltage source E in SERIES with Z</text><g transform="translate(560 250) rotate(-90)"><path d="M0 0 L62 0 M98 0 L160 0" class="w"/><circle cx="80" cy="0" r="18" class="bx"/><path d="M71 0 L89 0" class="w thin"/><polygon points="89,0 82,-4.5 82,4.5" class="fw"/></g><text x="533" y="175" class="l b" text-anchor="end">I</text><path d="M560 90 L700 90" class="w"/><path d="M560 250 L700 250" class="w"/><circle cx="660" cy="90" r="3.8" class="fw"/><circle cx="660" cy="250" r="3.8" class="fw"/><path d="M660 90 L660 120" class="w"/><g transform="translate(660 120) rotate(90)"><path d="M0 0 L22 0 M78 0 L100 0" class="w"/><rect x="22" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="684" y="175" class="l b" text-anchor="start">Z</text><path d="M660 220 L660 250" class="w"/><path d="M700 90 L760 90" class="w"/><path d="M700 250 L760 250" class="w"/><circle cx="760" cy="90" r="4" class="w fs"/><text x="770" y="95" class="l b" text-anchor="start">a</text><circle cx="760" cy="250" r="4" class="w fs"/><text x="770" y="255" class="l b" text-anchor="start">b</text><text x="660" y="292" class="l b" text-anchor="middle">Current source I in PARALLEL with Z</text><line x1="380" y1="150" x2="460" y2="150" class="sy"/><polygon points="470,150 460,154.2 460,145.8" class="fy"/><line x1="470" y1="190" x2="390" y2="190" class="sy"/><polygon points="380,190 390,185.8 390,194.2" class="fy"/><text x="425" y="138" class="l b ty" text-anchor="middle">I = E / Z</text><text x="425" y="218" class="l b ty" text-anchor="middle">E = I · Z</text><text x="450" y="24" class="s m" text-anchor="middle">Same Z, same terminals: seen from a–b the two boxes behave identically</text></svg><figcaption><b>Same Z, same terminals a–b.</b> To convert, keep Z, and change E ↔ I with Ohm's law.</figcaption></figure>
+
+<div class="callout intuition"><span class="ct">Why the two boxes are the same</span>
+<p>Put a wire across a–b (a short circuit). The voltage-source box then pushes $\mathbf E/\mathbf Z$ through the wire. The current-source box pushes its own $\mathbf I$ through the wire. These match when $\mathbf I=\mathbf E/\mathbf Z$. Leave a–b open: the first box shows $\mathbf E$ across the terminals, and the second shows $\mathbf I\mathbf Z$. These match too. Two measurements agree, and a linear box is fully described by two measurements, so <b>no load can tell them apart</b>.</p></div>
+
+<div class="callout warn"><span class="ct">Watch the direction</span>
+<p>The current source arrow points the way the <b>positive</b> terminal of the voltage source would push. If the + terminal of $\mathbf E$ is on top (terminal a), the current arrow points up toward a as well. A flipped arrow is the most common slip.</p></div>
+
+<div class="example"><div class="eh"><b>Worked example 1</b><span>source conversion</span></div><div class="eb">
+<p><b>Problem.</b> (a) Convert $\mathbf E=60\angle30^\circ$ V in series with $\mathbf Z=4+j3\ \Omega$ to a current source. (b) Convert $\mathbf I=2\angle0^\circ$ A in parallel with $\mathbf Z=6-j8\ \Omega$ to a voltage source.</p>
+<ol class="steps">
+<li>(a) $|\mathbf Z|=5$ and $\angle\mathbf Z=\tan^{-1}(3/4)=36.87^\circ$, so $\mathbf Z=5\angle36.87^\circ$. Then $\mathbf I=\mathbf E/\mathbf Z=\dfrac{60\angle30^\circ}{5\angle36.87^\circ}=12\angle-6.87^\circ$ A.</li>
+<li>(b) $\mathbf Z=6-j8=10\angle-53.13^\circ\ \Omega$. Then $\mathbf E=\mathbf I\mathbf Z=2\angle0^\circ\times10\angle-53.13^\circ=20\angle-53.13^\circ$ V.</li>
+</ol>
+<div class="answer">(a) $12\angle-6.87^\circ$ A ∥ $4+j3\ \Omega$. (b) $20\angle-53.13^\circ$ V in series with $6-j8\ \Omega$.</div>
+</div></div>
+
+<h3>2.1 With dependent sources</h3>
+<p>Conversion works the same way. The controlling variable just stays <i>symbolic</i>. For example, a voltage-controlled voltage source $\mathbf E=4\mathbf V_x$ in series with $\mathbf Z=8\ \Omega$ becomes a current source</p>
+$$\mathbf I=\frac{\mathbf E}{\mathbf Z}=\frac{4\mathbf V_x}{8}=0.5\,\mathbf V_x\ \ \text{(A)}\quad\text{in parallel with }8\ \Omega.$$
+<p>It is now a voltage-controlled <i>current</i> source with $g=0.5$ S. One restriction: you may only convert a source that is in series or parallel with an impedance, and the <b>controlling branch must not be the one you are converting</b>, otherwise you would remove the quantity that controls the source.</p>
+
+<div class="widget" data-w="l3-conv" data-title="Try it: two sources, one behaviour" data-desc="Change the source and the load. The load current is the same in the voltage-source model and the current-source model."></div>
+</section>
+
+<section class="sec" id="s-mesh">
+<h2><span class="n">3</span>Mesh analysis</h2>
+<p>KVL and KCL hold for phasors exactly as for DC: the phasor voltages around a loop add to zero, and the phasor currents at a node add to zero. That is why every DC technique carries over with $R\to\mathbf Z$.</p>
+
+<div class="callout key"><span class="ct">Mesh = a loop with no loop inside it</span>
+<p>Give each such window of the circuit its own <b>circulating current</b>. Where two meshes touch, the shared branch carries the <b>difference</b> of the two currents. Write KVL once per mesh and you have as many equations as unknowns.</p></div>
+
+<h3>3.1 The procedure</h3>
+<div class="hflow">
+<div class="st"><b>1</b>Draw a clockwise current in every mesh.</div>
+<div class="st"><b>2</b>Mark the polarity of each impedance from that current.</div>
+<div class="st"><b>3</b>KVL around each mesh. In a shared branch use (this mesh) − (neighbour).</div>
+<div class="st"><b>4</b>Solve the complex linear system.</div>
+</div>
+
+<figure class="fig"><svg viewBox="0 0 860 340" role="img" aria-label="Two-mesh AC circuit with clockwise mesh currents" xmlns="http://www.w3.org/2000/svg"><g transform="translate(90 260) rotate(-90)"><path d="M0 0 L67 0 M103 0 L170 0" class="w"/><circle cx="85" cy="0" r="18" class="bx"/><path d="M89 0 L97 0 M93 -4 L93 4 M73 0 L81 0" class="w thin"/></g><text x="63" y="173" class="l b" text-anchor="end">E₁</text><text x="63" y="189" class="s m" text-anchor="end">31∠0° V</text><path d="M90 90 L100 90" class="w"/><g transform="translate(100 90) rotate(0)"><path d="M0 0 L87 0 M143 0 L230 0" class="w"/><rect x="87" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="215" y="53" class="l b" text-anchor="middle">Z₁</text><text x="215" y="68" class="s m" text-anchor="middle">4 + j3 Ω</text><path d="M330 90 L330 130" class="w"/><g transform="translate(330 130) rotate(90)"><path d="M0 0 L17 0 M73 0 L90 0" class="w"/><rect x="17" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="354" y="173" class="l b" text-anchor="start">Z₂</text><text x="354" y="189" class="s m" text-anchor="start">−j4 Ω</text><path d="M330 220 L330 260" class="w"/><g transform="translate(330 90) rotate(0)"><path d="M0 0 L92 0 M148 0 L240 0" class="w"/><rect x="92" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="450" y="53" class="l b" text-anchor="middle">Z₃</text><text x="450" y="68" class="s m" text-anchor="middle">6 Ω</text><g transform="translate(570 260) rotate(-90)"><path d="M0 0 L67 0 M103 0 L170 0" class="w"/><circle cx="85" cy="0" r="18" class="bx"/><path d="M89 0 L97 0 M93 -4 L93 4 M73 0 L81 0" class="w thin"/></g><text x="597" y="173" class="l b" text-anchor="start">E₂</text><text x="597" y="189" class="s m" text-anchor="start">16∠90° V</text><path d="M90 260 L570 260" class="w"/><circle cx="330" cy="90" r="3.8" class="fw"/><circle cx="330" cy="260" r="3.8" class="fw"/><path d="M175.36 155 A40 40 0 1 1 203.27 214.43" class="si thin"/><polygon points="196.32,212.59 206.07,212.11 203.48,219.22" class="fi"/><text x="210" y="180" class="ti b l" text-anchor="middle">I₁</text><path d="M415.36 155 A40 40 0 1 1 443.27 214.43" class="sg thin"/><polygon points="436.32,212.59 446.07,212.11 443.48,219.22" class="fg"/><text x="450" y="180" class="tg b l" text-anchor="middle">I₂</text><text x="210" y="296" class="s m" text-anchor="middle">mesh 1</text><text x="450" y="296" class="s m" text-anchor="middle">mesh 2</text><text x="740" y="175" class="s m" text-anchor="start">In Z₂ the two</text><text x="740" y="192" class="s m" text-anchor="start">mesh currents meet:</text><text x="740" y="214" class="l b ty" text-anchor="start">I₁ − I₂</text></svg><figcaption><b>Two meshes, clockwise currents.</b> The middle branch Z₂ belongs to both meshes, so its current is I₁ − I₂ (downward).</figcaption></figure>
+
+<h3>3.2 The shortcut: read the equations off the circuit</h3>
+<p>When all sources are independent voltage sources and all currents are clockwise, the equations have a fixed pattern. Each equation is one mesh:</p>
+<div class="formula"><span class="ft">Mesh equations (pattern)</span>
+$$\begin{aligned}(\mathbf Z_1+\mathbf Z_2)\,\mathbf I_1-\mathbf Z_2\,\mathbf I_2&=\mathbf E_1\\ -\mathbf Z_2\,\mathbf I_1+(\mathbf Z_2+\mathbf Z_3)\,\mathbf I_2&=-\mathbf E_2\end{aligned}$$
+</div>
+<ul>
+<li><b>Diagonal</b> term: the <i>sum of all impedances in that mesh</i> (always positive).</li>
+<li><b>Off-diagonal</b> term: <i>minus</i> the impedance shared with the neighbour (negative, because clockwise currents flow in opposite directions through the shared branch).</li>
+<li><b>Right side</b>: the source voltages in that mesh, <b>+</b> if the source helps the clockwise current (you travel from − to +), <b>−</b> if it opposes.</li>
+</ul>
+
+<div class="example"><div class="eh"><b>Worked example 2</b><span>two-mesh AC circuit</span></div><div class="eb">
+<p><b>Problem.</b> In the figure above: $\mathbf E_1=31\angle0^\circ$ V, $\mathbf E_2=16\angle90^\circ$ V, $\mathbf Z_1=4+j3\ \Omega$, $\mathbf Z_2=-j4\ \Omega$, $\mathbf Z_3=6\ \Omega$. Find the mesh currents and the voltage across $\mathbf Z_2$.</p>
+<ol class="steps">
+<li><b>Mesh 1.</b> $E_1$ helps the clockwise current (it rises going up the left branch): $(4+j3-j4)\mathbf I_1-(-j4)\mathbf I_2=31$, i.e. $(4-j)\mathbf I_1+j4\,\mathbf I_2=31$.</li>
+<li><b>Mesh 2.</b> Going clockwise we move <i>down</i> through $E_2$ from its + to its − terminal, a drop, so it goes to the other side with a minus sign: $-(-j4)\mathbf I_1+(-j4+6)\mathbf I_2=-16j$, i.e. $j4\,\mathbf I_1+(6-j4)\mathbf I_2=-j16$.</li>
+<li><b>Determinant.</b> $\Delta=(4-j)(6-j4)-(j4)(j4)=(24-j16-j6-4)+16=36-j22$.</li>
+<li><b>Cramer's rule.</b> $\Delta_1=31(6-j4)-(j4)(-j16)=186-j124-64=122-j124$, so $\mathbf I_1=\dfrac{122-j124}{36-j22}=4-j1=4.123\angle-14.04^\circ$ A.</li>
+<li><b>Back-substitute</b> into mesh 1 to get $\mathbf I_2$: $j4\,\mathbf I_2=31-(4-j)(4-j)=31-(15-j8)=16+j8$, so $\mathbf I_2=\dfrac{16+j8}{j4}=2-j4=4.472\angle-63.43^\circ$ A. (Mesh 2 confirms it: $j4(4-j)+(6-j4)(2-j4)=-j16$ ✓.)</li>
+<li><b>Branch through $\mathbf Z_2$:</b> $\mathbf I_1-\mathbf I_2=(4-j)-(2-j4)=2+j3=3.606\angle56.31^\circ$ A (downward), so $\mathbf V_{Z_2}=(2+j3)(-j4)=12-j8=14.42\angle-33.69^\circ$ V.</li>
+</ol>
+<div class="answer">$\mathbf I_1=4.123\angle-14.04^\circ$ A, $\mathbf I_2=4.472\angle-63.43^\circ$ A, $\mathbf V_{Z_2}=14.42\angle-33.69^\circ$ V.</div>
+</div></div>
+
+<div class="callout exam"><span class="ct">Check yourself</span>
+<p>Plug the answers back into <b>both</b> mesh equations. If either is off, you have made a sign slip. In an exam this takes 30 seconds and catches most errors.</p></div>
+
+<div class="widget" data-w="l3-mesh" data-title="Try it: the two-mesh solver" data-desc="Change any source or impedance. The solver applies the mesh equations; the KVL residuals confirm both loops balance."></div>
+
+<h3>3.3 Special cases</h3>
+<div class="three">
+<div class="box"><b>Dependent voltage source</b>
+<p>Write KVL as usual, then replace its controlling variable by mesh currents. For $\mathbf E=\mu\mathbf V_x$ with $\mathbf V_x=(\mathbf I_1-\mathbf I_2)\mathbf Z_2$, the term becomes $\mu\mathbf Z_2(\mathbf I_1-\mathbf I_2)$. The coefficient matrix is no longer symmetric, and that is fine.</p></div>
+<div class="box"><b>Current source in one mesh only</b>
+<p>If the current source is in the <i>outer</i> branch of a single mesh, that mesh current <b>is</b> the source: $\mathbf I_k=\pm\mathbf I_s$. You lose one unknown and one equation.</p></div>
+<div class="box"><b>Current source shared by two meshes (supermesh)</b>
+<p>A current source has an undetermined voltage, so you cannot write KVL through it. <b>Open-circuit</b> the source, write one KVL around the merged outer loop (the <i>supermesh</i>), and add $\mathbf I_a-\mathbf I_b=\pm\mathbf I_s$ as the extra equation.</p></div>
+</div>
+
+<div class="callout warn"><span class="ct">Why a current source is awkward in mesh analysis</span>
+<p>A voltage source has a known voltage but an unknown current. A current source is the opposite: <b>known current, unknown voltage across it</b>. KVL needs every voltage in the loop, so a current source blocks the loop equation. That is exactly why the supermesh trick exists.</p></div>
+</section>
+
+<section class="sec" id="s-nodal">
+<h2><span class="n">4</span>Nodal analysis</h2>
+<p>Mesh analysis uses loop currents. Nodal analysis uses the other law: pick a <b>reference node</b> (0 V, "ground"), call the voltage of every other node $\mathbf V_1,\mathbf V_2,\dots$, and write KCL at each of those nodes. A circuit with $n$ nodes gives $n-1$ equations.</p>
+
+<div class="hflow">
+<div class="st"><b>1</b>Count nodes; pick the reference (usually the one with most branches).</div>
+<div class="st"><b>2</b>Label the other nodes $\mathbf V_1,\mathbf V_2,\dots$</div>
+<div class="st"><b>3</b>KCL at each node: <i>sum of currents leaving = 0</i>, with each branch current written as (V<sub>here</sub> − V<sub>there</sub>)/Z.</div>
+<div class="st"><b>4</b>Solve for the node voltages.</div>
+</div>
+
+<div class="callout key"><span class="ct">Pattern for nodal equations (use admittance $\mathbf Y=1/\mathbf Z$)</span>
+<p>For each node: <b>diagonal</b> = sum of all admittances connected to that node; <b>off-diagonal</b> = minus the admittance directly between the two nodes; <b>right side</b> = current sources pushing <i>into</i> the node.</p></div>
+
+<figure class="fig"><svg viewBox="0 0 860 320" role="img" aria-label="Two-node ladder network for nodal analysis" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 250) rotate(-90)"><path d="M0 0 L57 0 M93 0 L150 0" class="w"/><circle cx="75" cy="0" r="18" class="bx"/><path d="M66 0 L84 0" class="w thin"/><polygon points="84,0 77,-4.5 77,4.5" class="fw"/></g><text x="53" y="173" class="l b" text-anchor="end">I<tspan dy="4" font-size="74%">s</tspan></text><text x="53" y="189" class="s m" text-anchor="end">3∠0° A</text><path d="M80 100 L230 100" class="w"/><circle cx="230" cy="100" r="3.8" class="fw"/><text x="230" y="90" class="l b" text-anchor="middle">V₁</text><path d="M230 100 L230 150" class="w"/><g transform="translate(230 150) rotate(90)"><path d="M0 0 L-3 0 M53 0 L50 0" class="w"/><rect x="-3" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="254" y="173" class="l b" text-anchor="start">Z<tspan dy="4" font-size="74%">a</tspan></text><text x="254" y="189" class="s m" text-anchor="start">−j10 Ω</text><path d="M230 200 L230 250" class="w"/><g transform="translate(230 100) rotate(0)"><path d="M0 0 L97 0 M153 0 L250 0" class="w"/><rect x="97" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="355" y="63" class="l b" text-anchor="middle">Z<tspan dy="4" font-size="74%">b</tspan></text><text x="355" y="78" class="s m" text-anchor="middle">5 Ω</text><circle cx="480" cy="100" r="3.8" class="fw"/><text x="480" y="90" class="l b" text-anchor="middle">V₂</text><path d="M480 100 L480 150" class="w"/><g transform="translate(480 150) rotate(90)"><path d="M0 0 L-3 0 M53 0 L50 0" class="w"/><rect x="-3" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="504" y="173" class="l b" text-anchor="start">Z<tspan dy="4" font-size="74%">c</tspan></text><text x="504" y="189" class="s m" text-anchor="start">j10 Ω</text><path d="M480 200 L480 250" class="w"/><path d="M80 250 L480 250" class="w"/><circle cx="230" cy="250" r="3.8" class="fw"/><circle cx="480" cy="250" r="3.8" class="fw"/><line x1="355" y1="250" x2="355" y2="260" class="w"/><line x1="341" y1="260" x2="369" y2="260" class="w"/><line x1="346" y1="266" x2="364" y2="266" class="w"/><line x1="351" y1="272" x2="359" y2="272" class="w"/><text x="385" y="286" class="s m" text-anchor="start">reference (0 V)</text><line x1="212" y1="108" x2="212" y2="136" class="si"/><polygon points="212,144 208.64,136 215.36,136" class="fi"/><text x="204" y="130" class="s b ti" text-anchor="end">I<tspan dy="4" font-size="74%">a</tspan></text><text x="580" y="130" class="l b" text-anchor="start">KCL at node 1:</text><text x="580" y="158" class="s m" text-anchor="start">−I<tspan dy="4" font-size="74%">s</tspan><tspan dy="-4"> + V₁/Z</tspan><tspan dy="4" font-size="74%">a</tspan><tspan dy="-4"> + (V₁ − V₂)/Z</tspan><tspan dy="4" font-size="74%">b</tspan><tspan dy="-4"> = 0</tspan></text><text x="580" y="190" class="l b" text-anchor="start">KCL at node 2:</text><text x="580" y="218" class="s m" text-anchor="start">(V₂ − V₁)/Z<tspan dy="4" font-size="74%">b</tspan><tspan dy="-4"> + V₂/Z</tspan><tspan dy="4" font-size="74%">c</tspan><tspan dy="-4"> = 0</tspan></text></svg><figcaption><b>Two non-reference nodes</b> need two KCL equations. All unknown currents are taken as <i>leaving</i> the node being examined.</figcaption></figure>
+
+<div class="example"><div class="eh"><b>Worked example 3</b><span>nodal analysis</span></div><div class="eb">
+<p><b>Problem.</b> For the ladder above, $\mathbf I_s=3\angle0^\circ$ A, $\mathbf Z_a=-j10\ \Omega$, $\mathbf Z_b=5\ \Omega$, $\mathbf Z_c=j10\ \Omega$. Find $\mathbf V_1$ and $\mathbf V_2$.</p>
+<ol class="steps">
+<li><b>Admittances.</b> $\mathbf Y_a=1/(-j10)=+j0.1$ S, $\mathbf Y_b=0.2$ S, $\mathbf Y_c=1/(j10)=-j0.1$ S.</li>
+<li><b>Node 1:</b> $(\mathbf Y_a+\mathbf Y_b)\mathbf V_1-\mathbf Y_b\mathbf V_2=\mathbf I_s$ gives $(0.2+j0.1)\mathbf V_1-0.2\,\mathbf V_2=3$.</li>
+<li><b>Node 2:</b> $-\mathbf Y_b\mathbf V_1+(\mathbf Y_b+\mathbf Y_c)\mathbf V_2=0$ gives $-0.2\,\mathbf V_1+(0.2-j0.1)\mathbf V_2=0$, so $\mathbf V_2=\dfrac{0.2}{0.2-j0.1}\mathbf V_1=\dfrac{2}{2-j}\mathbf V_1$.</li>
+<li><b>Substitute</b> into node 1: $\Big[(0.2+j0.1)-\dfrac{0.04}{0.2-j0.1}\Big]\mathbf V_1=3$. Since $\dfrac{0.04}{0.2-j0.1}=\dfrac{0.04(0.2+j0.1)}{0.05}=0.16+j0.08$, the bracket is $0.04+j0.02$, hence $\mathbf V_1=\dfrac{3}{0.04+j0.02}=60-j30=67.08\angle-26.57^\circ$ V.</li>
+<li>$\mathbf V_2=\dfrac{2}{2-j}(60-j30)=\dfrac{2\cdot30(2-j)}{2-j}=60\angle0^\circ$ V.</li>
+</ol>
+<div class="answer">$\mathbf V_1=67.08\angle-26.57^\circ$ V, $\mathbf V_2=60\angle0^\circ$ V.</div>
+</div></div>
+
+<h3>4.1 Supernode: a voltage source between two nodes</h3>
+<p>Nodal analysis has the mirror-image problem of mesh analysis: a <i>voltage</i> source joining two non-reference nodes has an unknown current, so you cannot write KCL for either node alone. The fix is the same trick turned around: <b>merge the two nodes</b> into a <i>supernode</i>, write one KCL for the pair, and use the source itself as the extra equation.</p>
+
+<figure class="fig"><svg viewBox="0 0 860 320" role="img" aria-label="Supernode: an ideal voltage source between two non-reference nodes" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 250) rotate(-90)"><path d="M0 0 L57 0 M93 0 L150 0" class="w"/><circle cx="75" cy="0" r="18" class="bx"/><path d="M66 0 L84 0" class="w thin"/><polygon points="84,0 77,-4.5 77,4.5" class="fw"/></g><text x="53" y="173" class="l b" text-anchor="end">I<tspan dy="4" font-size="74%">s</tspan></text><text x="53" y="189" class="s m" text-anchor="end">5∠0° A</text><path d="M80 100 L200 100" class="w"/><circle cx="200" cy="100" r="3.8" class="fw"/><text x="200" y="90" class="l b" text-anchor="middle">V₁</text><path d="M200 100 L200 150" class="w"/><g transform="translate(200 150) rotate(90)"><path d="M0 0 L-3 0 M53 0 L50 0" class="w"/><rect x="-3" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="224" y="173" class="l b" text-anchor="start">Z<tspan dy="4" font-size="74%">a</tspan></text><text x="224" y="189" class="s m" text-anchor="start">4 Ω</text><path d="M200 200 L200 250" class="w"/><g transform="translate(200 100) rotate(0)"><path d="M0 0 L112 0 M148 0 L260 0" class="w"/><circle cx="130" cy="0" r="18" class="bx"/><path d="M118 0 L126 0 M122 -4 L122 4 M134 0 L142 0" class="w thin"/></g><text x="330" y="135" class="l b" text-anchor="middle">E</text><text x="330" y="151" class="s m" text-anchor="middle">12∠0° V</text><circle cx="460" cy="100" r="3.8" class="fw"/><text x="460" y="90" class="l b" text-anchor="middle">V₂</text><path d="M460 100 L460 150" class="w"/><g transform="translate(460 150) rotate(90)"><path d="M0 0 L-3 0 M53 0 L50 0" class="w"/><rect x="-3" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="484" y="173" class="l b" text-anchor="start">Z<tspan dy="4" font-size="74%">b</tspan></text><text x="484" y="189" class="s m" text-anchor="start">−j4 Ω</text><path d="M460 200 L460 250" class="w"/><path d="M80 250 L460 250" class="w"/><circle cx="200" cy="250" r="3.8" class="fw"/><circle cx="460" cy="250" r="3.8" class="fw"/><line x1="330" y1="250" x2="330" y2="260" class="w"/><line x1="316" y1="260" x2="344" y2="260" class="w"/><line x1="321" y1="266" x2="339" y2="266" class="w"/><line x1="326" y1="272" x2="334" y2="272" class="w"/><rect x="165" y="46" width="430" height="176" rx="14" class="fn sy dash"/><text x="380" y="28" class="s b ty" text-anchor="middle">one SUPERNODE: two nodes and the source treated as one node</text><text x="630" y="130" class="l b" text-anchor="start">Supernode KCL:</text><text x="630" y="158" class="s m" text-anchor="start">I<tspan dy="4" font-size="74%">s</tspan><tspan dy="-4"> = V₁/Z</tspan><tspan dy="4" font-size="74%">a</tspan><tspan dy="-4"> + V₂/Z</tspan><tspan dy="4" font-size="74%">b</tspan></text><text x="630" y="190" class="l b" text-anchor="start">Plus, from the source:</text><text x="630" y="218" class="s m" text-anchor="start">V₁ − V₂ = E</text></svg><figcaption><b>A supernode.</b> One KCL equation for the dashed region, plus $\mathbf V_1-\mathbf V_2=\mathbf E$ from the source.</figcaption></figure>
+
+<div class="example"><div class="eh"><b>Worked example 4</b><span>supernode</span></div><div class="eb">
+<p><b>Problem.</b> $\mathbf I_s=5\angle0^\circ$ A, $\mathbf E=12\angle0^\circ$ V, $\mathbf Z_a=4\ \Omega$, $\mathbf Z_b=-j4\ \Omega$. Find $\mathbf V_1$ and $\mathbf V_2$.</p>
+<ol class="steps">
+<li><b>Supernode KCL:</b> all of $\mathbf I_s$ must leave through the two impedances: $5=\dfrac{\mathbf V_1}{4}+\dfrac{\mathbf V_2}{-j4}$.</li>
+<li><b>Source equation:</b> $\mathbf V_1=\mathbf V_2+12$.</li>
+<li>Substitute: $5=\dfrac{\mathbf V_2+12}{4}+\dfrac{j\mathbf V_2}{4}=3+\dfrac{(1+j)\mathbf V_2}{4}$, so $\mathbf V_2=\dfrac{8}{1+j}=4-j4=5.657\angle-45^\circ$ V.</li>
+<li>$\mathbf V_1=\mathbf V_2+12=16-j4=16.49\angle-14.04^\circ$ V.</li>
+<li><b>Check:</b> $\mathbf V_1/4=4-j$ and $\mathbf V_2/(-j4)=1+j$, which add to $5\angle0^\circ$ A. ✓</li>
+</ol>
+<div class="answer">$\mathbf V_1=16.49\angle-14.04^\circ$ V, $\mathbf V_2=5.657\angle-45^\circ$ V.</div>
+</div></div>
+
+<h3>4.2 Mesh or nodal: which one should I use?</h3>
+<div class="tablewrap"><table class="t">
+<tr><th></th><th>Mesh analysis</th><th>Nodal analysis</th></tr>
+<tr><td>Unknowns</td><td>loop currents</td><td>node voltages</td></tr>
+<tr><td>Law used</td><td>KVL</td><td>KCL</td></tr>
+<tr><td>Number of equations</td><td>number of meshes</td><td>number of nodes − 1</td></tr>
+<tr><td>Easiest with</td><td>voltage sources</td><td>current sources</td></tr>
+<tr><td>Trouble case</td><td>current source → supermesh</td><td>voltage source between nodes → supernode</td></tr>
+<tr><td>Pick it when…</td><td>fewer meshes than nodes</td><td>fewer nodes than meshes</td></tr>
+</table></div>
+<div class="callout exam"><span class="ct">Exam habit</span>
+<p>Count both before you start. Choose the method with <b>fewer unknowns</b>, and if a dependent source is controlled by a current, lean towards mesh; if it is controlled by a voltage, lean towards nodal.</p></div>
+</section>
+
+<section class="sec" id="s-dy">
+<h2><span class="n">5</span>Δ–Y (and Y–Δ) conversion</h2>
+<p>Look at the bridge below. No two resistors are in series, none are in parallel, so series–parallel reduction is stuck. But three impedances wired as a <b>Δ</b> between terminals a, b, c can be swapped for three impedances wired as a <b>Y</b> between the same three terminals, and the rest of the circuit never notices. After the swap, ordinary series and parallel rules finish the job.</p>
+
+<figure class="fig"><svg viewBox="0 0 900 330" role="img" aria-label="Delta and wye networks with the same three terminals" xmlns="http://www.w3.org/2000/svg"><g transform="translate(190 50) rotate(120.96)"><path d="M0 0 L88.62 0 M144.62 0 L233.24 0" class="w"/><rect x="88.62" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="106" y="155" class="l b" text-anchor="end">Z<tspan dy="4" font-size="74%">a</tspan><tspan dy="-4">b</tspan></text><g transform="translate(70 250) rotate(0)"><path d="M0 0 L92 0 M148 0 L240 0" class="w"/><rect x="92" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="190" y="282" class="l b" text-anchor="middle">Z<tspan dy="4" font-size="74%">b</tspan><tspan dy="-4">c</tspan></text><g transform="translate(310 250) rotate(-120.96)"><path d="M0 0 L88.62 0 M144.62 0 L233.24 0" class="w"/><rect x="88.62" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="274" y="155" class="l b" text-anchor="start">Z<tspan dy="4" font-size="74%">c</tspan><tspan dy="-4">a</tspan></text><circle cx="190" cy="50" r="4" class="w fs"/><text x="190" y="40" class="l b" text-anchor="middle">a</text><circle cx="70" cy="250" r="4" class="w fs"/><text x="60" y="255" class="l b" text-anchor="end">b</text><circle cx="310" cy="250" r="4" class="w fs"/><text x="320" y="255" class="l b" text-anchor="start">c</text><text x="190" y="312" class="l b" text-anchor="middle">Δ (delta) = π</text><g transform="translate(700 50) rotate(90)"><path d="M0 0 L29.5 0 M85.5 0 L115 0" class="w"/><rect x="29.5" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="724" y="112.5" class="l b" text-anchor="start">Z<tspan dy="4" font-size="74%">a</tspan></text><g transform="translate(590 250) rotate(-37.69)"><path d="M0 0 L41.51 0 M97.51 0 L139.01 0" class="w"/><rect x="41.51" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="621" y="212.5" class="l b" text-anchor="end"></text><text x="618" y="186" class="l b" text-anchor="end">Z<tspan dy="4" font-size="74%">b</tspan></text><g transform="translate(810 250) rotate(-142.31)"><path d="M0 0 L41.51 0 M97.51 0 L139.01 0" class="w"/><rect x="41.51" y="-14" width="56" height="28" rx="3" class="bx"/></g><text x="779" y="212.5" class="l b" text-anchor="start"></text><text x="782" y="186" class="l b" text-anchor="start">Z<tspan dy="4" font-size="74%">c</tspan></text><circle cx="700" cy="165" r="3.8" class="fw"/><circle cx="700" cy="50" r="4" class="w fs"/><text x="700" y="40" class="l b" text-anchor="middle">a</text><circle cx="590" cy="250" r="4" class="w fs"/><text x="580" y="255" class="l b" text-anchor="end">b</text><circle cx="810" cy="250" r="4" class="w fs"/><text x="820" y="255" class="l b" text-anchor="start">c</text><text x="700" y="312" class="l b" text-anchor="middle">Y (wye) = T</text><line x1="400" y1="140" x2="480" y2="140" class="sy"/><polygon points="490,140 480,144.2 480,135.8" class="fy"/><line x1="490" y1="180" x2="410" y2="180" class="sy"/><polygon points="400,180 410,175.8 410,184.2" class="fy"/><text x="445" y="128" class="l b ty" text-anchor="middle">Δ → Y</text><text x="445" y="208" class="l b ty" text-anchor="middle">Y → Δ</text><text x="445" y="280" class="s m" text-anchor="middle">same terminals a, b, c</text><text x="445" y="296" class="s m" text-anchor="middle">same behaviour from outside</text></svg><figcaption>The <b>Δ</b> (also drawn as π) and the <b>Y</b> (also drawn as T) have the same three terminals. We want the Y (or Δ) that behaves identically.</figcaption></figure>
+
+<div class="formula"><span class="ft">Δ → Y</span>
+$$\mathbf Z_a=\frac{\mathbf Z_{ab}\mathbf Z_{ca}}{\mathbf Z_{ab}+\mathbf Z_{bc}+\mathbf Z_{ca}},\quad \mathbf Z_b=\frac{\mathbf Z_{ab}\mathbf Z_{bc}}{\mathbf Z_{ab}+\mathbf Z_{bc}+\mathbf Z_{ca}},\quad \mathbf Z_c=\frac{\mathbf Z_{bc}\mathbf Z_{ca}}{\mathbf Z_{ab}+\mathbf Z_{bc}+\mathbf Z_{ca}}$$
+</div>
+<div class="formula"><span class="ft">Y → Δ</span>
+$$\mathbf Z_{ab}=\frac{\mathbf Z_a\mathbf Z_b+\mathbf Z_b\mathbf Z_c+\mathbf Z_c\mathbf Z_a}{\mathbf Z_c},\quad \mathbf Z_{bc}=\frac{\mathbf Z_a\mathbf Z_b+\mathbf Z_b\mathbf Z_c+\mathbf Z_c\mathbf Z_a}{\mathbf Z_a},\quad \mathbf Z_{ca}=\frac{\mathbf Z_a\mathbf Z_b+\mathbf Z_b\mathbf Z_c+\mathbf Z_c\mathbf Z_a}{\mathbf Z_b}$$
+</div>
+
+<div class="callout intuition"><span class="ct">Memory rule, no formula needed</span>
+<p><b>Δ → Y:</b> each Y arm is <i>(product of the two Δ impedances that touch its terminal) ÷ (sum of all three)</i>. The Y arm at terminal $a$ uses the two Δ branches that meet at $a$: $\mathbf Z_{ab}$ and $\mathbf Z_{ca}$. <b>Y → Δ:</b> each Δ side is <i>(sum of all pair-products of the Y) ÷ (the Y arm <u>opposite</u> to it)</i>. Side $ab$ is opposite arm $c$.</p></div>
+
+<div class="callout key"><span class="ct">Balanced case: divide or multiply by 3</span>
+<p>If all three impedances are <i>identical complex numbers</i> (same magnitude <b>and</b> same angle), then
+$$\mathbf Z_Y=\frac{\mathbf Z_\Delta}{3}\qquad\text{and}\qquad\mathbf Z_\Delta=3\,\mathbf Z_Y.$$
+It is not enough for the magnitudes to match; the angles must match too. This is the case you will meet again in three-phase systems (Lecture 8).</p></div>
+
+<div class="widget" data-w="l3-dy" data-title="Try it: Δ and Y are the same box" data-desc="Set the three Δ values. The Y arms appear, and the resistance seen between each pair of terminals is identical in both networks."></div>
+
+<div class="example"><div class="eh"><b>Worked example 5</b><span>a bridge that needs Δ→Y</span></div><div class="eb">
+<p><b>Problem.</b> Find the resistance between $a$ and $d$ in the bridge shown. The Δ formed by $a,b,c$ has $Z_{ab}=30\ \Omega$, $Z_{bc}=30\ \Omega$, $Z_{ca}=60\ \Omega$; the other two branches are $b$–$d$: 10 Ω and $c$–$d$: 20 Ω.</p>
+
+<figure class="fig"><svg viewBox="0 0 900 340" role="img" aria-label="Bridge circuit before and after a delta to wye conversion" xmlns="http://www.w3.org/2000/svg"><g transform="translate(50 170) rotate(-35.54)"><path d="M0 0 L58.02 0 M114.02 0 L172.05 0" class="w"/><path d="M58.02 0 L63.02 -9 L72.02 9 L81.02 -9 L90.02 9 L99.02 -9 L108.02 9 L114.02 0" class="w"/></g><text x="120" y="102" class="l b" text-anchor="middle"></text><text x="102.56" y="100.59" class="l b" text-anchor="middle">30 Ω</text><g transform="translate(50 170) rotate(35.54)"><path d="M0 0 L58.02 0 M114.02 0 L172.05 0" class="w"/><path d="M58.02 0 L63.02 -9 L72.02 9 L81.02 -9 L90.02 9 L99.02 -9 L108.02 9 L114.02 0" class="w"/></g><text x="120" y="202" class="l b" text-anchor="middle"></text><text x="102.56" y="249.41" class="l b" text-anchor="middle">60 Ω</text><g transform="translate(190 70) rotate(35.54)"><path d="M0 0 L58.02 0 M114.02 0 L172.05 0" class="w"/><path d="M58.02 0 L63.02 -9 L72.02 9 L81.02 -9 L90.02 9 L99.02 -9 L108.02 9 L114.02 0" class="w"/></g><text x="260" y="102" class="l b" text-anchor="middle"></text><text x="277.44" y="100.59" class="l b" text-anchor="middle">10 Ω</text><g transform="translate(190 270) rotate(-35.54)"><path d="M0 0 L58.02 0 M114.02 0 L172.05 0" class="w"/><path d="M58.02 0 L63.02 -9 L72.02 9 L81.02 -9 L90.02 9 L99.02 -9 L108.02 9 L114.02 0" class="w"/></g><text x="260" y="202" class="l b" text-anchor="middle"></text><text x="277.44" y="249.41" class="l b" text-anchor="middle">20 Ω</text><g transform="translate(190 70) rotate(90)"><path d="M0 0 L72 0 M128 0 L200 0" class="w"/><path d="M72 0 L77 -9 L86 9 L95 -9 L104 9 L113 -9 L122 9 L128 0" class="w"/></g><text x="210" y="175" class="l b" text-anchor="start"></text><text x="206" y="175" class="l b" text-anchor="start">30 Ω</text><circle cx="190" cy="70" r="3.8" class="fw"/><circle cx="190" cy="270" r="3.8" class="fw"/><circle cx="50" cy="170" r="4" class="w fs"/><text x="40" y="175" class="l b" text-anchor="end">a</text><circle cx="330" cy="170" r="4" class="w fs"/><text x="340" y="175" class="l b" text-anchor="start">d</text><text x="190" y="56" class="l b" text-anchor="middle">b</text><text x="190" y="296" class="l b" text-anchor="middle">c</text><text x="190" y="326" class="s m" text-anchor="middle">Bridge: no two resistors are in series or parallel</text><path d="M395 170 L475 170" class="sy" /><polygon points="490,170 474,162 474,178" class="fy"/><text x="442" y="150" class="l b ty" text-anchor="middle">Δ → Y</text><g transform="translate(520 170) rotate(0)"><path d="M0 0 L32 0 M88 0 L120 0" class="w"/><path d="M32 0 L37 -9 L46 9 L55 -9 L64 9 L73 -9 L82 9 L88 0" class="w"/></g><text x="580" y="152" class="l b" text-anchor="middle"></text><text x="580" y="140" class="l b" text-anchor="middle">15 Ω</text><g transform="translate(640 170) rotate(-46.47)"><path d="M0 0 L40.97 0 M96.97 0 L137.93 0" class="w"/><path d="M40.97 0 L45.97 -9 L54.97 9 L63.97 -9 L72.97 9 L81.97 -9 L90.97 9 L96.97 0" class="w"/></g><text x="707.5" y="125" class="l b" text-anchor="start"></text><text x="665.75" y="104.34" class="l b" text-anchor="middle">7.5 Ω</text><g transform="translate(640 170) rotate(46.47)"><path d="M0 0 L40.97 0 M96.97 0 L137.93 0" class="w"/><path d="M40.97 0 L45.97 -9 L54.97 9 L63.97 -9 L72.97 9 L81.97 -9 L90.97 9 L96.97 0" class="w"/></g><text x="707.5" y="225" class="l b" text-anchor="start"></text><text x="665.75" y="245.66" class="l b" text-anchor="middle">15 Ω</text><g transform="translate(735 70) rotate(41.01)"><path d="M0 0 L48.2 0 M104.2 0 L152.4 0" class="w"/><path d="M48.2 0 L53.2 -9 L62.2 9 L71.2 -9 L80.2 9 L89.2 -9 L98.2 9 L104.2 0" class="w"/></g><text x="792.5" y="102" class="l b" text-anchor="middle"></text><text x="812.19" y="102.36" class="l b" text-anchor="middle">10 Ω</text><g transform="translate(735 270) rotate(-41.01)"><path d="M0 0 L48.2 0 M104.2 0 L152.4 0" class="w"/><path d="M48.2 0 L53.2 -9 L62.2 9 L71.2 -9 L80.2 9 L89.2 -9 L98.2 9 L104.2 0" class="w"/></g><text x="792.5" y="202" class="l b" text-anchor="middle"></text><text x="812.19" y="247.64" class="l b" text-anchor="middle">20 Ω</text><circle cx="640" cy="170" r="3.8" class="fw"/><circle cx="735" cy="70" r="3.8" class="fw"/><circle cx="735" cy="270" r="3.8" class="fw"/><circle cx="520" cy="170" r="4" class="w fs"/><text x="510" y="175" class="l b" text-anchor="end">a</text><circle cx="850" cy="170" r="4" class="w fs"/><text x="860" y="175" class="l b" text-anchor="start">d</text><text x="735" y="56" class="l b" text-anchor="middle">b</text><text x="735" y="296" class="l b" text-anchor="middle">c</text><text x="765" y="326" class="s m" text-anchor="middle">After: only series and parallel left</text></svg><figcaption><b>Replace the Δ (a, b, c) by a Y.</b> The two resistors going to d are untouched.</figcaption></figure>
+
+<ol class="steps">
+<li>$\Sigma Z=30+30+60=120\ \Omega$.</li>
+<li>$Z_a=\dfrac{30\cdot60}{120}=15\ \Omega$, $Z_b=\dfrac{30\cdot30}{120}=7.5\ \Omega$, $Z_c=\dfrac{30\cdot60}{120}=15\ \Omega$.</li>
+<li>Now $Z_b$ is in series with 10 Ω: $7.5+10=17.5\ \Omega$. $Z_c$ is in series with 20 Ω: $15+20=35\ \Omega$.</li>
+<li>The two series chains are in parallel: $\dfrac{17.5\times35}{17.5+35}=11.67\ \Omega$.</li>
+<li>Add the arm $Z_a$ in series: $R_{ad}=15+11.67=26.67\ \Omega$.</li>
+</ol>
+<div class="answer">$R_{ad}=26.67\ \Omega$ (I checked this independently with nodal analysis: same answer).</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Worked example 6</b><span>balanced AC Δ</span></div><div class="eb">
+<p><b>Problem.</b> Three equal impedances $\mathbf Z_\Delta=30+j60\ \Omega$ form a Δ. What are the equivalent Y impedances, and what Δ does a Y of $\mathbf Z_Y=6+j9\ \Omega$ equal?</p>
+<ol class="steps">
+<li>All three are equal in magnitude <b>and</b> angle, so $\mathbf Z_Y=\mathbf Z_\Delta/3=\dfrac{30+j60}{3}=10+j20\ \Omega$.</li>
+<li>Reverse: $\mathbf Z_\Delta=3\mathbf Z_Y=18+j27\ \Omega$.</li>
+</ol>
+<div class="answer">Y arms: $10+j20\ \Omega$ each. The Δ for $6+j9\ \Omega$ arms: $18+j27\ \Omega$ per side.</div>
+</div></div>
+
+<div class="callout warn"><span class="ct">Common mistake</span>
+<p>The balanced shortcut needs equal <b>complex</b> impedances. Three impedances that all have $|Z|=10\ \Omega$ but different angles (say 10∠0°, 10∠30°, 10∠60°) are <i>not</i> balanced, and you must use the full formula.</p></div>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">6</span>Recap and quiz</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Idea</th><th>Rule</th></tr>
+<tr><td>Independent / dependent</td><td>circle = fixed; diamond = $\mu V_x,\ gV_x,\ rI_x,\ \beta I_x$</td></tr>
+<tr><td>Source conversion</td><td>$\mathbf I=\mathbf E/\mathbf Z$, $\mathbf E=\mathbf I\mathbf Z$, same $\mathbf Z$ in series ⇄ parallel</td></tr>
+<tr><td>Mesh</td><td>clockwise loop currents; KVL per mesh; shared branch = difference; current source → supermesh</td></tr>
+<tr><td>Nodal</td><td>$n-1$ KCL equations; $\mathbf Y\mathbf V=\mathbf I$; voltage source between nodes → supernode</td></tr>
+<tr><td>Dependent sources</td><td>write as normal, then substitute the controlling quantity</td></tr>
+<tr><td>Δ → Y</td><td>arm = (two touching Δ branches multiplied) ÷ (sum of Δ)</td></tr>
+<tr><td>Y → Δ</td><td>side = (sum of pair-products) ÷ (opposite Y arm)</td></tr>
+<tr><td>Balanced</td><td>$\mathbf Z_Y=\mathbf Z_\Delta/3$ (same magnitude and angle)</td></tr>
+</table></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="c"><div class="qq">1. Which element is a <i>current-controlled voltage source</i>?</div>
+<div class="opts"><button data-k="a">$E=\mu V_x$</button><button data-k="b">$I=gV_x$</button><button data-k="c">$E=rI_x$</button><button data-k="d">$I=\beta I_x$</button></div>
+<div class="exp">Name it by <i>what it produces</i> (voltage) and <i>what controls it</i> (a current): $E=rI_x$, a CCVS. Its gain $r$ has units of ohms.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">2. A source $\mathbf E=100\angle0^\circ$ V is in series with $\mathbf Z=4-j3\ \Omega$. The equivalent current source is…</div>
+<div class="opts"><button data-k="a">$20\angle-36.87^\circ$ A</button><button data-k="b">$20\angle36.87^\circ$ A</button><button data-k="c">$500\angle-36.87^\circ$ A</button><button data-k="d">$25\angle0^\circ$ A</button></div>
+<div class="exp">$\mathbf Z=5\angle-36.87^\circ$ so $\mathbf I=100\angle0^\circ/5\angle-36.87^\circ=20\angle+36.87^\circ$ A, in parallel with the same $\mathbf Z$.</div></div>
+
+<div class="quiz" data-ans="d"><div class="qq">3. A current source is shared by two meshes. To write the mesh equations you…</div>
+<div class="opts"><button data-k="a">replace it by a short circuit</button><button data-k="b">convert it to a voltage source with $Z=0$</button><button data-k="c">ignore the source</button><button data-k="d">form a supermesh and add an extra equation $\mathbf I_a-\mathbf I_b=\pm\mathbf I_s$</button></div>
+<div class="exp">A current source has an unknown voltage, so KVL cannot pass through it. Open-circuit it, write one KVL around the outer loop, and use the source's own current as the extra equation.</div></div>
+
+<div class="quiz" data-ans="a"><div class="qq">4. A circuit has 6 nodes (including the reference). Nodal analysis needs…</div>
+<div class="opts"><button data-k="a">5 equations</button><button data-k="b">6 equations</button><button data-k="c">4 equations</button><button data-k="d">as many as there are meshes</button></div>
+<div class="exp">The reference node is fixed at 0 V, so there are $n-1=5$ unknown node voltages. Each needs one KCL equation.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">5. Three equal impedances $\mathbf Z_\Delta=18+j24\ \Omega$ form a Δ. The equivalent Y has arms of…</div>
+<div class="opts"><button data-k="a">$54+j72\ \Omega$</button><button data-k="b">$30\ \Omega$</button><button data-k="c">$6+j8\ \Omega$</button><button data-k="d">$9+j12\ \Omega$</button></div>
+<div class="exp">Balanced: $\mathbf Z_Y=\mathbf Z_\Delta/3=(18+j24)/3=6+j8\ \Omega$.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">6. A Δ has $Z_{ab}=9\ \Omega$, $Z_{bc}=18\ \Omega$, $Z_{ca}=27\ \Omega$. The Y arm at terminal $a$ is…</div>
+<div class="opts"><button data-k="a">9 Ω</button><button data-k="b">4.5 Ω</button><button data-k="c">13.5 Ω</button><button data-k="d">54 Ω</button></div>
+<div class="exp">$Z_a=\dfrac{Z_{ab}Z_{ca}}{Z_{ab}+Z_{bc}+Z_{ca}}=\dfrac{9\times27}{54}=4.5\ \Omega$. The two Δ branches touching $a$ are $Z_{ab}$ and $Z_{ca}$.</div></div>
+</div>
+</section>
