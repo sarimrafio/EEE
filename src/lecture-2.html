@@ -1,0 +1,320 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">In Lecture 1 you learned to turn a wave into a phasor. Now we ask: <b>what do the three basic components do to a sinusoid?</b> Once you know that, <b>impedance</b> lets you treat every AC circuit like a DC circuit with "complex resistances", and the rest of the course is just applying that idea.</p>
+
+<div class="hflow">
+<div class="st"><b>1 · Three personalities</b>R, L and C each shift the current relative to the voltage.</div>
+<div class="st"><b>2 · Impedance</b>Z = V/I: one complex number that captures size <i>and</i> shift.</div>
+<div class="st"><b>3 · Solve</b>Series: add Z. Parallel: add Y = 1/Z. Same rules as DC.</div>
+<div class="st"><b>4 · Power</b>Real P, reactive Q, apparent S and the power factor.</div>
+</div>
+
+<div class="callout analogy"><span class="ct">A water analogy to keep in mind</span>
+<p>Picture the current as water sloshing back and forth in a pipe. A <b>resistor</b> is a narrow section: it just resists. An <b>inductor</b> is a heavy paddle-wheel: it has inertia, so it fights any <i>change</i> of flow and the flow lags behind the push. A <b>capacitor</b> is a rubber membrane across the pipe: steady flow is blocked, but a back-and-forth push makes the membrane flex, so water seems to pass, and the flow <i>leads</i> the pressure.</p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Boylestad: Ch. 15 (series and parallel ac circuits), Ch. 16 (series-parallel) and §14.4 (the R, L, C response and power in the phasor picture). The slides also use Handouts 3–5 for the pure R/L/C derivations.</p></div>
+</section>
+
+<section class="sec" id="s-pure">
+<h2><span class="n">1</span>R, L and C: three personalities</h2>
+<p>Apply $v = V_m\sin\omega t$ to each component alone and see what current flows. In every case the current is a sinusoid at the <b>same frequency</b>. The only differences are its size and its <b>phase shift</b>.</p>
+
+<h3>1.1 Resistor: no drama</h3>
+<p>Ohm's law holds at every instant: $i = v/R = (V_m/R)\sin\omega t$. The current has the same shape and rises and falls at exactly the same moments as the voltage: <b>in phase</b>. In phasor form $\mathbf V = R\,\mathbf I$, so $Z_R = R\angle0^\circ$.</p>
+
+<h3>1.2 Inductor: current lags</h3>
+<p>An inductor obeys $v = L\,\dfrac{di}{dt}$: <b>the voltage is the slope of the current</b>. A sine's slope is a cosine, and a cosine is a sine shifted 90° earlier. So if $i = I_m\sin\omega t$ then</p>
+$$v = L\frac{d}{dt}\big(I_m\sin\omega t\big)=\omega L\,I_m\cos\omega t=\omega L I_m\sin(\omega t+90^\circ)$$
+<p>The voltage <b>leads</b> the current by 90° (equivalently, the current <b>lags</b> the voltage by 90°). In phasor form $d/dt\to j\omega$ (Lecture 1), so $\mathbf V=j\omega L\,\mathbf I$ and</p>
+<div class="formula"><span class="ft">Inductor</span>
+$$Z_L=j\omega L=jX_L,\qquad X_L=\omega L=2\pi fL\ \ (\Omega)$$
+</div>
+
+<h3>1.3 Capacitor: current leads</h3>
+<p>A capacitor obeys $i = C\,\dfrac{dv}{dt}$: <b>the current is the slope of the voltage</b>. With $v=V_m\sin\omega t$:</p>
+$$i=\omega C\,V_m\cos\omega t=\omega C V_m\sin(\omega t+90^\circ)$$
+<p>The current <b>leads</b> the voltage by 90°. In phasors $\mathbf I=j\omega C\,\mathbf V$, so $\mathbf V=\mathbf I/(j\omega C)$:</p>
+<div class="formula"><span class="ft">Capacitor</span>
+$$Z_C=\frac{1}{j\omega C}=-j\,\frac{1}{\omega C}=-jX_C,\qquad X_C=\frac{1}{\omega C}=\frac{1}{2\pi fC}\ \ (\Omega)$$
+</div>
+
+{{fig:l2_pure_rlc|<b>Side by side.</b> Gold is the voltage, cyan the current (drawn a little smaller so you can tell them apart). Below each, the phasor picture: the current arrow sits 0°, −90° or +90° from the voltage arrow.}}
+
+<div class="callout key"><span class="ct">Memory trick: "ELI the ICE man"</span>
+<p>In an inductor (L), <b>E</b> (voltage) comes <b>before</b> <b>I</b> (current): <b>ELI</b>. In a capacitor (C), <b>I</b> comes before <b>E</b>: <b>ICE</b>. Equivalently: <b>CIVIL</b>, with C: I leads V, and L: V leads I.</p></div>
+
+<div class="widget" data-w="l2-rlc" data-title="Meet R, L and C one at a time" data-desc="Pick a component and change the frequency. Watch the phase shift between the <b class='cv'>voltage</b> and the <b class='ci'>current</b>, and the <b class='cp'>power</b> p = v·i that results."></div>
+
+<h3>1.4 Reactance depends on frequency</h3>
+<p>A resistor ignores frequency. Reactance does not:</p>
+<ul>
+<li>$X_L=\omega L$ <b>grows</b> with frequency. A coil opposes fast changes, so it blocks high frequencies and passes DC like a plain wire.</li>
+<li>$X_C=1/\omega C$ <b>shrinks</b> with frequency. A capacitor blocks DC like a gap and passes high frequencies easily.</li>
+</ul>
+{{fig:l2_reactance|<b>Reactance against frequency.</b> The two curves cross where $X_L=X_C$. That special frequency is <b>resonance</b>, the topic of Lecture 6.}}
+
+<div class="tablewrap"><table class="t">
+<tr><th>Element</th><th>Time-domain law</th><th>Phase of $i$ relative to $v$</th><th>Impedance $Z$</th><th>At DC</th><th>At very high $f$</th></tr>
+<tr><td>Resistor</td><td>$v=Ri$</td><td>in phase</td><td>$R$</td><td>$R$</td><td>$R$</td></tr>
+<tr><td>Inductor</td><td>$v=L\,di/dt$</td><td>lags 90°</td><td>$j\omega L$</td><td>short (0 Ω)</td><td>open (huge)</td></tr>
+<tr><td>Capacitor</td><td>$i=C\,dv/dt$</td><td>leads 90°</td><td>$-j/\omega C$</td><td>open (huge)</td><td>short (0 Ω)</td></tr>
+</table></div>
+
+<h3>1.5 What about power?</h3>
+<p>The instantaneous power is $p=v\,i$. Look at what happens in each component:</p>
+{{fig:l2_power_rlc|<b>Power in R, L and C.</b> The resistor always takes energy (p is never negative). An inductor or capacitor takes energy for a quarter-cycle, stores it in its field, then gives all of it back: its average power is zero.}}
+
+<div class="callout intuition"><span class="ct">Why the average is zero</span>
+<p>An ideal inductor and capacitor <b>do not use up</b> energy; they only borrow it and return it twice per cycle (so $p$ oscillates at <b>double</b> the supply frequency, $2\omega$). The back-and-forth current still flows in the wires, though, so it still heats them and loads the generator. That is the whole reason "reactive power" matters in section 3.</p></div>
+</section>
+
+<section class="sec" id="s-imp">
+<h2><span class="n">2</span>Impedance: Ohm's law for AC</h2>
+
+<h3>2.1 Definition</h3>
+<div class="formula"><span class="ft">Impedance</span>
+$$Z=\frac{\mathbf V}{\mathbf I}=R+jX\ \ (\Omega),\qquad |Z|=\sqrt{R^2+X^2},\quad \varphi=\tan^{-1}\frac{X}{R}$$
+</div>
+<p>$R$ is the resistance ("real part"). $X$ is the net reactance ("imaginary part"): $X=X_L-X_C$. The magnitude $|Z|$ says <b>how many volts per amp</b>, and the angle $\varphi$ says <b>how far the current is shifted</b> from the voltage. Everything from DC circuit theory carries over: $\mathbf V=Z\mathbf I$, impedances in <b>series add</b>, voltage divider, KVL and KCL (with phasors).</p>
+
+{{fig:l2_imp_triangles|<b>The impedance triangle has three cases.</b> The sign of $X$ tells you who leads.}}
+
+<div class="callout key"><span class="ct">One sign rule is enough</span>
+<p>$\varphi = (\text{angle of }\mathbf V) - (\text{angle of }\mathbf I)$ equals the angle of $Z$. <b>Positive $\varphi$ ⇒ inductive ⇒ current lags.</b> Negative $\varphi$ ⇒ capacitive ⇒ current leads. Zero ⇒ purely resistive.</p></div>
+
+<h3>2.2 Series circuit: the recipe</h3>
+{{fig:l2_series_circuit|<b>Series RLC.</b> One current flows through all three, so we draw the phasors with $\mathbf I$ as the reference. $V_R$ is in phase with $I$, $V_L$ points up (leads by 90°), $V_C$ points down (lags by 90°). The source voltage is the arrow sum, the hypotenuse of a right triangle.}}
+
+<div class="flow">
+<div class="st start">Series AC circuit, source of frequency $f$</div><div class="ar"></div>
+<div class="st"><b>1.</b> Find $\omega=2\pi f$, then $X_L=\omega L$ and $X_C=1/\omega C$</div><div class="ar"></div>
+<div class="st"><b>2.</b> Total impedance $Z=R+j(X_L-X_C)$, convert to polar</div><div class="ar"></div>
+<div class="st"><b>3.</b> Current $\mathbf I=\mathbf V/Z$ (angles subtract)</div><div class="ar"></div>
+<div class="st"><b>4.</b> Each voltage $=\mathbf I\times$ its own $Z$ (or the divider rule $\mathbf V_k=\mathbf V\,Z_k/Z$)</div><div class="ar"></div>
+<div class="st end">5. Check: phasor sum of the voltages must equal the source. Then power: $P=I^2R$, $\mathrm{PF}=\cos\varphi$</div>
+</div>
+
+<div class="widget" data-w="l2-series" data-title="Series RLC explorer" data-desc="Drive a series RLC circuit with a 100 V (RMS) source. Change R, L, C and the frequency and watch the phasor diagram and impedance triangle respond. Try crossing the frequency where X<sub>L</sub> = X<sub>C</sub>."></div>
+
+<div class="callout warn"><span class="ct">Two traps that cost marks</span>
+<ul>
+<li><b>Voltages in a series circuit do not add arithmetically.</b> If a voltmeter reads 30 V across $R$ and 40 V across $L$, the source is $\sqrt{30^2+40^2}=50$ V, not 70 V, because the two voltages are 90° apart.</li>
+<li><b>A single component can have more voltage than the source.</b> In the widget, push the circuit toward resonance: $V_L$ and $V_C$ can be many times larger than the supply. They cancel each other in the sum, so nothing is violated.</li>
+</ul></div>
+
+<div class="example"><div class="eh"><b>Worked example 1</b><span>series RLC with time-domain answer (same type as the slides)</span></div><div class="eb">
+<p><b>Problem.</b> $v(t)=120\sin 500t$ V drives $R=30\ \Omega$, $L=0.1$ H and $C=50\ \mu$F in series. Find $i(t)$, the voltage across each element, the average power and the power factor.</p>
+<ol class="steps">
+<li>$\omega=500$ rad/s, so $X_L=\omega L=500\times0.1=50\ \Omega$ and $X_C=\dfrac1{\omega C}=\dfrac1{500\times50\times10^{-6}}=40\ \Omega$.</li>
+<li>$Z=30+j(50-40)=30+j10=31.62\angle18.43^\circ\ \Omega$. $X>0$, so the circuit is <b>inductive</b>.</li>
+<li>Using peak phasors, $\mathbf V=120\angle0^\circ$ V, so $\mathbf I=\dfrac{120\angle0^\circ}{31.62\angle18.43^\circ}=3.795\angle-18.43^\circ$ A, i.e. $i(t)=3.795\sin(500t-18.43^\circ)$ A.</li>
+<li>$\mathbf V_R=IR=113.8\angle-18.43^\circ$ V. $\mathbf V_L=I(jX_L)=189.7\angle71.57^\circ$ V. $\mathbf V_C=I(-jX_C)=151.8\angle-108.43^\circ$ V.</li>
+<li>Check KVL in rectangular form: $(108.0-j36.0)+(60.0+j180.0)+(-48.0-j144.0)=120.0+j0$. ✓</li>
+<li>RMS values: $I=3.795/\sqrt2=2.683$ A, so $P=I^2R=2.683^2\times30=216$ W, and $\mathrm{PF}=\cos18.43^\circ=R/|Z|=0.949$ lagging.</li>
+</ol>
+<div class="answer">$i=3.795\sin(500t-18.43^\circ)$ A, $P=216$ W, $\mathrm{PF}=0.949$ lagging. Note $V_{L,m}=190$ V is bigger than the 120 V source.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Worked example 2</b><span>series RC: a leading circuit</span></div><div class="eb">
+<p><b>Problem.</b> A 230 V (RMS), 50 Hz source drives $R=100\ \Omega$ in series with $C=20\ \mu$F. Find the current, $V_R$, $V_C$, the phase angle, the power and the power factor.</p>
+<ol class="steps">
+<li>$\omega=2\pi(50)=314.16$ rad/s, $X_C=\dfrac{1}{314.16\times20\times10^{-6}}=159.15\ \Omega$.</li>
+<li>$Z=100-j159.15=187.97\angle-57.86^\circ\ \Omega$: capacitive.</li>
+<li>$I=\dfrac{230}{187.97}=1.224$ A, and it <b>leads</b> the source voltage by 57.86°.</li>
+<li>$V_R=IR=122.4$ V and $V_C=IX_C=194.7$ V. (Check: $\sqrt{122.4^2+194.7^2}=230$ V ✓, whereas $122.4+194.7=317$ V ✗.)</li>
+<li>$P=I^2R=1.224^2\times100=149.7$ W and $\mathrm{PF}=R/|Z|=0.532$ <b>leading</b>.</li>
+</ol>
+<div class="answer">$I=1.22$ A (leading by 57.9°), $V_R=122$ V, $V_C=195$ V, $P=150$ W, PF = 0.53 leading.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-power">
+<h2><span class="n">3</span>Power in AC circuits</h2>
+
+<h3>3.1 Where P, Q and S come from</h3>
+<p>Let the voltage be $v=\sqrt2\,V\sin\omega t$ and the current $i=\sqrt2\,I\sin(\omega t-\varphi)$ (RMS values $V$, $I$; $\varphi$ is the angle by which the current lags). Then</p>
+$$p=vi=2VI\sin\omega t\,\sin(\omega t-\varphi)=VI\cos\varphi\;-\;VI\cos(2\omega t-\varphi)$$
+<p>The second term has zero average. So the <b>average power</b> is $VI\cos\varphi$. It is useful to split the current into two parts: one in phase with $v$ (it does real work) and one 90° out of phase (it just sloshes). That gives three "powers":</p>
+
+<div class="tablewrap"><table class="t">
+<tr><th>Name</th><th>Symbol</th><th>Formula</th><th>Unit</th><th>Meaning</th></tr>
+<tr><td>Active (real) power</td><td>$P$</td><td>$VI\cos\varphi=I^2R$</td><td>W</td><td>Average rate of doing real work or producing heat</td></tr>
+<tr><td>Reactive power</td><td>$Q$</td><td>$VI\sin\varphi=I^2X$</td><td>var</td><td>Rate at which energy swaps with the fields of L and C</td></tr>
+<tr><td>Apparent power</td><td>$S$</td><td>$VI$</td><td>VA</td><td>What the source and the wires must be sized for</td></tr>
+<tr><td>Power factor</td><td>PF</td><td>$\cos\varphi=P/S$</td><td>none</td><td>Fraction of the apparent power that is real</td></tr>
+</table></div>
+
+{{fig:l2_power_triangles|<b>The power triangle.</b> It is the impedance triangle multiplied by $I^2$. Pythagoras gives $S^2=P^2+Q^2$.}}
+
+<div class="widget" data-w="l2-power" data-title="Power triangle and p(t)" data-desc="Change the phase angle and see how the pink <b>instantaneous power</b> p(t) shifts below and above zero, while the power triangle and power factor update."></div>
+
+<div class="callout intuition"><span class="ct">A beer-glass picture</span>
+<p>Think of $S$ as the whole glass, $P$ as the beer you actually drink and $Q$ as the foam: you pay for the glass, only the beer is useful. A poor power factor means a lot of foam, so the supplier must provide, and the cables must carry, much more current for the same useful power.</p></div>
+
+<h3>3.2 Leading and lagging</h3>
+<p>"Lagging power factor" means the current lags the voltage: an <b>inductive</b> load (motors, transformers). "Leading" means the current leads: a <b>capacitive</b> load. PF alone does not say which, so always state it.</p>
+
+<h3>3.3 Complex power: everything in one step</h3>
+<p>With RMS phasors $\mathbf V=V\angle\theta_v$ and $\mathbf I=I\angle\theta_i$:</p>
+<div class="formula"><span class="ft">Complex power</span>
+$$\mathbf S=\mathbf V\,\mathbf I^{*}=VI\angle(\theta_v-\theta_i)=P+jQ,\qquad \mathbf S=I^2Z=\frac{V^2}{Z^{*}}$$
+</div>
+<p>$\mathbf I^{*}$ is the <b>conjugate</b> of the current (flip the sign of its angle). The real part of $\mathbf S$ is $P$, the imaginary part is $Q$ (positive for an inductive load, negative for a capacitive one), and $|\mathbf S|=S$. For several loads on the same supply the complex powers simply <b>add</b>: $P_T=\sum P_k$ and $Q_T=\sum Q_k$.</p>
+
+<div class="callout warn"><span class="ct">Do not add the apparent powers</span>
+<p>$P$ and $Q$ add directly across loads. $S$ does not, because the loads have different angles. Add the $P$'s, add the $Q$'s, then rebuild $S=\sqrt{P_T^2+Q_T^2}$.</p></div>
+
+<details class="solution"><summary>Practice: complex power (try first, then open)</summary>
+<div class="dbody">
+<p>(a) A load has $\mathbf V=200\angle30^\circ$ V and $\mathbf I=5\angle-15^\circ$ A (RMS). Find $P$, $Q$, $S$, the PF and its type. (b) A load of $Z=12+j16\ \Omega$ is across 240 V RMS. Find $I$ and $\mathbf S$.</p>
+<ol>
+<li>(a) $\mathbf S=\mathbf V\mathbf I^*=200\angle30^\circ\times5\angle+15^\circ=1000\angle45^\circ=707.1+j707.1$ VA. So $P=707$ W, $Q=707$ var (inductive), $S=1$ kVA, $\mathrm{PF}=\cos45^\circ=0.707$ lagging.</li>
+<li>(b) $|Z|=\sqrt{12^2+16^2}=20\ \Omega$, so $I=240/20=12$ A. $\mathbf S=I^2Z=144\,(12+j16)=1728+j2304$ VA: $P=1728$ W, $Q=2304$ var, $S=2880$ VA, $\mathrm{PF}=12/20=0.6$ lagging.</li>
+</ol>
+</div></details>
+</section>
+
+<section class="sec" id="s-pfc">
+<h2><span class="n">4</span>Power factor correction</h2>
+<div class="callout exam"><span class="ct">Flagged "Important" in the slides</span>
+<p>The teacher singles out Example 3, a power-factor-correction calculation. Learn the method below until you can do it without looking: it is the most predictable exam question of the lecture.</p></div>
+
+<h3>4.1 Why the supplier cares</h3>
+<p>Most factory loads are motors, so they are inductive: a lagging PF like 0.6. For a given real power $P$, the current is $I=P/(V\cos\varphi)$. <b>A low PF forces a larger current</b>, which means thicker cables, bigger transformers, more $I^2R$ heat in the lines and a larger voltage drop. Industrial customers are billed for it. The fix is not to change the load but to <b>supply its reactive power locally</b>.</p>
+
+<h3>4.2 How: add a capacitor in parallel</h3>
+<p>An inductive load has $Q>0$; a capacitor has $Q<0$. Connect a capacitor <b>in parallel</b> with the load (so the load's own voltage and current do not change) and the two reactive powers partly cancel. The real power $P$ is untouched.</p>
+{{fig:l2_pfc|<b>Power factor correction.</b> The capacitor takes over most of the reactive power, so the source's apparent power (and current) drops while $P$ stays the same.}}
+
+<div class="formula"><span class="ft">Capacitor size for PF correction ($V$ = RMS supply voltage)</span>
+$$Q_C=Q_1-Q_2=P(\tan\varphi_1-\tan\varphi_2),\qquad C=\frac{Q_C}{\omega V^2}$$
+</div>
+<p>Here $\varphi_1=\cos^{-1}(\mathrm{PF}_{old})$ and $\varphi_2=\cos^{-1}(\mathrm{PF}_{new})$. The second formula is just $Q_C=V^2/X_C=\omega CV^2$ solved for $C$.</p>
+
+<div class="widget" data-w="l2-pfc" data-title="Power factor correction calculator" data-desc="Enter the load and the target power factor. The widget draws the power triangle before and after, sizes the capacitor, and shows how much the supply current falls."></div>
+
+<div class="example"><div class="eh"><b>Worked example 3</b><span>power factor correction, the slide's "important" type</span></div><div class="eb">
+<p><b>Problem.</b> A 230 V (RMS), 50 Hz load takes 5 kW at a power factor of 0.6 lagging. Find the capacitor, connected in parallel, that raises the power factor to 0.95 lagging. By how much does the supply current fall?</p>
+<ol class="steps">
+<li>Before: $\varphi_1=\cos^{-1}0.6=53.13^\circ$, so $Q_1=P\tan\varphi_1=5000\times1.3333=6667$ var.</li>
+<li>After: $\varphi_2=\cos^{-1}0.95=18.19^\circ$, so $Q_2=5000\times\tan18.19^\circ=5000\times0.3287=1643$ var.</li>
+<li>The capacitor must supply $Q_C=6667-1643=5023$ var.</li>
+<li>$C=\dfrac{Q_C}{\omega V^2}=\dfrac{5023}{314.16\times230^2}=\dfrac{5023}{1.662\times10^{7}}=302\ \mu\text{F}$.</li>
+<li>Currents: before $I=\dfrac{5000}{230\times0.6}=36.2$ A; after $I=\dfrac{5000}{230\times0.95}=22.9$ A, which is 37% less.</li>
+</ol>
+<div class="answer">$C\approx302\ \mu$F. The supply current falls from 36.2 A to 22.9 A for exactly the same 5 kW of useful power. ($S$ falls from 8.33 kVA to 5.26 kVA.)</div>
+</div></div>
+
+<div class="callout warn"><span class="ct">Don't over-correct</span>
+<p>If you add too much capacitance, $Q_C$ exceeds $Q_1$ and the whole installation becomes <b>capacitive</b> (leading PF). The current rises again. The target is usually 0.95 to 1, never beyond. Also: a PF of 0.95 lagging and 0.95 leading look identical on the PF number alone, so always write the type.</p></div>
+
+<div class="callout book"><span class="ct">Slide note</span>
+<p>The slides list the benefits: smaller electricity bill, more available power from a transformer, thinner conductors, lower voltage drop. They all come from the same fact: for the same $P$ the current is smaller.</p></div>
+</section>
+
+<section class="sec" id="s-par">
+<h2><span class="n">5</span>Parallel circuits: think in admittance</h2>
+
+<h3>5.1 Admittance, conductance, susceptance</h3>
+<p>In a parallel circuit the <b>same voltage</b> sits across every branch and the currents add. It is easier to work with the reciprocal of impedance, the <b>admittance</b> $Y=1/Z$ (siemens, S). Admittances in <b>parallel add</b>, exactly like conductances in DC.</p>
+<div class="formula"><span class="ft">Admittance</span>
+$$Y=\frac1Z=G+jB,\qquad Y_R=\frac1R,\quad Y_L=\frac{1}{j\omega L}=-jB_L,\quad Y_C=j\omega C=+jB_C$$
+$$Y_T=Y_1+Y_2+\dots=G+j(B_C-B_L),\qquad B_L=\frac1{\omega L},\ B_C=\omega C$$
+</div>
+<p>$G$ is the conductance (real part) and $B$ the susceptance (imaginary part). Note the signs are the <b>opposite</b> of the series case: a capacitor is $+j$ here, an inductor $-j$. For two branches only, $Z_T=\dfrac{Z_1Z_2}{Z_1+Z_2}$ is quicker.</p>
+
+{{fig:l2_parallel_circuit|<b>Parallel RLC.</b> This time $V$ is the reference. $I_R$ is in phase with $V$, $I_L$ points down (lags), $I_C$ points up (leads). In this drawing $I_L>I_C$, so the total current lags and the circuit is inductive.}}
+
+<div class="widget" data-w="l2-parallel" data-title="Parallel RLC explorer" data-desc="A 100 V (RMS) source feeds R, L and C in parallel. Move the sliders and watch the three branch currents and their sum. At one frequency I<sub>L</sub> and I<sub>C</sub> cancel exactly (parallel resonance)."></div>
+
+<h3>5.2 Current divider</h3>
+<p>For two parallel branches carrying a total current $\mathbf I_T$:</p>
+<div class="formula"><span class="ft">Current divider</span>
+$$\mathbf I_1=\mathbf I_T\,\frac{Z_2}{Z_1+Z_2},\qquad \mathbf I_2=\mathbf I_T\,\frac{Z_1}{Z_1+Z_2}$$
+</div>
+<p>Note that each branch gets the <i>other</i> branch's impedance on top: the easier path (smaller $Z$) takes the bigger share.</p>
+
+<h3>5.3 Series ⇄ parallel equivalents</h3>
+<p>Any series pair $R_s+jX_s$ behaves, at one frequency, like a parallel pair $R_p\parallel jX_p$ with</p>
+<div class="formula"><span class="ft">Equivalent conversion</span>
+$$R_p=\frac{R_s^2+X_s^2}{R_s},\qquad X_p=\frac{R_s^2+X_s^2}{X_s}$$
+</div>
+<p>For instance, $R_s=3\ \Omega$ in series with $X_{L}=4\ \Omega$ equals $R_p=25/3=8.33\ \Omega$ in parallel with $X_{L,p}=25/4=6.25\ \Omega$. The type of reactance (inductive or capacitive) stays the same. This trick is handy for Q-factor and for matching problems later.</p>
+
+<div class="example"><div class="eh"><b>Worked example 4</b><span>parallel RLC with a phasor diagram</span></div><div class="eb">
+<p><b>Problem.</b> $R=25\ \Omega$, $L=40$ mH and $C=20\ \mu$F are in parallel across 50 V (RMS) at $\omega=1000$ rad/s. Find each branch current, the total current, $Y$, $Z$, the power and the power factor.</p>
+<ol class="steps">
+<li>$X_L=\omega L=1000\times0.04=40\ \Omega$ and $X_C=\dfrac1{\omega C}=\dfrac{1}{1000\times20\times10^{-6}}=50\ \Omega$. Take $\mathbf V=50\angle0^\circ$ V.</li>
+<li>$\mathbf I_R=\dfrac{50}{25}=2\angle0^\circ=2$ A. $\mathbf I_L=\dfrac{50}{j40}=1.25\angle-90^\circ=-j1.25$ A. $\mathbf I_C=\dfrac{50}{-j50}=1\angle90^\circ=+j1$ A.</li>
+<li>$\mathbf I=2-j1.25+j1=2-j0.25=2.016\angle-7.125^\circ$ A.</li>
+<li>$Y=\dfrac1{25}-\dfrac{j}{40}+\dfrac{j}{50}=0.04-j0.005\ \text{S}=0.0403\angle-7.13^\circ$ S, so $Z=1/Y=24.8\angle7.13^\circ\ \Omega$.</li>
+<li>$\mathrm{PF}=\cos7.125^\circ=0.992$ lagging. $P=VI\cos\varphi=50\times2.016\times0.9923=100$ W. As a check, only $R$ consumes power: $V^2/R=2500/25=100$ W ✓.</li>
+</ol>
+<div class="answer">$I_R=2$ A, $I_L=1.25$ A, $I_C=1$ A, $I=2.02\angle-7.1^\circ$ A, $Z=24.8\ \Omega$, $P=100$ W, PF = 0.992 lagging.</div>
+</div></div>
+
+<h3>5.4 Series-parallel circuits</h3>
+<p>Treat it like a DC resistor network: collapse the parallel part into one impedance, add it to the series part, find the total current, then expand back out.</p>
+{{fig:l2_ser_par_example|<b>Series-parallel circuit.</b> Combine $R_2\parallel C$ first (the dashed box), then add $R_1$ and $L$ in series.}}
+
+<div class="example"><div class="eh"><b>Worked example 5</b><span>series-parallel (same type as slide Example 5)</span></div><div class="eb">
+<p><b>Problem.</b> For the circuit above, $\mathbf V=100\angle0^\circ$ V, $R_1=10\ \Omega$, $X_L=20\ \Omega$, $R_2=30\ \Omega$, $X_C=40\ \Omega$. Find the total current, the current in each parallel branch, and the power.</p>
+<ol class="steps">
+<li>Parallel part: $Z_p=\dfrac{30\,(-j40)}{30-j40}=\dfrac{-j1200}{50\angle-53.13^\circ}=24\angle-36.87^\circ=19.2-j14.4\ \Omega$.</li>
+<li>Total: $Z_T=10+j20+19.2-j14.4=29.2+j5.6=29.73\angle10.86^\circ\ \Omega$ (inductive).</li>
+<li>$\mathbf I=\dfrac{100\angle0^\circ}{29.73\angle10.86^\circ}=3.363\angle-10.86^\circ$ A.</li>
+<li>Voltage across the parallel block: $\mathbf V_p=\mathbf I Z_p=3.363\times24\angle(-10.86^\circ-36.87^\circ)=80.7\angle-47.73^\circ$ V.</li>
+<li>Branch currents: $\mathbf I_{R2}=\dfrac{80.7}{30}\angle-47.73^\circ=2.69\angle-47.73^\circ$ A and $\mathbf I_C=\dfrac{80.7}{40}\angle(-47.73^\circ+90^\circ)=2.02\angle42.27^\circ$ A.</li>
+<li>Power: $P=I^2\,\mathrm{Re}(Z_T)=3.363^2\times29.2=330$ W, $\mathrm{PF}=\cos10.86^\circ=0.982$ lagging. ($\mathbf S=\mathbf V\mathbf I^*=330+j63$ VA.)</li>
+</ol>
+<div class="answer">$I=3.36$ A, $I_{R2}=2.69$ A, $I_C=2.02$ A, $P=330$ W, PF = 0.98 lagging.</div>
+</div></div>
+
+<div class="callout try"><span class="ct">Practice (slide Example 6 is homework)</span>
+<p>Choose any numbers for a circuit like Example 5 and solve it by hand, then rebuild the same circuit in your head as admittances. The two routes must agree. Use the <b>Series RLC explorer</b> and <b>Parallel RLC explorer</b> to check the simple building blocks.</p></div>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">6</span>Recap and self-check</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Idea</th><th>Formula / rule</th></tr>
+<tr><td>Inductor</td><td>$Z_L=j\omega L$; voltage leads current by 90° (ELI)</td></tr>
+<tr><td>Capacitor</td><td>$Z_C=-j/(\omega C)$; current leads voltage by 90° (ICE)</td></tr>
+<tr><td>Impedance</td><td>$Z=R+jX$, $|Z|=\sqrt{R^2+X^2}$, $\varphi=\tan^{-1}(X/R)$, $X=X_L-X_C$</td></tr>
+<tr><td>Series / parallel</td><td>series: add $Z$ · parallel: add $Y=1/Z=G+jB$</td></tr>
+<tr><td>Dividers</td><td>$V_k=V\,Z_k/Z_T$ · two branches: $I_1=I_T\,Z_2/(Z_1+Z_2)$</td></tr>
+<tr><td>Power</td><td>$P=VI\cos\varphi$, $Q=VI\sin\varphi$, $S=VI$, $S^2=P^2+Q^2$</td></tr>
+<tr><td>Power factor</td><td>$\mathrm{PF}=\cos\varphi=P/S$; lagging = inductive, leading = capacitive</td></tr>
+<tr><td>Complex power</td><td>$\mathbf S=\mathbf V\mathbf I^*=P+jQ$ (loads add in $P$ and $Q$)</td></tr>
+<tr><td>PF correction</td><td>$C=\dfrac{P(\tan\varphi_1-\tan\varphi_2)}{\omega V^2}$, capacitor in parallel</td></tr>
+</table></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="b"><div class="qq">1. In a purely inductive circuit…</div>
+<div class="opts"><button data-k="a">current leads voltage by 90°</button><button data-k="b">current lags voltage by 90°</button><button data-k="c">current and voltage are in phase</button><button data-k="d">the average power is $VI$</button></div>
+<div class="exp">ELI: in an inductor the voltage comes first, so the current lags by 90°, and the average power is zero.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">2. A capacitor has $X_C=100\ \Omega$ at 50 Hz. At 100 Hz its reactance is…</div>
+<div class="opts"><button data-k="a">200 Ω</button><button data-k="b">100 Ω</button><button data-k="c">50 Ω</button><button data-k="d">25 Ω</button></div>
+<div class="exp">$X_C=1/(2\pi fC)$ is inversely proportional to $f$: doubling $f$ halves $X_C$.</div></div>
+
+<div class="quiz" data-ans="a"><div class="qq">3. A series circuit has $R=6\ \Omega$ and $X_L=8\ \Omega$. Then $Z$ is…</div>
+<div class="opts"><button data-k="a">$10\angle53.13^\circ\ \Omega$</button><button data-k="b">$14\angle53.13^\circ\ \Omega$</button><button data-k="c">$10\angle-53.13^\circ\ \Omega$</button><button data-k="d">$2\angle0^\circ\ \Omega$</button></div>
+<div class="exp">$|Z|=\sqrt{36+64}=10$ and $\varphi=\tan^{-1}(8/6)=53.13^\circ$, positive because the circuit is inductive.</div></div>
+
+<div class="quiz" data-ans="d"><div class="qq">4. A load takes 3 kW and 4 kvar (inductive). The apparent power and power factor are…</div>
+<div class="opts"><button data-k="a">7 kVA, 0.43</button><button data-k="b">5 kVA, 0.8 lagging</button><button data-k="c">5 kVA, 0.6 leading</button><button data-k="d">5 kVA, 0.6 lagging</button></div>
+<div class="exp">$S=\sqrt{3^2+4^2}=5$ kVA and $\mathrm{PF}=P/S=3/5=0.6$, lagging because the load is inductive. Never add $P$ and $Q$ arithmetically.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">5. To improve the lagging power factor of an induction motor you connect…</div>
+<div class="opts"><button data-k="a">an inductor in parallel</button><button data-k="b">a capacitor in parallel</button><button data-k="c">a resistor in series</button><button data-k="d">a capacitor in series with the supply</button></div>
+<div class="exp">A parallel capacitor supplies reactive power locally and leaves the motor's own voltage and current unchanged.</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">6. In a parallel RLC circuit $I_R=3$ A, $I_L=7$ A and $I_C=3$ A. The total current is…</div>
+<div class="opts"><button data-k="a">13 A</button><button data-k="b">7 A</button><button data-k="c">5 A</button><button data-k="d">3 A</button></div>
+<div class="exp">$\mathbf I=3+j(3-7)=3-j4$, so $|I|=\sqrt{9+16}=5$ A (and it lags the voltage).</div></div>
+</div>
+</section>
