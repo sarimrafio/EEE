@@ -1,0 +1,229 @@
+<section class="sec" id="s-map">
+<h2><span class="n">0</span>The big picture</h2>
+<p class="lead">Mesh and nodal analysis solve a whole circuit. Often you do not need that: you only want <b>one</b> current or voltage, or you want to know what happens as the <b>load</b> changes. Network theorems are the shortcuts. They all rest on one property: the circuits in this course are <b>linear</b>.</p>
+
+<div class="hflow">
+<div class="st"><b>1 · Superposition</b>Several sources? Take them one at a time and add the answers.</div>
+<div class="st"><b>2 · Thévenin</b>Squash any network into one voltage source and one impedance.</div>
+<div class="st"><b>3 · Norton</b>Same idea, drawn as a current source in parallel.</div>
+<div class="st"><b>4 · Max power</b>Which load takes the most power from that source?</div>
+<div class="st"><b>5 · Millman</b>Merge parallel source branches in one step.</div>
+</div>
+
+<div class="callout intuition"><span class="ct">Why can we do this at all?</span>
+<p>In a <b>linear</b> circuit, double the source and every current and voltage doubles (<i>homogeneity</i>), and the response to two sources together is the sum of the responses to each alone (<i>additivity</i>). Resistors, inductors, capacitors and dependent sources of the usual kinds all behave this way. A diode or a transistor in saturation does not, which is why these theorems are for linear circuits only.</p></div>
+
+<div class="callout book"><span class="ct">Where this is in your book</span>
+<p>Boylestad Ch. 19 (Network theorems, ac) and Ch. 9 (Millman); Sadiku Ch. 4 (DC versions of every theorem) and Ch. 10 (ac versions).</p></div>
+</section>
+
+<section class="sec" id="s-super">
+<h2><span class="n">1</span>Superposition</h2>
+<p><b>Statement.</b> In a linear circuit with several independent sources, the current through (or voltage across) any element equals the <b>algebraic sum</b> of the currents (voltages) that each source would produce <i>acting alone</i>.</p>
+
+<div class="callout key"><span class="ct">"Acting alone" means turning the others OFF correctly</span>
+<table class="t"><tr><th>Source</th><th>Turn it off by…</th></tr>
+<tr><td>Ideal voltage source</td><td>replacing it with a <b>short circuit</b> (0 V across a wire)</td></tr>
+<tr><td>Ideal current source</td><td>replacing it with an <b>open circuit</b> (0 A through a gap)</td></tr>
+<tr><td>Dependent source</td><td><b>do not turn it off</b>: keep it, it stays as part of the circuit</td></tr></table></div>
+
+<div class="hflow">
+<div class="st"><b>1</b>Keep one independent source; turn the others off.</div>
+<div class="st"><b>2</b>Solve for the wanted current or voltage (simple series/parallel).</div>
+<div class="st"><b>3</b>Repeat for each other source.</div>
+<div class="st"><b>4</b>Add all contributions, <b>as phasors</b> (with their signs and angles).</div>
+</div>
+
+{{fig:l4_superposition|<b>Superposition.</b> One hard problem becomes two easy ones; each is a plain series–parallel circuit.}}
+
+<div class="example"><div class="eh"><b>Worked example 1</b><span>superposition with two ac sources</span></div><div class="eb">
+<p><b>Problem.</b> In the figure: $\mathbf E_1=40\angle0^\circ$ V, $\mathbf E_2=20\angle90^\circ$ V, $\mathbf Z_1=5\ \Omega$, $\mathbf Z_2=j10\ \Omega$, $\mathbf Z_3=8-j6\ \Omega$. Find $\mathbf I_3$ in $\mathbf Z_3$.</p>
+<ol class="steps">
+<li><b>$\mathbf E_1$ alone</b> ($\mathbf E_2$ shorted). $\mathbf Z_2\parallel\mathbf Z_3=\dfrac{j10(8-j6)}{8+j4}=10+j5\ \Omega$. Total: $5+10+j5=15+j5$. So $\mathbf I_1=\dfrac{40}{15+j5}=2.4-j0.8$ A, and the voltage across $\mathbf Z_3$ is $(2.4-j0.8)(10+j5)=28+j4$ V. Hence $\mathbf I_3'=\dfrac{28+j4}{8-j6}=2+j2$ A.</li>
+<li><b>$\mathbf E_2$ alone</b> ($\mathbf E_1$ shorted). $\mathbf Z_1\parallel\mathbf Z_3=3.415-j0.732\ \Omega$. Source current $\mathbf I_2=\dfrac{j20}{j10+3.415-j0.732}=1.9+j0.7$ A, voltage across $\mathbf Z_3$: $(1.9+j0.7)(3.415-j0.732)=7+j1$ V. So $\mathbf I_3''=\dfrac{7+j1}{8-j6}=0.5+j0.5$ A.</li>
+<li><b>Add the phasors:</b> $\mathbf I_3=(2+j2)+(0.5+j0.5)=2.5+j2.5=3.536\angle45^\circ$ A.</li>
+<li><b>Check</b> (nodal, with both sources on): $\mathbf V_x=\dfrac{\mathbf E_1/\mathbf Z_1+\mathbf E_2/\mathbf Z_2}{1/\mathbf Z_1+1/\mathbf Z_2+1/\mathbf Z_3}$, which gives $\mathbf I_3=\mathbf V_x/\mathbf Z_3=2.5+j2.5$ A. ✓</li>
+</ol>
+<div class="answer">$\mathbf I_3=3.536\angle45^\circ$ A (the two contributions point in the same direction here, so they simply add).</div>
+</div></div>
+
+<div class="widget" data-w="l4-super" data-title="Try it: tip-to-tail superposition" data-desc="Change both sources. The two single-source currents, laid tip to tail, always reach the full-circuit answer. Power is a different story."></div>
+
+<div class="callout warn"><span class="ct">Superposition does NOT work for power</span>
+<p>Power depends on the <b>square</b> of the current, and squares are not additive. In Example 1: the power in $\mathbf Z_3$ is $|3.536|^2\times8=\mathbf{100\ W}$. But the powers from each source alone are $|2.83|^2\times8=64$ W and $|0.707|^2\times8=4$ W, and $64+4=68\ne100$. Find the total current or voltage <b>first</b>, then compute the power.</p></div>
+
+<h3>1.1 Mixed dc and ac sources</h3>
+<p>Superposition is also the cleanest way to handle a circuit with a dc source <i>and</i> an ac source together. Treat them as two separate problems at two different frequencies:</p>
+<ul>
+<li><b>dc source acting:</b> frequency is zero, so every <b>capacitor is an open circuit</b> and every <b>inductor is a short circuit</b>. It is plain resistor arithmetic.</li>
+<li><b>ac source acting:</b> use impedances at the ac frequency, with the dc source shorted.</li>
+<li>Add the <b>time-domain</b> results: $v=V_{dc}+V_m\sin(\omega t+\theta)$. (You cannot add a phasor and a dc number; they live in different worlds.)</li>
+</ul>
+<p>For the power, the two parts <i>do</i> add (because they have different frequencies, their cross term averages to zero), and the effective value of the combined voltage is $V_{\text{rms}}=\sqrt{V_{dc}^2+V_{ac,\text{rms}}^2}$.</p>
+
+<div class="example"><div class="eh"><b>Worked example 2</b><span>dc and ac together</span></div><div class="eb">
+<p><b>Problem.</b> Two sources feed one node X through $R_1=1$ kΩ (from $E_{dc}=12$ V) and $R_2=1$ kΩ (from $e=8\sin\omega t$ V). From X to ground there is a resistor $R_3=2$ kΩ in parallel with a capacitor of reactance $X_C=2$ kΩ at the ac frequency. Find $v_X(t)$ and the power in $R_3$.</p>
+<ol class="steps">
+<li><b>dc alone.</b> The ac source is a short; the capacitor is an open circuit. $R_2\parallel R_3=667\ \Omega$, so $V_{dc}=12\times\dfrac{667}{1000+667}=4.8$ V.</li>
+<li><b>ac alone.</b> The dc source is a short, so $R_1$ goes to ground. $R_3\parallel(-j2\text{ k})=1\text{ k}-j1\text{ k}\ \Omega$ and its admittance is $(0.5+j0.5)$ mS. The node equation: $\mathbf V_{ac}=\dfrac{\mathbf E/R_2}{1/R_1+1/R_2+1/\mathbf Z}=\dfrac{8\text{ mA}}{(2.5+j0.5)\text{ mS}}=3.08-j0.62=3.14\angle-11.3^\circ$ V (peak).</li>
+<li><b>Total:</b> $v_X(t)=4.8+3.14\sin(\omega t-11.3^\circ)$ V: a sine of peak 3.14 V riding on a 4.8 V dc level.</li>
+<li><b>Power in $R_3$.</b> $V_{\text{rms}}=\sqrt{4.8^2+(3.14/\sqrt2)^2}=5.29$ V, so $P=5.29^2/2000=13.98$ mW. Equivalently $P_{dc}+P_{ac}=11.52+2.46=13.98$ mW. ✓</li>
+</ol>
+<div class="answer">$v_X=4.8+3.14\sin(\omega t-11.3^\circ)$ V; $P_{R_3}=13.98$ mW.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-thev">
+<h2><span class="n">2</span>Thévenin's theorem</h2>
+<p>Any linear two-terminal network, however big, can be replaced as seen from its terminals by <b>one voltage source $\mathbf V_{Th}$ in series with one impedance $\mathbf Z_{Th}$</b>.</p>
+
+{{fig:l4_black_box|<b>The black-box idea.</b> A load connected to a–b cannot tell which of the three boxes is behind the terminals.}}
+
+<div class="formula"><span class="ft">Thévenin's recipe</span>
+$$\mathbf V_{Th}=\mathbf V_{oc}\ \ (\text{open-circuit voltage at a–b}),\qquad \mathbf Z_{Th}=\mathbf Z_{ab}\ \ (\text{impedance looking in, sources off})$$
+</div>
+
+<div class="hflow">
+<div class="st"><b>1</b>Remove the load; mark the two terminals a, b.</div>
+<div class="st"><b>2</b>$\mathbf Z_{Th}$: turn independent sources off (voltage → short, current → open); find the impedance looking into a–b.</div>
+<div class="st"><b>3</b>$\mathbf V_{Th}$: put the sources back and calculate the open-circuit voltage a–b.</div>
+<div class="st"><b>4</b>Draw $\mathbf V_{Th}$ in series with $\mathbf Z_{Th}$ and reconnect the load.</div>
+</div>
+
+<div class="callout intuition"><span class="ct">Why is this so useful?</span>
+<p>You are free to change the load: ten different loads, ten different values of load current. Without Thévenin you would solve the entire big circuit ten times. With Thévenin you reduce the big circuit <i>once</i>, and after that each load is a one-line series calculation: $\mathbf I_L=\mathbf V_{Th}/(\mathbf Z_{Th}+\mathbf Z_L)$.</p></div>
+
+{{fig:l4_thev_steps|<b>Four steps on a worked network.</b> Left: the network as given. Bottom: the two measurements (sources off for Z, sources on for V).}}
+
+<div class="example"><div class="eh"><b>Worked example 3</b><span>Thévenin equivalent</span></div><div class="eb">
+<p><b>Problem.</b> A source $\mathbf E=24\angle0^\circ$ V (rms) drives $R=6\ \Omega$ in series. A capacitor with $X_C=12\ \Omega$ is connected across the circuit after $R$, and an inductor $X_L=4\ \Omega$ is in series, ending at terminals a, b. Find the Thévenin equivalent at a–b.</p>
+<ol class="steps">
+<li><b>$\mathbf Z_{Th}$ (E shorted).</b> Looking into a–b we meet $j4$ in series with $R\parallel(-j12)$. $\;6\parallel(-j12)=\dfrac{6(-j12)}{6-j12}=4.8-j2.4\ \Omega$, so $\mathbf Z_{Th}=4.8-j2.4+j4=\mathbf{4.8+j1.6\ \Omega}$.</li>
+<li><b>$\mathbf V_{Th}$ (a–b open).</b> No current flows in the inductor, so there is no drop in it: $\mathbf V_{Th}$ equals the voltage across the capacitor, from the voltage divider: $\mathbf V_{Th}=24\dfrac{-j12}{6-j12}=19.2-j9.6=\mathbf{21.47\angle-26.57^\circ}$ V.</li>
+</ol>
+<div class="answer">$\mathbf V_{Th}=21.47\angle-26.57^\circ$ V in series with $\mathbf Z_{Th}=4.8+j1.6\ \Omega$.</div>
+</div></div>
+
+<div class="widget" data-w="l4-thev" data-title="Try it: Thévenin equivalent of this network" data-desc="Vary the network and the load. The load current from the original circuit and from the Thévenin model always agree."></div>
+
+<div class="callout warn"><span class="ct">Common mistakes</span>
+<p>(1) Leaving the load in place when finding $\mathbf V_{Th}$ or $\mathbf Z_{Th}$: <b>remove it first</b>. (2) Turning off a current source by <i>shorting</i> it: a current source is switched off by <i>opening</i> it. (3) Writing $\mathbf V_{Th}$ with the wrong polarity: the + terminal of $\mathbf V_{Th}$ must be the one you marked as a.</p></div>
+</section>
+
+<section class="sec" id="s-norton">
+<h2><span class="n">3</span>Norton's theorem</h2>
+<p>The same network can be replaced by a <b>current source $\mathbf I_N$ in parallel with $\mathbf Z_N$</b>, where $\mathbf Z_N=\mathbf Z_{Th}$ and $\mathbf I_N$ is the <b>short-circuit current</b> through a–b.</p>
+<div class="formula"><span class="ft">Thévenin ⇄ Norton</span>
+$$\mathbf Z_N=\mathbf Z_{Th},\qquad \mathbf I_N=\frac{\mathbf V_{Th}}{\mathbf Z_{Th}},\qquad \mathbf V_{Th}=\mathbf I_N\mathbf Z_N$$
+</div>
+<p>This is exactly the source conversion of Lecture 3 applied to the equivalent circuit, so you can pick whichever is easier to calculate: the open-circuit voltage or the short-circuit current.</p>
+
+<div class="example"><div class="eh"><b>Worked example 4</b><span>Norton equivalent</span></div><div class="eb">
+<p><b>Problem.</b> Find the Norton equivalent of the network in Example 3 by measuring the short-circuit current directly.</p>
+<ol class="steps">
+<li><b>Short a–b.</b> Now the inductor joins the node to ground. The node sees three branches: $R$ to the source, $-j12$ and $j4$ to ground. $\mathbf Y=\dfrac16+\dfrac1{-j12}+\dfrac1{j4}=0.1667-j0.1667$ S.</li>
+<li>Node voltage: $\mathbf V=\dfrac{\mathbf E/R}{\mathbf Y}=\dfrac4{0.1667(1-j)}=12+j12$ V.</li>
+<li>Short-circuit current (through the inductor): $\mathbf I_N=\dfrac{12+j12}{j4}=3-j3=4.243\angle-45^\circ$ A.</li>
+<li><b>Cross-check</b> with Thévenin: $\mathbf V_{Th}/\mathbf Z_{Th}=\dfrac{19.2-j9.6}{4.8+j1.6}=3-j3$ A ✓.</li>
+</ol>
+<div class="answer">$\mathbf I_N=4.243\angle-45^\circ$ A in parallel with $\mathbf Z_N=4.8+j1.6\ \Omega$.</div>
+</div></div>
+</section>
+
+<section class="sec" id="s-mpt">
+<h2><span class="n">4</span>Maximum power transfer</h2>
+<p>You have a source (really, any network reduced to a Thévenin equivalent) and a load you can choose. <b>Which load takes the most power?</b></p>
+<div class="callout key"><span class="ct">Maximum power theorem (ac)</span>
+<p>The load receives maximum average power when its impedance is the <b>complex conjugate</b> of the Thévenin impedance:
+$$\mathbf Z_L=\mathbf Z_{Th}^{*}=R_{Th}-jX_{Th}.$$
+Then the two reactances cancel, the circuit is purely resistive, and
+$$P_{max}=\frac{|\mathbf V_{Th}|^2}{4R_{Th}}\qquad(\mathbf V_{Th}\text{ in rms}).$$</p></div>
+
+<div class="callout intuition"><span class="ct">The tug-of-war</span>
+<p>Make the load resistance too small and the current is big but the load has almost no voltage across it: little power. Make it too large and it has the voltage but almost no current: little power again. In between there is a peak, and calculus puts it at $R_L=R_{Th}$. The reactance half of the rule works the other way: any leftover reactance in the loop only chokes the current, so you cancel it with $X_L=-X_{Th}$.</p></div>
+
+{{fig:l4_mpt_curve|<b>Load power against R<sub>L</sub>.</b> The peak sits at R<sub>L</sub> = R<sub>Th</sub>. Leaving some net reactance in the circuit lowers the entire curve.}}
+
+<div class="example"><div class="eh"><b>Worked example 5</b><span>matching a load</span></div><div class="eb">
+<p><b>Problem.</b> For the Thévenin equivalent of Example 3 ($\mathbf V_{Th}=21.47\angle-26.57^\circ$ V, $\mathbf Z_{Th}=4.8+j1.6\ \Omega$): (a) what load gives maximum power and what is that power? (b) if the load must be a pure resistor, what $R_L$ is best and how much power does it get?</p>
+<ol class="steps">
+<li>(a) $\mathbf Z_L=\mathbf Z_{Th}^*=4.8-j1.6\ \Omega$ (a resistor in series with a capacitor). $P_{max}=\dfrac{|\mathbf V_{Th}|^2}{4R_{Th}}=\dfrac{21.47^2}{4(4.8)}=24.0$ W. (Check: $I=21.47/9.6=2.236$ A, $P=I^2R=5\times4.8=24$ W.)</li>
+<li>(b) With $X_L=0$ the best resistor is $R_L=\sqrt{R_{Th}^2+X_{Th}^2}=|\mathbf Z_{Th}|=\sqrt{4.8^2+1.6^2}=5.06\ \Omega$. Then $|\mathbf I|=\dfrac{21.47}{|9.86+j1.6|}=2.15$ A and $P=2.15^2\times5.06=23.4$ W, which is 97% of the maximum.</li>
+</ol>
+<div class="answer">(a) $\mathbf Z_L=4.8-j1.6\ \Omega$, $P_{max}=24$ W. (b) $R_L=5.06\ \Omega$, $P=23.4$ W.</div>
+</div></div>
+
+<div class="widget" data-w="l4-mpt" data-title="Try it: find the best load" data-desc="Slide the load resistance and reactance and watch the power. Use the match button to jump to the peak."></div>
+
+<div class="callout warn"><span class="ct">Maximum power is not maximum efficiency</span>
+<p>At the match, the load receives exactly <b>half</b> of the power the source generates; the other half heats $R_{Th}$. That is acceptable for a radio antenna or a microphone, where the signal is tiny and what matters is getting as much of it as possible. For power distribution you want the opposite: a load much larger than the source resistance so that the efficiency is close to 100%.</p></div>
+</section>
+
+<section class="sec" id="s-mill">
+<h2><span class="n">5</span>Millman's theorem, substitution and reciprocity</h2>
+<h3>5.1 Millman</h3>
+<p>Several branches, each a voltage source with its own series resistance, connected in <b>parallel</b> across the same two nodes can be combined into <b>one</b> source and one resistor. It is simply nodal analysis done once and for all.</p>
+
+{{fig:l4_millman|<b>Millman.</b> A source with series resistance is a current source $E/R$ with parallel resistance; parallel current sources add, parallel resistances combine.}}
+
+<div class="example"><div class="eh"><b>Worked example 6</b><span>Millman</span></div><div class="eb">
+<p><b>Problem.</b> Three branches: $E_1=12$ V with $R_1=4\ \Omega$; $E_2=6$ V with $R_2=3\ \Omega$ but <b>reversed</b> in polarity; $E_3=9$ V with $R_3=6\ \Omega$. They feed a load $R_L=2\ \Omega$. Find the load current.</p>
+<ol class="steps">
+<li>Count the reversed source as negative: $E_2=-6$ V.</li>
+<li>$E_{eq}=\dfrac{12/4-6/3+9/6}{1/4+1/3+1/6}=\dfrac{3-2+1.5}{0.75}=3.333$ V.</li>
+<li>$R_{eq}=\dfrac1{0.75}=1.333\ \Omega$.</li>
+<li>$I_L=\dfrac{E_{eq}}{R_{eq}+R_L}=\dfrac{3.333}{1.333+2}=1.0$ A, so $V_L=2.0$ V. (Nodal analysis gives the same: $V_L=\dfrac{2.5}{0.75+0.5}=2$ V ✓.)</li>
+</ol>
+<div class="answer">$I_L=1.0$ A, $V_L=2.0$ V.</div>
+</div></div>
+<p>With impedances the same formula holds: replace each $R$ by $\mathbf Z$ and each $E$ by a phasor.</p>
+
+<h3>5.2 Two more theorems, briefly</h3>
+<div class="two">
+<div class="box"><b>Substitution theorem</b>
+<p>If you know the voltage across (or current through) <i>any</i> branch, you may replace that branch by an ideal voltage source with that voltage (or a current source with that current) without changing any other voltage or current in the circuit. It is a way of freezing a part of the solution so you can study the rest.</p></div>
+<div class="box"><b>Reciprocity theorem</b>
+<p>In a linear network with a <i>single</i> source and no dependent sources, the current at point B caused by a voltage source at point A is the same as the current at A caused by <i>the same source</i> moved to B. Swap the source and the ammeter, and the reading does not change.</p></div>
+</div>
+</section>
+
+<section class="sec" id="s-recap">
+<h2><span class="n">6</span>Recap and quiz</h2>
+<div class="tablewrap"><table class="t">
+<tr><th>Theorem</th><th>What it does</th><th>Key rule</th></tr>
+<tr><td>Superposition</td><td>one source at a time, then add</td><td>V source → short, I source → open; add phasors; never add powers</td></tr>
+<tr><td>Thévenin</td><td>network → $\mathbf V_{Th}$ in series with $\mathbf Z_{Th}$</td><td>$\mathbf V_{Th}=\mathbf V_{oc}$; $\mathbf Z_{Th}$ with sources off</td></tr>
+<tr><td>Norton</td><td>network → $\mathbf I_N$ ∥ $\mathbf Z_N$</td><td>$\mathbf I_N=\mathbf I_{sc}=\mathbf V_{Th}/\mathbf Z_{Th}$</td></tr>
+<tr><td>Max power</td><td>best load for a given source</td><td>$\mathbf Z_L=\mathbf Z_{Th}^*$, $P_{max}=|\mathbf V_{Th}|^2/4R_{Th}$, η = 50%</td></tr>
+<tr><td>Millman</td><td>parallel source branches → one</td><td>$E_{eq}=\sum(E/R)/\sum(1/R)$, $R_{eq}=1/\sum(1/R)$</td></tr>
+<tr><td>dc + ac</td><td>two separate problems</td><td>C open, L short for dc; add time functions</td></tr>
+</table></div>
+
+<div class="quizset">
+<h3>Quick quiz <span class="score"></span></h3>
+
+<div class="quiz" data-ans="c"><div class="qq">1. To "turn off" an ideal <b>current</b> source in superposition you replace it with…</div>
+<div class="opts"><button data-k="a">a short circuit</button><button data-k="b">a 1 Ω resistor</button><button data-k="c">an open circuit</button><button data-k="d">a voltage source of the same value</button></div>
+<div class="exp">A zero-amp current source carries no current, which is exactly what a gap in the wire does. (A zero-volt voltage source is a short circuit.)</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">2. Superposition may be used directly to add the individual contributions of…</div>
+<div class="opts"><button data-k="a">power</button><button data-k="b">current and voltage</button><button data-k="c">power and energy</button><button data-k="d">apparent power</button></div>
+<div class="exp">Currents and voltages are linear in the sources. Power is proportional to the square of current or voltage, so it is not.</div></div>
+
+<div class="quiz" data-ans="a"><div class="qq">3. A network's open-circuit voltage is $20\angle0^\circ$ V and its short-circuit current is $4\angle-30^\circ$ A. $\mathbf Z_{Th}$ is…</div>
+<div class="opts"><button data-k="a">$5\angle30^\circ\ \Omega$</button><button data-k="b">$5\angle-30^\circ\ \Omega$</button><button data-k="c">$80\angle-30^\circ\ \Omega$</button><button data-k="d">$0.2\angle30^\circ\ \Omega$</button></div>
+<div class="exp">$\mathbf Z_{Th}=\mathbf V_{oc}/\mathbf I_{sc}=20\angle0^\circ/4\angle-30^\circ=5\angle+30^\circ\ \Omega$.</div></div>
+
+<div class="quiz" data-ans="d"><div class="qq">4. A source has $\mathbf Z_{Th}=6+j8\ \Omega$. The load that receives maximum power is…</div>
+<div class="opts"><button data-k="a">$6+j8\ \Omega$</button><button data-k="b">$10\ \Omega$ (pure resistor)</button><button data-k="c">$6\ \Omega$ only</button><button data-k="d">$6-j8\ \Omega$</button></div>
+<div class="exp">The load must be the complex conjugate $\mathbf Z_{Th}^*=6-j8\ \Omega$ so that the reactances cancel. (A pure resistor would be best only if the load <i>had to be</i> resistive: then $R_L=|\mathbf Z_{Th}|=10\ \Omega$.)</div></div>
+
+<div class="quiz" data-ans="c"><div class="qq">5. $V_{Th}=40$ V (rms) and $R_{Th}=10\ \Omega$ with the matched load. The maximum power is…</div>
+<div class="opts"><button data-k="a">160 W</button><button data-k="b">80 W</button><button data-k="c">40 W</button><button data-k="d">20 W</button></div>
+<div class="exp">$P_{max}=V_{Th}^2/(4R_{Th})=1600/40=40$ W. Of the 80 W the source generates, half is lost inside it.</div></div>
+
+<div class="quiz" data-ans="b"><div class="qq">6. The voltage across a resistor is 6 V dc plus a sinusoid of 8 V rms. The rms value of the total voltage is…</div>
+<div class="opts"><button data-k="a">14 V</button><button data-k="b">10 V</button><button data-k="c">2 V</button><button data-k="d">48 V</button></div>
+<div class="exp">Different frequencies (0 and ω): the powers add, so the rms values combine in quadrature: $\sqrt{6^2+8^2}=10$ V.</div></div>
+</div>
+</section>
