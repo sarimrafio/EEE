@@ -12,15 +12,17 @@ interactive simulations you can drag sliders on, fully worked examples and a sho
 > (examples are the same *type* as the course examples, with different numbers).
 > Always cross-check with your own lecture slides and textbook.
 
-## Publish it on GitHub Pages
+## Deploy on Vercel
 
-1. Open the repository on GitHub → **Settings** → **Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Choose branch **main** and folder **/ (root)**, then **Save**.
-4. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
+This is a plain static site, so there is **no build step**.
 
-No build step is needed on GitHub: the finished HTML is committed (a `.nojekyll` file
-is included so GitHub serves the files exactly as they are).
+1. On [vercel.com](https://vercel.com) choose **Add New → Project** and import this GitHub repository.
+2. Leave **Framework Preset** as **Other**. Leave Build Command and Install Command empty.
+   Leave **Output Directory** as the project root (the included `vercel.json` already sets this).
+3. Press **Deploy**. Every later `git push` to `main` redeploys automatically.
+
+(It also works on any other static host, for example GitHub Pages: Settings → Pages →
+Deploy from a branch → `main` / root.)
 
 ## Open it on your computer
 
