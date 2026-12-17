@@ -7,11 +7,12 @@ import {LinkProvider} from '@astryxdesign/core/Link';
 import {NavIcon} from '@astryxdesign/core/NavIcon';
 import {Theme} from '@astryxdesign/core/theme';
 import {TopNav, TopNavHeading, TopNavItem, TopNavMenu} from '@astryxdesign/core/TopNav';
-import {hasFormulas, lectures, site} from './lib/content';
+import {hasFormulas, hasQbank, lectures, site} from './lib/content';
 import {acsTheme} from './themes/acs/acsTheme';
 import {Home} from './pages/Home';
 import {LecturePage} from './pages/Lecture';
 import {FormulasPage} from './pages/Formulas';
+import {QBankPage} from './pages/QBank';
 import {SiteFooter} from './components/SiteFooter';
 
 type Mode = 'dark' | 'light';
@@ -64,6 +65,7 @@ function Navigation({mode, onToggleMode}: {mode: Mode; onToggleMode: () => void}
               ...(l.built ? {href: `/lecture/${l.n}`} : {onClick: () => undefined}),
             }))}
           />
+          {hasQbank && <TopNavItem label="Question bank" href="/question-bank" isSelected={pathname === '/question-bank'} />}
           {hasFormulas ? (
             <TopNavItem label="Formula sheet" href="/formulas" isSelected={pathname === '/formulas'} />
           ) : (
@@ -111,6 +113,7 @@ export function App() {
             <Route path="/" element={<Home mode={mode} />} />
             <Route path="/lecture/:n" element={<LecturePage />} />
             <Route path="/formulas" element={<FormulasPage />} />
+            <Route path="/question-bank" element={<QBankPage />} />
             <Route path="*" element={<Home mode={mode} />} />
           </Routes>
           <SiteFooter />

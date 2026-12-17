@@ -32,9 +32,9 @@ OUT = os.path.join(ROOT, 'src', 'generated')
 
 # ---------------------------------------------------------------- diagram registry
 FIGS = {}
-for n in range(1, 9):
+for n in [*range(1, 9), 'qb']:
     try:
-        mod = importlib.import_module(f'figs_l{n}')
+        mod = importlib.import_module(f'figs_l{n}' if n != 'qb' else 'figs_qb')
     except ModuleNotFoundError:
         continue
     for k, v in mod.FIGS.items():
@@ -82,7 +82,7 @@ def main():
         if old.endswith('.html') or old == 'meta.json':
             os.remove(os.path.join(OUT, old))
 
-    meta = {'site': SITE, 'lectures': [], 'hasFormulas': False}
+    meta = {'site': SITE, 'lectures': [], 'hasFormulas': False, 'hasQbank': False}
     for L in LECTURES:
         src = os.path.join(ROOT, 'content', f"{L['slug']}.html")
         built = os.path.exists(src)
@@ -97,6 +97,11 @@ def main():
         write(os.path.join(OUT, 'formulas.html'), sub_figs(read('content/formulas.html')))
         meta['hasFormulas'] = True
         print('emitted formulas')
+
+    if os.path.exists(os.path.join(ROOT, 'content', 'qbank.html')):
+        write(os.path.join(OUT, 'qbank.html'), sub_figs(read('content/qbank.html')))
+        meta['hasQbank'] = True
+        print('emitted qbank')
 
     write(os.path.join(OUT, 'meta.json'), json.dumps(meta, ensure_ascii=False, indent=1))
     print('done; figures registered:', len(FIGS))

@@ -16,6 +16,7 @@ export interface Lecture {
 export const site = meta.site;
 export const lectures = meta.lectures as Lecture[];
 export const hasFormulas = meta.hasFormulas;
+export const hasQbank = (meta as {hasQbank?: boolean}).hasQbank === true;
 
 /** Lazy loaders for the generated page bodies (one chunk per lecture). */
 const bodies = import.meta.glob('../generated/*.html', {query: '?raw', import: 'default'}) as Record<

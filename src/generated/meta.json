@@ -229,5 +229,6 @@
    "built": true
   }
  ],
- "hasFormulas": false
+ "hasFormulas": false,
+ "hasQbank": true
 }

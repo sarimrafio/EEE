@@ -261,3 +261,19 @@
 .hero-figure { width: 100%; aspect-ratio: 1 / 1; min-height: 24rem; border: 0; border-radius: var(--radius-container); background: transparent; color-scheme: light dark; }
 .swatch { display: inline-block; width: var(--spacing-8); height: var(--spacing-1); border-radius: var(--radius-inner); }
 .ic { width: var(--spacing-4); height: var(--spacing-4); }
+
+/* ---------- question bank ---------- */
+.prose .qcard > .eb > .qtext { background: var(--surface2); border-radius: var(--radius-element); padding: var(--spacing-3) var(--spacing-4); margin: 0 0 var(--spacing-3); }
+.prose .qcard .qtext p { margin: 0 0 0.45rem; }
+.prose .qcard .qtext p:last-child { margin-bottom: 0; }
+.prose .qcard .qtext .qi { padding-inline-start: var(--spacing-4); }
+.prose .qcard .qtext .qn { color: var(--muted); font-size: 0.88rem; }
+.prose .qcard > .eb > .qsrc { color: var(--muted); font-size: 0.82rem; margin: 0 0 var(--spacing-3); }
+.prose .qcard.qflag > .eh b::after { content: " · read with care"; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 500; }
+.prose .qmeta { color: var(--muted); }
+.prose .qtopics { columns: 2 22rem; column-gap: var(--spacing-6); padding-inline-start: var(--spacing-5); }
+.prose .qtopics li { break-inside: avoid; margin-bottom: 0.25rem; }
+.prose .qtopics li span { color: var(--muted); font-size: 0.8rem; margin-inline-start: 0.35rem; }
+.prose .qdisc { color: var(--muted); font-size: 0.88rem; }
+.prose.qbank section.sec[hidden] { display: none; }
+.prose .mscroll { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 0.2em; }
