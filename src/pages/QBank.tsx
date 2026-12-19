@@ -8,9 +8,14 @@ import {enhance} from '../lib/enhance';
 
 const ALL = 'all';
 
+/** the section heading text ends with "Priority N"; the button shows it as P1/P2/P3 */
+const short = (label: string) => label.replace(/\s*Priority\s+(\d)\s*$/, ' · P$1').replace(/\s*[(:][^·]*(?= · P\d)/, '');
+const prioOf = (label: string) => /Priority\s+(\d)\s*$/.exec(label)?.[1] ?? '';
+
 export function QBankPage() {
   const [html, setHtml] = useState<string | null>(null);
   const [chapter, setChapter] = useState<string>(ALL);
+  const [prio, setPrio] = useState<string>(ALL);
   const ref = useRef<HTMLElement>(null);
   const navigate = useNavigate();
   const {hash} = useLocation();
@@ -37,6 +42,7 @@ export function QBankPage() {
   }, [html]);
 
   const chapters = useMemo(() => (html ? headingsOf(html).filter((h) => h.id.startsWith('ch-')) : []), [html]);
+  const shown = useMemo(() => chapters.filter((h) => prio === ALL || prioOf(h.label) === prio), [chapters, prio]);
 
   /* show one chapter, or all of them */
   useEffect(() => {
@@ -44,9 +50,10 @@ export function QBankPage() {
     if (!root) return;
     root.querySelectorAll<HTMLElement>('section.sec').forEach((s) => {
       const isChapter = s.id.startsWith('ch-');
-      s.hidden = chapter !== ALL && isChapter && s.id !== chapter;
+      const inPrio = prio === ALL || shown.some((h) => h.id === s.id);
+      s.hidden = isChapter && ((chapter !== ALL && s.id !== chapter) || !inPrio);
     });
-  }, [chapter, html]);
+  }, [chapter, prio, shown, html]);
 
   /* open a deep link such as /question-bank#q-2-1-1 once the page body has loaded */
   useEffect(() => {
@@ -72,9 +79,10 @@ export function QBankPage() {
     } else if (href.startsWith('#')) {
       const target = document.getElementById(href.slice(1));
       const sec = target?.closest('section.sec');
-      if (target && sec && sec.id !== chapter && chapter !== ALL && sec.id.startsWith('ch-')) {
+      if (target && sec && sec.id.startsWith('ch-') && (sec as HTMLElement).hidden) {
         e.preventDefault();
         setChapter(ALL);
+        setPrio(ALL);
         window.setTimeout(() => target.scrollIntoView({block: 'start'}), 80);
       }
     }
@@ -87,17 +95,33 @@ export function QBankPage() {
           <Text type="label" color="accent">
             Question bank
           </Text>
-          <Heading level={1}>Chapter-wise question bank with solutions</Heading>
+          <Heading level={1}>Question bank with worked solutions</Heading>
           <Text type="large" color="secondary" as="p">
-            Every past-paper question from 2020 to 2025, sorted by chapter and topic, each with a full worked solution.
+            The revised bank: 128 past-paper questions in 9 categories, ranked by how often they are asked (P1 first). Every circuit, phasor diagram and waveform is redrawn, and every question has a full worked solution.
           </Text>
         </VStack>
         {hasQbank && html ? (
           <>
             <HStack gap={2} wrap="wrap" vAlign="center">
-              <Button label="All chapters" variant={chapter === ALL ? 'primary' : 'secondary'} onClick={() => setChapter(ALL)} />
-              {chapters.map((h) => (
-                <Button key={h.id} label={h.label} variant={chapter === h.id ? 'primary' : 'secondary'} onClick={() => setChapter(h.id)} />
+              <Text type="label" color="secondary">
+                Priority
+              </Text>
+              {[ALL, '1', '2', '3'].map((p) => (
+                <Button
+                  key={p}
+                  label={p === ALL ? 'All' : `P${p}`}
+                  variant={prio === p ? 'primary' : 'secondary'}
+                  onClick={() => {
+                    setPrio(p);
+                    setChapter(ALL);
+                  }}
+                />
+              ))}
+            </HStack>
+            <HStack gap={2} wrap="wrap" vAlign="center">
+              <Button label="All categories" variant={chapter === ALL ? 'primary' : 'secondary'} onClick={() => setChapter(ALL)} />
+              {shown.map((h) => (
+                <Button key={h.id} label={short(h.label)} variant={chapter === h.id ? 'primary' : 'secondary'} onClick={() => setChapter(h.id)} />
               ))}
             </HStack>
             <HStack gap={2} wrap="wrap">

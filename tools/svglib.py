@@ -222,6 +222,16 @@ class Fig:
         elif pos == 'bottom':
             self.text(cx, cy + hb + 17, label, lcls or 'l b')
             if two: self.text(cx, cy + hb + 33, value, vcls)
+        elif pos in ('left', 'right') and kind in ('R', 'L', 'Z') and 15 < abs(ang) % 180 < 75 or 105 < abs(ang) % 180 < 165 and pos in ('left', 'right') and kind in ('R', 'L', 'Z'):
+            # diagonal part: the body sticks out sideways, so push the label further from the centre
+            ext = max(0, 28 * abs(math.cos(math.radians(ang))) + 9 * abs(math.sin(math.radians(ang))) - hb)
+            hb = hb + ext
+            if pos == 'left':
+                self.text(cx - hb - 9, cy + (-2 if two else 5), label, lcls or 'l b', 'end')
+                if two: self.text(cx - hb - 9, cy + 14, value, vcls, 'end')
+            else:
+                self.text(cx + hb + 9, cy + (-2 if two else 5), label, lcls or 'l b', 'start')
+                if two: self.text(cx + hb + 9, cy + 14, value, vcls, 'start')
         elif pos == 'left':
             self.text(cx - hb - 9, cy + (-2 if two else 5), label, lcls or 'l b', 'end')
             if two: self.text(cx - hb - 9, cy + 14, value, vcls, 'end')

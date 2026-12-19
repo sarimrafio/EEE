@@ -14,14 +14,15 @@
   --r: var(--color-data-categorical-red);
   --pu: var(--color-data-categorical-purple);
   --gold: var(--color-accent);
+  --gold-t: var(--color-text-accent); /* accent used as text colour */
   --gold-soft: var(--color-accent-muted);
   --gold-line: color-mix(in srgb, var(--color-accent) 45%, transparent);
   --ink-on-gold: var(--color-on-accent);
   --wire: var(--color-icon-primary);
   --bg: var(--color-background-body);
-  --surface: var(--color-background-surface);
-  --surface2: color-mix(in srgb, var(--color-text-primary) 5%, var(--color-background-surface));
-  --surface3: color-mix(in srgb, var(--color-text-primary) 10%, var(--color-background-surface));
+  --surface: var(--color-background-card);
+  --surface2: color-mix(in srgb, var(--color-text-primary) 5%, var(--color-background-card));
+  --surface3: color-mix(in srgb, var(--color-text-primary) 10%, var(--color-background-card));
   --border: var(--color-border-emphasized);
   --text: var(--color-text-primary);
   --muted: var(--color-text-secondary);
@@ -51,14 +52,14 @@
 .prose p { margin: 0 0 1em; }
 .prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1em; }
 .prose li { margin: 0.25em 0; }
-.prose a { color: var(--gold); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--gold-line); }
+.prose a { color: var(--gold-t); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--gold-line); }
 .prose a:hover { text-decoration-color: var(--gold); }
 .prose code, .prose kbd { font-family: var(--mono); font-size: 0.88em; background: var(--surface3); padding: 0.1em 0.38em; border-radius: var(--radius-inner); }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.2rem 0; }
 .prose sub, .prose sup { line-height: 0; }
 .prose .muted { color: var(--muted); }
 .prose .cv { color: var(--v); } .prose .ci { color: var(--i); } .prose .cp { color: var(--p); }
-.prose .cg { color: var(--g); } .prose .cr { color: var(--r); } .prose .cpu { color: var(--pu); } .prose .gold { color: var(--gold); }
+.prose .cg { color: var(--g); } .prose .cr { color: var(--r); } .prose .cpu { color: var(--pu); } .prose .gold { color: var(--gold-t); }
 
 /* ---------- sections ---------- */
 .prose section.sec { margin: 0 0 3.4rem; scroll-margin-top: var(--spacing-20, 5rem); }
@@ -100,7 +101,7 @@
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.1em 0; }
 
 /* ---------- figures and SVG vocabulary (diagram code uses these class names) ---------- */
-.prose figure.fig { margin: 1.5rem 0; background: var(--surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--spacing-4) var(--spacing-4) var(--spacing-3); }
+.prose figure.fig { margin: 1.5rem 0; background: var(--color-background-muted); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--spacing-4) var(--spacing-4) var(--spacing-3); }
 .prose figure.fig > svg { display: block; width: 100%; height: auto; max-height: 32rem; }
 .prose figure.fig figcaption { color: var(--muted); font-size: 0.87rem; margin-top: 0.5rem; text-align: center; }
 .prose figure.fig figcaption b { color: var(--text); }
@@ -124,7 +125,7 @@
 .prose svg .fr { fill: var(--r); } .prose svg .fpu { fill: var(--pu); } .prose svg .fy { fill: var(--gold); } .prose svg .fm { fill: var(--muted); }
 .prose svg .fs { fill: var(--surface2); } .prose svg .fs3 { fill: var(--surface3); } .prose svg .fw { fill: var(--wire); } .prose svg .fn { fill: none; }
 .prose svg text.tv { fill: var(--v); } .prose svg text.ti { fill: var(--i); } .prose svg text.tp { fill: var(--p); } .prose svg text.tg { fill: var(--g); }
-.prose svg text.tr { fill: var(--r); } .prose svg text.tpu { fill: var(--pu); } .prose svg text.ty { fill: var(--gold); }
+.prose svg text.tr { fill: var(--r); } .prose svg text.tpu { fill: var(--pu); } .prose svg text.ty { fill: var(--gold-t); }
 .prose svg .bx { fill: var(--surface2); stroke: var(--wire); stroke-width: 2; }
 .prose svg .bxg { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 2; }
 .prose svg .fillv { fill: color-mix(in srgb, var(--v) 22%, transparent); stroke: none; }
@@ -135,7 +136,7 @@
 /* ---------- worked examples ---------- */
 .prose .example { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--surface); margin: 1.8rem 0; overflow: hidden; }
 .prose .example > .eh { background: var(--surface2); padding: var(--spacing-3) var(--spacing-5); display: flex; gap: var(--spacing-3); align-items: center; border-bottom: 1px solid var(--color-border); }
-.prose .example > .eh b { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.prose .example > .eh b { color: var(--gold-t); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .prose .example > .eh span { color: var(--muted); font-size: 0.85rem; margin-left: auto; text-align: right; }
 .prose .example > .eb { padding: var(--spacing-4) var(--spacing-5); }
 .prose .example .given { background: var(--surface2); border-radius: var(--radius-element); padding: 0.7rem 1rem; margin: 0.6rem 0 1rem; }
@@ -150,7 +151,7 @@
 .prose details > summary::before { content: ''; width: 0.45rem; height: 0.45rem; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); transition: transform 0.15s ease-out; }
 .prose details[open] > summary::before { transform: rotate(45deg); }
 .prose details > .dbody { padding: 0.2rem 1.2rem 1rem; }
-.prose details.solution > summary { color: var(--gold); }
+.prose details.solution > summary { color: var(--gold-t); }
 
 /* ---------- simulations ---------- */
 .prose .widget { border: 1px solid var(--color-border-emphasized); background: var(--surface); border-radius: var(--radius); margin: 1.8rem 0; overflow: hidden; }
@@ -164,7 +165,7 @@
 .prose .ctrls { display: grid; gap: 0.55rem; }
 .prose .ctrl { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6rem; align-items: center; font-size: 0.88rem; }
 .prose .ctrl label { color: var(--muted); min-width: 5.2em; font-weight: 600; }
-.prose .ctrl output { font-family: var(--mono); font-size: 0.82rem; color: var(--gold); min-width: 6.2em; text-align: right; }
+.prose .ctrl output { font-family: var(--mono); font-size: 0.82rem; color: var(--gold-t); min-width: 6.2em; text-align: right; }
 .prose input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 0.4rem; border-radius: 99px; background: var(--surface3); outline: none; }
 .prose input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--gold); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--gold); cursor: pointer; }
 .prose input[type='range']::-moz-range-thumb { width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--gold); border: 3px solid var(--surface); cursor: pointer; }
@@ -180,7 +181,7 @@
 .prose .readout .ro { background: var(--surface); border: 1px solid var(--color-border); border-radius: var(--radius-element); padding: 0.4rem 0.65rem; }
 .prose .readout .ro small { display: block; color: var(--muted); font-size: 0.72rem; font-weight: 600; }
 .prose .readout .ro b { font-family: var(--mono); font-size: 0.95rem; }
-.prose .wsvg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--color-border); border-radius: var(--radius-element); }
+.prose .wsvg { display: block; width: 100%; height: auto; background: var(--color-background-muted); border: 1px solid var(--color-border); border-radius: var(--radius-element); }
 .prose .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin: 0.4rem 0 0; }
 .prose .legend i { display: inline-block; width: 1.1rem; height: 0.25rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: middle; }
 .prose .note { font-size: 0.85rem; color: var(--muted); }
@@ -197,7 +198,7 @@
 /* ---------- flowcharts ---------- */
 .prose .flow { display: flex; flex-direction: column; align-items: center; margin: 1.5rem auto; max-width: 38rem; }
 .prose .flow .st { width: 100%; background: var(--surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.65rem 1rem; text-align: center; font-size: 0.95rem; }
-.prose .flow .st b { color: var(--gold); }
+.prose .flow .st b { color: var(--gold-t); }
 .prose .flow .st.start { background: var(--gold); color: var(--ink-on-gold); border-color: var(--gold); font-weight: 700; border-radius: 99px; }
 .prose .flow .st.start b { color: inherit; }
 .prose .flow .st.dec { border-color: var(--gold-line); background: var(--gold-soft); }
@@ -206,11 +207,11 @@
 .prose .flow .ar::after { content: ''; position: absolute; bottom: -1px; left: -5px; border: 6px solid transparent; border-top: 8px solid var(--faint); border-bottom: 0; }
 .prose .flow .split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; width: 100%; }
 .prose .flow .split > div { display: flex; flex-direction: column; align-items: center; }
-.prose .flow .split .lab { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.2rem; }
+.prose .flow .split .lab { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-t); margin-bottom: 0.2rem; }
 .prose .hflow { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; margin: 1.3rem 0; }
 .prose .hflow .st { flex: 1 1 9.5rem; background: var(--surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 0.6rem 0.8rem; font-size: 0.88rem; position: relative; }
-.prose .hflow .st:not(:last-child)::after { content: '\2192'; position: absolute; right: -0.62rem; top: 50%; transform: translateY(-50%); color: var(--gold); font-weight: 700; background: var(--bg); z-index: 1; line-height: 1; }
-.prose .hflow .st b { display: block; color: var(--gold); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.15rem; }
+.prose .hflow .st:not(:last-child)::after { content: '\2192'; position: absolute; right: -0.62rem; top: 50%; transform: translateY(-50%); color: var(--gold-t); font-weight: 700; background: var(--bg); z-index: 1; line-height: 1; }
+.prose .hflow .st b { display: block; color: var(--gold-t); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.15rem; }
 .prose .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-5); }
 .prose .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-4); }
 .prose .box { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--surface); padding: var(--spacing-4) var(--spacing-5); }
@@ -227,7 +228,7 @@
 .prose .quiz .opts button.no { border-color: var(--r); background: color-mix(in srgb, var(--r) 12%, var(--surface)); }
 .prose .quiz .exp { display: none; margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted); border-left: 2px solid var(--gold); padding-left: 0.8rem; }
 .prose .quiz.done .exp { display: block; }
-.prose .score { font-weight: 700; color: var(--gold); font-size: 0.9rem; margin-left: 0.4rem; }
+.prose .score { font-weight: 700; color: var(--gold-t); font-size: 0.9rem; margin-left: 0.4rem; }
 
 /* ---------- page frames ---------- */
 .page { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--spacing-5); box-sizing: border-box; }
@@ -277,3 +278,14 @@
 .prose .qdisc { color: var(--muted); font-size: 0.88rem; }
 .prose.qbank section.sec[hidden] { display: none; }
 .prose .mscroll { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 0.2em; }
+
+/* revised question bank: priorities, repeats, sub-part headings */
+.prose .prio { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.1rem var(--spacing-2); border-radius: var(--radius-inner); border: 1px solid currentColor; vertical-align: middle; margin-inline-start: var(--spacing-2); }
+.prose .prio.p1 { color: var(--gold-t); }
+.prose .prio.p2 { color: var(--color-text-secondary); }
+.prose .prio.p3 { color: var(--muted); }
+.prose .example > .eh span.rep { margin-left: 0; color: var(--gold-t); font-weight: 600; white-space: nowrap; }
+.prose .example > .eh span:not(.rep) { margin-left: auto; }
+.prose .example > .eh span.rep + span.rep { margin-left: 0; }
+.prose h4.qpart { color: var(--gold-t); font-size: 0.95rem; margin: var(--spacing-4) 0 var(--spacing-2); }
+.prose a.qlec { white-space: nowrap; }

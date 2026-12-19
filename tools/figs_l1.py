@@ -325,9 +325,67 @@ def h_trap():
         f.text(650, 90 + 24 * k + (10 if k >= 3 else 0), t, c)
     return f.svg('Trapezoidal voltage waveform with average and RMS')
 
+def sym_asym():
+    """symmetric vs unsymmetric waveforms: shaded positive and negative areas"""
+    f = Fig(900, 560)
+    def area(ax, fn, x0, x1, n=240):
+        # positive area green, negative area pink
+        for sign, cls in ((1, 'fillg'), (-1, 'fillp')):
+            pts = [(ax.X(x0), ax.Y(0))]
+            for k in range(n + 1):
+                x = x0 + (x1 - x0) * k / n
+                y = fn(x)
+                pts.append((ax.X(x), ax.Y(max(y, 0) if sign > 0 else min(y, 0))))
+            pts.append((ax.X(x1), ax.Y(0)))
+            f.add('<path d="M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts) + f' Z" class="{cls}"/>')
+    def panel(x0, y0, title, fn, xmax, ymin, ymax, ticks, yt, notes, n=500):
+        ax = Axes(f, x0 + 40, y0 + 34, 340, 120, 0, xmax, ymin, ymax)
+        ax.frame(xlabel='', ylabel='')
+        area(ax, fn, 0, xmax, n)
+        ax.curve(fn, 'sv', n)
+        for xv, lab in ticks: f.text(ax.X(xv), ax.Y(0) + 16 if ymin >= -0.01 else ax.Y(ymin) + 16, lab, 's m')
+        for yv, lab in yt: f.text(ax.X(0) - 6, ax.Y(yv) + 4, lab, 's m', 'end')
+        f.text(x0 + 210, y0 + 16, title, 'l b ty')
+        for k, (t, c) in enumerate(notes): f.text(x0 + 210, y0 + 186 + 17 * k, t, c)
+    sq = lambda x: 10 if x < 2 else -4
+    panel(10, 5, '(a) SYMMETRIC: sine', lambda x: math.sin(x), 2 * PI, -1.3, 1.3, [(PI, 'π'), (2 * PI, '2π')], [(1, 'Vₘ'), (-1, '−Vₘ')],
+          [('area above = area below', 's b tg'), ('full-cycle mean = 0, half-cycle average = 0.637 Vₘ', 's')])
+    panel(460, 5, '(b) UNSYMMETRIC: +10 V for 2 ms, −4 V for 6 ms', sq, 8, -5.2, 11.5, [(2, '2'), (8, '8 ms')], [(10, '10'), (-4, '−4')],
+          [('area above 20, area below 24 → mean = −0.5 V', 's b tg'), ('mean of |v| = 5.5 V,  RMS = √37 = 6.08 V', 's')], 800)
+    panel(10, 280, '(c) UNSYMMETRIC: half-wave rectified sine', lambda x: max(0.0, math.sin(x)), 2 * PI, -0.3, 1.3, [(PI, 'π'), (2 * PI, '2π')], [(1, 'Vₘ')],
+          [('no negative area at all → mean = Vₘ/π = 0.318 Vₘ', 's b tg'), ('RMS = Vₘ/2', 's')])
+    panel(460, 280, '(d) UNSYMMETRIC: sine on a DC level', lambda x: 5 + 8 * math.sin(x), 2 * PI, -4, 14, [(PI, 'π'), (2 * PI, '2π')], [(13, '13'), (5, '5'), (-3, '−3')],
+          [('shifted up: more area above → mean = 5 V (the DC level)', 's b tg'), ('RMS = √(5² + 8²/2) = 7.55 V', 's')])
+    return f.svg('Symmetric and unsymmetric waveforms with their positive and negative areas')
+
+def dc_ac_split():
+    f = Fig(900, 330)
+    ax = Axes(f, 50, 40, 380, 190, 0, 2 * PI, -4.5, 14.5)
+    ax.frame(xlabel='', ylabel='')
+    ax.curve(lambda x: 5 + 8 * math.sin(x), 'sv', 400)
+    ax.hline(5, 'sg dash'); ax.curve(lambda x: 8 * math.sin(x), 'si', 400)
+    f.text(ax.X(0) - 6, ax.Y(5) + 4, '5', 's tg b', 'end')
+    f.text(ax.X(PI) + 40, ax.Y(11.5), 'v = 5 + 8 sin θ', 's tv b', 'start')
+    f.text(ax.X(1.5 * PI) + 4, ax.Y(-3) + 18, 'ac part 8 sin θ', 's ti b', 'start')
+    f.text(ax.X(PI) + 4, ax.Y(5) - 7, 'dc part = mean = 5 V', 's tg b', 'start')
+    f.text(ax.X(PI), ax.Y(-4.5) + 18, 'θ', 's m')
+    # stacked bar of mean squares
+    bx, by, bw = 620, 40, 80
+    sc = 190 / 57
+    f.rect(bx, by + 190 - 25 * sc, bw, 25 * sc, 'bx')
+    f.add(f'<rect x="{bx}" y="{by + 190 - 25 * sc}" width="{bw}" height="{25 * sc}" class="fillg" />')
+    f.add(f'<rect x="{bx}" y="{by + 190 - 57 * sc}" width="{bw}" height="{32 * sc}" class="filli" />')
+    f.rect(bx, by + 190 - 57 * sc, bw, 57 * sc, 'bx', 0)
+    f.text(bx + bw / 2, by + 190 - 12.5 * sc + 5, '25', 'l b tg'); f.text(bx + bw / 2, by + 190 - 41 * sc + 5, '32', 'l b ti')
+    f.text(bx + bw + 16, by + 190 - 12.5 * sc + 5, 'V_{dc}² = 5² = 25', 's tg b', 'start')
+    f.text(bx + bw + 16, by + 190 - 41 * sc + 5, 'V_{ac,rms}² = 8²/2 = 32', 's ti b', 'start')
+    f.text(bx + bw / 2, by - 8, 'mean of v²  =  57', 'l b ty')
+    f.text(bx + bw / 2, by + 190 + 26, 'V_{rms} = √57 = 7.55 V', 'l b tp')
+    return f.svg('A signal with a DC level: its mean square is the DC square plus the AC mean square')
+
 FIGS = {
     'l1_gen_end': gen_end, 'l1_sine_anatomy': sine_anatomy, 'l1_leadlag': lead_lag, 'l1_sincos': sincos,
     'l1_heat': heat, 'l1_waveforms': waveforms, 'l1_argand': argand, 'l1_jpowers': jpowers,
     'l1_poles': poles, 'l1_phasor_add': phasor_add,
-    'l1_h_pulses': h_pulses, 'l1_h_trap': h_trap,
+    'l1_h_pulses': h_pulses, 'l1_h_trap': h_trap, 'l1_sym_asym': sym_asym, 'l1_dc_ac': dc_ac_split,
 }

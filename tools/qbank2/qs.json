@@ -1,0 +1,2188 @@
+{
+ "cats": {
+  "01": "AC SERIES–PARALLEL CIRCUITS (Z, Y, PHASOR DIAGRAMS)",
+  "02": "NETWORK ANALYSIS: MESH, NODAL, SUPERPOSITION, Y–Δ",
+  "03": "AC POWER & POWER-FACTOR CORRECTION",
+  "04": "THREE-PHASE SYSTEMS",
+  "05": "SINUSOIDS & PHASOR FUNDAMENTALS",
+  "06": "DC CIRCUITS & TRANSIENT RESPONSE (RC / RL / RLC)",
+  "07": "NETWORK THEOREMS: THÉVENIN, NORTON, MAX POWER & MORE",
+  "08": "FILTERS, BODE PLOTS & FREQUENCY RESPONSE",
+  "09": "TRANSFORMERS"
+ },
+ "qs": [
+  {
+   "id": "1.01",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "IN-COURSE 2022 #1 · Q3 · 6 marks",
+    "FINAL 2023 · Q1(b) · 6 marks"
+   ],
+   "text": [
+    "From the steady-state current for the circuit",
+    "shown in the Figure, find the phasor voltage",
+    "across each element and construct a phasor",
+    "diagram.",
+    "(Final 2023 wording:) For the circuit shown",
+    "in the figure, find (i) the steady state",
+    "current and the phasor voltage across each",
+    "element (ii) construct the phasor diagram."
+   ],
+   "note": "NOTE  Same circuit, asked in In-course 2022 Exam 1 (Q3) and Final 2023 (Q1(b)). ",
+   "old": [
+    "2.1.6"
+   ]
+  },
+  {
+   "id": "1.02",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "IN-COURSE 2025 #2 · Q1 · 10 marks"
+   ],
+   "text": [
+    "For the following circuit:",
+    " a. Find the total impedance Z_T in polar form. [2 marks]",
+    "b. Draw the impedance diagram. [2 marks]",
+    "c. Find the value of C in microfarads and L in Henries. [2 marks]",
+    "d. Find the current I and the voltages V_R, V_L, and V_C in phasor form. [2 marks]",
+    "e. Draw the phasor diagram of the voltages E, V_R, V_L, and V_C, and the current I. [2 marks]"
+   ],
+   "note": null,
+   "old": [
+    "2.1.1"
+   ]
+  },
+  {
+   "id": "1.03",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "IN-COURSE 2024 #2 · Q1 · 10 marks"
+   ],
+   "text": [
+    "For the following RLC circuit:",
+    "(a) Calculate I, V_R, V_L, and V_C in phasor form. [4 marks]",
+    "(b) Calculate the total power factor. [2 marks]",
+    "(c) Calculate the average power delivered to the circuit. [2 marks]",
+    "(d) Draw the phasor diagram. [2 marks]."
+   ],
+   "note": null,
+   "old": [
+    "2.1.2"
+   ]
+  },
+  {
+   "id": "1.04",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "IN-COURSE 2023 #2 · Q1 · 14 marks"
+   ],
+   "text": [
+    "For the series R_L circuit shown below,",
+    " a. Find the total impedance Z_T in polar form.",
+    "b. Find the current I and the voltages V_R and",
+    "V_L in phasor form.",
+    "c. Draw the phasor diagram of the voltages E,",
+    "V_R, and V_L, and the current I.",
+    "d. Find the average power delivered to the",
+    "circuit.",
+    "e. Find the power factor of the circuit and",
+    "indicate whether it is leading or lagging.",
+    "f. Find the sinusoidal expressions for the",
+    "voltages and current if the frequency is 60",
+    "Hz.",
+    "g. Plot the waveforms for the voltages and",
+    "current on the same set of axes."
+   ],
+   "note": null,
+   "old": [
+    "2.1.3"
+   ]
+  },
+  {
+   "id": "1.05",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "IN-COURSE 2023 #2 · Q2 · 6 marks"
+   ],
+   "text": [
+    "For the following circuit e = 100 sin (314t + 60°).",
+    "a. Find the sinusoidal expression for i.",
+    "b. Find the value of the inductance L.",
+    "c. Find the average power loss by the inductor.",
+    "(Hint: consider p.f. into your calculation)."
+   ],
+   "note": null,
+   "old": [
+    "1.6.4"
+   ]
+  },
+  {
+   "id": "1.06",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "IN-COURSE 2023 #2 · Q3 · 5 marks"
+   ],
+   "text": [
+    "Using complex algebra, find the voltage v in",
+    "the circuit. Sketch the v and i curves on the",
+    "same axes. Draw the phasor diagram."
+   ],
+   "note": null,
+   "old": [
+    "1.6.5"
+   ]
+  },
+  {
+   "id": "1.07",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "FINAL 2022 · Q1(b) · 3×2 marks"
+   ],
+   "text": [
+    "An AC supply (110 V, 60 Hz) is connected to a series circuit comprising a coil",
+    "with impedance XL = 1 + 8j Ω and a resistor, R = 1.5 Ω.",
+    "(i) What is the total impedance Z_T of the circuit? In both rectangular and",
+    "polar coordinates.",
+    "(ii) What is the current I flowing in the circuit? (remember to give phase",
+    "angle)",
+    "(iii) What is the voltage across the coil V_L and across the resistor V_R? Sketch",
+    "the phasor diagram"
+   ],
+   "note": null,
+   "old": [
+    "2.1.7"
+   ]
+  },
+  {
+   "id": "1.08",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "FINAL 2022 · Q2(a) · 5+3 marks"
+   ],
+   "text": [
+    "Analyze the series RLC AC circuit and find the phase angle"
+   ],
+   "note": null,
+   "old": [
+    "2.1.8"
+   ]
+  },
+  {
+   "id": "1.09",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "FINAL 2022 · Q2(b) · 6 marks"
+   ],
+   "text": [
+    "A 240 V, 50 Hz AC supply has applied a coil of 0.08 H inductance and 4 Ω",
+    "resistance connected in series with a capacitor of 8 μF. Calculate the following",
+    "i. Impedance,",
+    "ii. Circuit current,",
+    "iii. Phase angle between voltage and current,",
+    "iv. Power factor,",
+    "v. Power consumed,",
+    "vi. Q-factor of the circuit at the resonant frequency."
+   ],
+   "note": null,
+   "old": [
+    "2.1.9"
+   ]
+  },
+  {
+   "id": "1.10",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "IN-COURSE 2022 #1 · Q4 · 10 marks"
+   ],
+   "text": [
+    "For the following RLC circuit:",
+    "(a) Calculate I, V_R, V_L, and V_C in phasor form. [4 marks]",
+    "(b) Calculate the total power factor. [2 marks]",
+    "(c) Calculate the average power delivered to the circuit. [2 marks]",
+    "(d) Draw the phasor diagram. [2 marks]."
+   ],
+   "note": null,
+   "old": [
+    "2.1.4"
+   ]
+  },
+  {
+   "id": "1.11",
+   "cat": "01",
+   "sub": "SERIES RL / RLC CIRCUITS",
+   "srcs": [
+    "FINAL 2021 · Q3 · 14 marks"
+   ],
+   "text": [
+    "For the following circuit-",
+    " i) Calculate I, V_R, V_L and V_C in phasor form.",
+    "ii) Calculate the total power factor.",
+    "iii) Calculate the average power delivered to the circuit.",
+    "iv) Obtain the phasor sum of V_R, V_L and V_C, and show that it equals the input voltage E.",
+    "v) Find V_R and V_C using the voltage divider rule."
+   ],
+   "note": null,
+   "old": [
+    "2.1.5"
+   ]
+  },
+  {
+   "id": "1.12",
+   "cat": "01",
+   "sub": "PARALLEL BRANCHES, DIVIDERS, TOTAL Z AND Y",
+   "srcs": [
+    "FINAL 2025 · Q1(b) · 9 marks"
+   ],
+   "text": [
+    "For the following circuit:",
+    " i. Find the total admittance and impedance in polar",
+    "form.",
+    "ii. Draw the admittance and impedance diagrams.",
+    "iii. Find the value of C in microfarads and L in",
+    "Henries.",
+    "iv. Find the voltage E and currents I_R, I_L, and I_C in",
+    "phasor form.",
+    "v. Draw the phasor diagram of the currents Is, I_R, I_L,",
+    "and I_C, and the voltage E.",
+    "vi. Find the average power delivered to the circuit.",
+    "vii. Find the power factor of the circuit, and indicate",
+    "whether it is leading or lagging.",
+    "viii. Find the sinusoidal expressions for the currents",
+    "and voltage.",
+    "i_x. Plot the waveforms for the currents and voltage on",
+    "the same set of axes."
+   ],
+   "note": null,
+   "old": [
+    "2.3.3"
+   ]
+  },
+  {
+   "id": "1.13",
+   "cat": "01",
+   "sub": "PARALLEL BRANCHES, DIVIDERS, TOTAL Z AND Y",
+   "srcs": [
+    "IN-COURSE 2025 #2 · Q3 · 4 marks"
+   ],
+   "text": [
+    "Calculate the currents I_1 and I_2 in phasor",
+    "form in the following circuit using the",
+    "current divider rule."
+   ],
+   "note": null,
+   "old": [
+    "2.2.2"
+   ]
+  },
+  {
+   "id": "1.14",
+   "cat": "01",
+   "sub": "PARALLEL BRANCHES, DIVIDERS, TOTAL Z AND Y",
+   "srcs": [
+    "IN-COURSE 2025 #2 · Q4 · 5 marks"
+   ],
+   "text": [
+    "For the following network, find the total",
+    "admittance and impedance and identify the",
+    "values of conductance and susceptance."
+   ],
+   "note": null,
+   "old": [
+    "2.3.2"
+   ]
+  },
+  {
+   "id": "1.15",
+   "cat": "01",
+   "sub": "PARALLEL BRANCHES, DIVIDERS, TOTAL Z AND Y",
+   "srcs": [
+    "FINAL 2024 · Q1(a) · 2×5 marks"
+   ],
+   "text": [
+    "For the following network:",
+    " (i) Find the total impedance Z_T and the total admittance YT",
+    "(ii) Find the source current I_s in phasor form.",
+    "(iii) Find the voltages V_1 and Vab in phasor form.",
+    "(iv) Find the average power delivered to the network.",
+    "(v) Find the power factor of the network and indicate whether it is leading or lagging"
+   ],
+   "note": null,
+   "old": [
+    "2.4.2"
+   ]
+  },
+  {
+   "id": "1.16",
+   "cat": "01",
+   "sub": "PARALLEL BRANCHES, DIVIDERS, TOTAL Z AND Y",
+   "srcs": [
+    "IN-COURSE 2024 #2 · Q2 · 3+3 marks"
+   ],
+   "text": [
+    "Calculate the voltages V_1 and V_2 in phasor form using the voltage divider rule:"
+   ],
+   "note": null,
+   "old": [
+    "2.2.1"
+   ]
+  },
+  {
+   "id": "1.17",
+   "cat": "01",
+   "sub": "PARALLEL BRANCHES, DIVIDERS, TOTAL Z AND Y",
+   "srcs": [
+    "IN-COURSE 2024 #2 · Q3 · 4 marks"
+   ],
+   "text": [
+    "Find the total admittance in the following",
+    "circuit"
+   ],
+   "note": null,
+   "old": [
+    "2.3.1"
+   ]
+  },
+  {
+   "id": "1.18",
+   "cat": "01",
+   "sub": "PARALLEL BRANCHES, DIVIDERS, TOTAL Z AND Y",
+   "srcs": [
+    "FINAL 2022 · Q1(a) · 4×2 marks"
+   ],
+   "text": [
+    "For the following circuit find the following parameters:",
+    " (i) total impedance Z_T and the total admittance YT",
+    "(ii) the currents I_1, I_2 and I_3",
+    "(iii) Verify Kirchhoff’s current law by showing that I_s = I_1+I_2+I_3",
+    "(iv) Find the power factor P.F. of the network and indicate whether it is leading or lagging"
+   ],
+   "note": "NOTE  On the scan the values R3 = 16 Ω and XC = 7 Ω are handwritten beside the figure. They are kept in the figure. ",
+   "old": [
+    "2.4.5"
+   ]
+  },
+  {
+   "id": "1.19",
+   "cat": "01",
+   "sub": "MIXED SERIES–PARALLEL NETWORKS",
+   "srcs": [
+    "FINAL 2025 · Q1(a) · 5 marks"
+   ],
+   "text": [
+    "Find the current I in the network shown",
+    "below. Express your answer in polar form."
+   ],
+   "note": null,
+   "old": [
+    "2.4.1"
+   ]
+  },
+  {
+   "id": "1.20",
+   "cat": "01",
+   "sub": "MIXED SERIES–PARALLEL NETWORKS",
+   "srcs": [
+    "FINAL 2024 · Q5(a) · 7 marks"
+   ],
+   "text": [
+    "For the following network, Calculate Source Current, I."
+   ],
+   "note": null,
+   "old": [
+    "2.4.3"
+   ]
+  },
+  {
+   "id": "1.21",
+   "cat": "01",
+   "sub": "MIXED SERIES–PARALLEL NETWORKS",
+   "srcs": [
+    "FINAL 2024 · Q5(b) · 7 marks"
+   ],
+   "text": [
+    "Find the voltage Vab in the following network."
+   ],
+   "note": null,
+   "old": [
+    "2.4.4"
+   ]
+  },
+  {
+   "id": "1.22",
+   "cat": "01",
+   "sub": "MIXED SERIES–PARALLEL NETWORKS",
+   "srcs": [
+    "FINAL 2021 · Q4(c) · 6 marks"
+   ],
+   "text": [
+    "Determine v_o(t) in the circuit of figure shown below:"
+   ],
+   "note": null,
+   "old": [
+    "2.5.1"
+   ]
+  },
+  {
+   "id": "1.23",
+   "cat": "01",
+   "sub": "MIXED SERIES–PARALLEL NETWORKS",
+   "srcs": [
+    "FINAL 2020 · Q3(b) · 8 marks"
+   ],
+   "text": [
+    "Given that v_s(t) = 20 sin(100t − 40°) in the following figure, determine i_x(t)."
+   ],
+   "note": null,
+   "old": [
+    "2.5.2"
+   ]
+  },
+  {
+   "id": "2.01",
+   "cat": "02",
+   "sub": "MESH ANALYSIS",
+   "srcs": [
+    "FINAL 2025 · Q4(a) · 9 marks"
+   ],
+   "text": [
+    "Write the mesh equations for the network",
+    "shown below and determine the current",
+    "through the resistor R_1 in polar form."
+   ],
+   "note": null,
+   "old": [
+    "3.1.6"
+   ]
+  },
+  {
+   "id": "2.02",
+   "cat": "02",
+   "sub": "MESH ANALYSIS",
+   "srcs": [
+    "FINAL 2025 · Q7(a) · 7 marks"
+   ],
+   "text": [
+    "Solve for V_o in the following circuit using",
+    "mesh analysis."
+   ],
+   "note": null,
+   "old": [
+    "3.1.7"
+   ]
+  },
+  {
+   "id": "2.03",
+   "cat": "02",
+   "sub": "MESH ANALYSIS",
+   "srcs": [
+    "FINAL 2024 · Q4(a) · 7 marks"
+   ],
+   "text": [
+    "Write down the mesh equations and determine the current through resistor R_1."
+   ],
+   "note": null,
+   "old": [
+    "3.1.4"
+   ]
+  },
+  {
+   "id": "2.04",
+   "cat": "02",
+   "sub": "MESH ANALYSIS",
+   "srcs": [
+    "FINAL 2023 · Q3(a) · 7 marks"
+   ],
+   "text": [
+    "Using mesh analysis, find the current I_1 in the following circuit:"
+   ],
+   "note": null,
+   "old": [
+    "3.1.3"
+   ]
+  },
+  {
+   "id": "2.05",
+   "cat": "02",
+   "sub": "MESH ANALYSIS",
+   "srcs": [
+    "FINAL 2022 · Q4(a) · 8 marks"
+   ],
+   "text": [
+    "Write down the mesh equations and determine the current through resistor R_1."
+   ],
+   "note": null,
+   "old": [
+    "3.1.5"
+   ]
+  },
+  {
+   "id": "2.06",
+   "cat": "02",
+   "sub": "MESH ANALYSIS",
+   "srcs": [
+    "IN-COURSE 2022 #2 · Q1 · 7 marks"
+   ],
+   "text": [
+    "Use mesh analysis to obtain the current I_o in the following circuit:"
+   ],
+   "note": null,
+   "old": [
+    "3.1.1"
+   ]
+  },
+  {
+   "id": "2.07",
+   "cat": "02",
+   "sub": "MESH ANALYSIS",
+   "srcs": [
+    "FINAL 2020 · Q5 · 14 marks"
+   ],
+   "text": [
+    "Write the mesh equations for the network of following figure using the general approach.",
+    "(i) Using determinants, calculate the mesh currents.",
+    "(ii) Using the results of part (i), find the current through each source."
+   ],
+   "note": null,
+   "old": [
+    "3.1.2"
+   ]
+  },
+  {
+   "id": "2.08",
+   "cat": "02",
+   "sub": "NODAL ANALYSIS",
+   "srcs": [
+    "FINAL 2025 · Q7(b) · 7 marks"
+   ],
+   "text": [
+    "Use nodal analysis to find current i_o in the",
+    "following circuit.",
+    "Let is = 6 cos(200t + 15°)A"
+   ],
+   "note": null,
+   "old": [
+    "3.2.5"
+   ]
+  },
+  {
+   "id": "2.09",
+   "cat": "02",
+   "sub": "NODAL ANALYSIS",
+   "srcs": [
+    "FINAL 2024 · Q4(b) · 7 marks"
+   ],
+   "text": [
+    "Determine the nodal voltages for the following network:"
+   ],
+   "note": null,
+   "old": [
+    "3.2.2"
+   ]
+  },
+  {
+   "id": "2.10",
+   "cat": "02",
+   "sub": "NODAL ANALYSIS",
+   "srcs": [
+    "FINAL 2023 · Q3(b) · 7 marks"
+   ],
+   "text": [
+    "Using nodal analysis, determine the voltage across the inductor:"
+   ],
+   "note": null,
+   "old": [
+    "3.2.3"
+   ]
+  },
+  {
+   "id": "2.11",
+   "cat": "02",
+   "sub": "NODAL ANALYSIS",
+   "srcs": [
+    "FINAL 2022 · Q4(b) · 6 marks"
+   ],
+   "text": [
+    "Determine the nodal voltages for the following network:"
+   ],
+   "note": null,
+   "old": [
+    "3.2.4"
+   ]
+  },
+  {
+   "id": "2.12",
+   "cat": "02",
+   "sub": "NODAL ANALYSIS",
+   "srcs": [
+    "IN-COURSE 2022 #2 · Q2 · 7 marks"
+   ],
+   "text": [
+    "Determine the nodal voltages of the",
+    "following network:"
+   ],
+   "note": null,
+   "old": [
+    "3.2.1"
+   ]
+  },
+  {
+   "id": "2.13",
+   "cat": "02",
+   "sub": "Y–Δ CONVERSION & SOURCE CONVERSION",
+   "srcs": [
+    "FINAL 2025 · Q4(b) · 5 marks"
+   ],
+   "text": [
+    "Using the Δ-Y or Y-Δ conversion, determine",
+    "the current I (in polar form) for the network",
+    "shown below, given that E = 100 V∠0°."
+   ],
+   "note": null,
+   "old": [
+    "3.4.2"
+   ]
+  },
+  {
+   "id": "2.14",
+   "cat": "02",
+   "sub": "Y–Δ CONVERSION & SOURCE CONVERSION",
+   "srcs": [
+    "IN-COURSE 2022 #2 · Q3 · 4 marks"
+   ],
+   "text": [
+    "Convert the following voltage sources into current sources:"
+   ],
+   "note": null,
+   "old": [
+    "3.3.1"
+   ]
+  },
+  {
+   "id": "2.15",
+   "cat": "02",
+   "sub": "Y–Δ CONVERSION & SOURCE CONVERSION",
+   "srcs": [
+    "IN-COURSE 2022 #2 · Q4 · 7 marks"
+   ],
+   "text": [
+    "Using Y-Δ or Δ-Y conversions, find the",
+    "current I in the circuit:"
+   ],
+   "note": null,
+   "old": [
+    "3.4.1"
+   ]
+  },
+  {
+   "id": "2.16",
+   "cat": "02",
+   "sub": "SUPERPOSITION",
+   "srcs": [
+    "FINAL 2023 · Q6(a) · 7 marks"
+   ],
+   "text": [
+    "Using superposition theorem, find the current I through the 6Ω resistor"
+   ],
+   "note": null,
+   "old": [
+    "4.1.1"
+   ]
+  },
+  {
+   "id": "2.17",
+   "cat": "02",
+   "sub": "SUPERPOSITION",
+   "srcs": [
+    "FINAL 2021 · Q6(a) · 7 marks"
+   ],
+   "text": [
+    "Using superposition, find the current",
+    "through R_1 for the network in the following",
+    "figure."
+   ],
+   "note": null,
+   "old": [
+    "4.1.2"
+   ]
+  },
+  {
+   "id": "2.18",
+   "cat": "02",
+   "sub": "SUPERPOSITION",
+   "srcs": [
+    "FINAL 2020 · Q6(b) · 10 marks"
+   ],
+   "text": [
+    "Using superposition, find the current",
+    "through the 1H inductor of the network in",
+    "the following figure:"
+   ],
+   "note": null,
+   "old": [
+    "4.1.3"
+   ]
+  },
+  {
+   "id": "3.01",
+   "cat": "03",
+   "sub": "P, Q, S & THE POWER TRIANGLE",
+   "srcs": [
+    "FINAL 2023 · Q4(a) · 4×2 marks",
+    "FINAL 2022 · Q3(a) · 4×2 marks"
+   ],
+   "text": [
+    "For the following circuit calculate (with appropriate units):",
+    " (i) Active or average power (P_T)",
+    "(ii) Apparent power (S_T)",
+    "(iii) Reactive power (Q_T) and the power factor (P.F.)",
+    "(iv) Sketch the power triangle from the values obtained in (i)"
+   ],
+   "note": "NOTE  Asked word-for-word in Final 2023 and Final 2022 (same circuit). ",
+   "old": [
+    "2.6.3"
+   ]
+  },
+  {
+   "id": "3.02",
+   "cat": "03",
+   "sub": "P, Q, S & THE POWER TRIANGLE",
+   "srcs": [
+    "FINAL 2025 · Q3(a) · 8 marks"
+   ],
+   "text": [
+    "For the following circuit:",
+    " i. Find the average, reactive, and apparent power for the 20 Ω resistor.",
+    "ii. Find the average, reactive, and apparent power for the 10 Ω resistor.",
+    "iii. Find the total number of watts, volt-amperes reactive, and volt-amperes, and the power factor F_p.",
+    "iv. Find the current I_s in polar form."
+   ],
+   "note": null,
+   "old": [
+    "2.6.7"
+   ]
+  },
+  {
+   "id": "3.03",
+   "cat": "03",
+   "sub": "P, Q, S & THE POWER TRIANGLE",
+   "srcs": [
+    "IN-COURSE 2025 #2 · Q2 · 6 marks"
+   ],
+   "text": [
+    "For the following circuit:",
+    "a. Find the total number of watts (P), volt-amperes reactive (Q), and voltamperes (S) and the power",
+    "factor (P.F.) [4 marks]",
+    "b. Sketch the power triangle [2 marks]"
+   ],
+   "note": null,
+   "old": [
+    "2.6.3"
+   ]
+  },
+  {
+   "id": "3.04",
+   "cat": "03",
+   "sub": "P, Q, S & THE POWER TRIANGLE",
+   "srcs": [
+    "FINAL 2024 · Q3(a) · 2×4 marks"
+   ],
+   "text": [
+    "For the following system:",
+    "i. Find P_T, Q_T, and S_T.",
+    "ii. Find the power factor F_P.",
+    "iii. Draw the power triangle.",
+    "iv. Find Is."
+   ],
+   "note": null,
+   "old": [
+    "2.6.5"
+   ]
+  },
+  {
+   "id": "3.05",
+   "cat": "03",
+   "sub": "P, Q, S & THE POWER TRIANGLE",
+   "srcs": [
+    "FINAL 2024 · Q6(a) · 10 marks"
+   ],
+   "text": [
+    "For the system in the following figure,",
+    "i. Find the average power, apparent power and reactive power for each branch.",
+    "ii. Find the total amount of watts, volt-amperes reactive, and voltamperes, and the power factor of",
+    "the system. Sketch the power triangle.",
+    "iii. Find the source current I."
+   ],
+   "note": null,
+   "old": [
+    "2.6.6"
+   ]
+  },
+  {
+   "id": "3.06",
+   "cat": "03",
+   "sub": "P, Q, S & THE POWER TRIANGLE",
+   "srcs": [
+    "IN-COURSE 2022 #1 · Q2 · 5 marks"
+   ],
+   "text": [
+    "A series-connected load draws a current i(t) = 4 cos (100 πt +10°) A when the",
+    "applied voltage v is v(t) = 120 cos(100 πt −20°) A. Find the apparent power",
+    "and the power factor of the load. Is the power factor leading or lagging?",
+    "Determine the value of the resistor and the capacitor or the inductor which",
+    "constitutes the load. [Hint: Find Z = V/I and express Z as Z = R-jX or Z = R+jX]."
+   ],
+   "note": null,
+   "old": [
+    "2.6.1"
+   ]
+  },
+  {
+   "id": "3.07",
+   "cat": "03",
+   "sub": "POWER-FACTOR CORRECTION",
+   "srcs": [
+    "FINAL 2024 · Q3(b) · 6 marks",
+    "FINAL 2023 · Q4(b) · 6 marks",
+    "FINAL 2022 · Q3(b) · 6 marks"
+   ],
+   "text": [
+    "A single-phase motor connected to 400 V, 50 Hz supply takes I_M = 31.7 A at a",
+    "power factor of Φ_M = 0.7 lagging. Calculate the capacitance required in parallel",
+    "with the motor to raise the power factor to Φ = 0.9 lagging. In a single phasor",
+    "diagram, show the currents and the phase angles before and after the power",
+    "factor correction."
+   ],
+   "note": "NOTE  Asked word-for-word in three finals (2024, 2023, 2022). ",
+   "old": [
+    "2.7.1"
+   ]
+  },
+  {
+   "id": "3.08",
+   "cat": "03",
+   "sub": "POWER-FACTOR CORRECTION",
+   "srcs": [
+    "FINAL 2025 · Q3(b) · 6 marks"
+   ],
+   "text": [
+    "A 50-kW load operates from a 60-Hz 10-kV-rms line with a power factor of 60",
+    "percent lagging. Compute the capacitance that must be placed in parallel with",
+    "the load to achieve a 90 percent lagging power factor."
+   ],
+   "note": null,
+   "old": [
+    "2.7.2"
+   ]
+  },
+  {
+   "id": "3.09",
+   "cat": "03",
+   "sub": "POWER-FACTOR CORRECTION",
+   "srcs": [
+    "FINAL 2024 · Q1(b) · 4 marks"
+   ],
+   "text": [
+    "An electrical load has a power factor of 0.8 lagging. It dissipates 8 kW at a",
+    "voltage of 200 V. Calculate the impedance of this load in rectangular",
+    "coordinates."
+   ],
+   "note": null,
+   "old": [
+    "2.6.4"
+   ]
+  },
+  {
+   "id": "3.10",
+   "cat": "03",
+   "sub": "POWER-FACTOR CORRECTION",
+   "srcs": [
+    "IN-COURSE 2024 #2 · Q4 · 5 marks"
+   ],
+   "text": [
+    "The power factor of a circuit is 0.5 lagging. The power delivered in watts is 500.",
+    "If the input voltage is 50 sin(ωt+10°), find the sinusoidal expression for the",
+    "input current. (Hint: P.F. is 0.5 lagging which means cos θ = 0.5. Find θ and Im",
+    "to write the expression for i)."
+   ],
+   "note": null,
+   "old": [
+    "2.6.2"
+   ]
+  },
+  {
+   "id": "3.11",
+   "cat": "03",
+   "sub": "POWER-FACTOR CORRECTION",
+   "srcs": [
+    "FINAL 2021 · Q8(b) · 6 marks"
+   ],
+   "text": [
+    "A 15 hp motor with a 0.6 lagging power factor and an efficiency of 95% is",
+    "connected to a 208 V, 60 Hz supply.",
+    "i. Establish the power triangle for the load.",
+    "ii. Determine the power-factor capacitor that must be placed in parallel with",
+    "the load to raise the power factor to unity.",
+    "iii. Determine the change in supply current from the uncompensated to the",
+    "compensated system."
+   ],
+   "note": null,
+   "old": [
+    "2.7.4"
+   ]
+  },
+  {
+   "id": "4.01",
+   "cat": "04",
+   "sub": "Y–Y / Y–Δ SYSTEMS",
+   "srcs": [
+    "FINAL 2024 · Q8(b) · 3×3 marks",
+    "FINAL 2020 · Q8(b) · 10 marks"
+   ],
+   "text": [
+    "For the following network:",
+    " i. Find the phase angles θ_2 and θ_3.",
+    "ii. Find the current in each phase of the load.",
+    "iii. Find the magnitude of the line currents."
+   ],
+   "note": "NOTE  Final 2020 Q8(b) (10 marks) is the same question, worded “For the three-phase system shown below”. Its figure is the one on the right. FINAL 2024 FINAL 2020 ",
+   "old": [
+    "8.3.1"
+   ]
+  },
+  {
+   "id": "4.02",
+   "cat": "04",
+   "sub": "Y–Y / Y–Δ SYSTEMS",
+   "srcs": [
+    "FINAL 2025 · Q6(b) · 10 marks"
+   ],
+   "text": [
+    "The phase sequence for the Y-Y system shown below is ABC.",
+    " i. Find the angles θ_2 and θ_3 for the specified phase sequence.",
+    "ii. Find the voltage across each phase impedance in phasor form.",
+    "iii. Find the current through each phase impedance in phasor form.",
+    "iv. Find the magnitude of the line currents.",
+    "v. Find the magnitude of the line voltages."
+   ],
+   "note": null,
+   "old": [
+    "8.2.1"
+   ]
+  },
+  {
+   "id": "4.03",
+   "cat": "04",
+   "sub": "Y–Y / Y–Δ SYSTEMS",
+   "srcs": [
+    "FINAL 2025 · Q8(a) · 4.5 marks"
+   ],
+   "text": [
+    "A balanced three-phase, Y-connected generator with phase voltage 240 V",
+    "(RMS) and negligible internal impedance is connected to a balanced",
+    "delta-connected load through a transmission line. The transmission line has an",
+    "impedance of 1 + j2 Ω per phase. The delta-connected load has an impedance",
+    "of 60 + j30 Ω per phase.",
+    "(a) Convert the delta load to an equivalent Y-load.",
+    "(b) Calculate the line current supplied by the generator.",
+    "(c) Determine the phase current in the original delta-connected load."
+   ],
+   "note": null,
+   "old": [
+    "8.3.3"
+   ]
+  },
+  {
+   "id": "4.04",
+   "cat": "04",
+   "sub": "Y–Y / Y–Δ SYSTEMS",
+   "srcs": [
+    "FINAL 2023 · Q8(b) · 8 marks"
+   ],
+   "text": [
+    "The phase sequence of the following Y-connected generated is ABC.",
+    "(i) Find the phase angles θ_2 and θ_3.",
+    "(ii) Find the magnitude of the line voltages.",
+    "(iii) Find the line currents.",
+    "(iv) Verify that, since the load is balanced, I_N = 0"
+   ],
+   "note": null,
+   "old": [
+    "8.2.2"
+   ]
+  },
+  {
+   "id": "4.05",
+   "cat": "04",
+   "sub": "Y–Y / Y–Δ SYSTEMS",
+   "srcs": [
+    "FINAL 2022 · Q8(b) · 5×2 marks"
+   ],
+   "text": [
+    "The phase sequence for the Y-Δ system",
+    "shown below, is ABC.",
+    "i) Find the angle θ_2 and θ_3 for the",
+    "specified phase sequence",
+    "ii) Find the voltage across each phase",
+    "impedance in phasor form",
+    "iii) Find the current through each phase",
+    "impedance in phasor form",
+    "iv) Find the magnitude of the line",
+    "currnets",
+    "v) Find the magnitude of the generator",
+    "phase voltages"
+   ],
+   "note": null,
+   "old": [
+    "8.3.2"
+   ]
+  },
+  {
+   "id": "4.06",
+   "cat": "04",
+   "sub": "Y–Y / Y–Δ SYSTEMS",
+   "srcs": [
+    "FINAL 2021 · Q8(c) · 6 marks"
+   ],
+   "text": [
+    "Calculate the line currents in the three-wire",
+    "Y-Y system of Figure shown below:"
+   ],
+   "note": null,
+   "old": [
+    "8.2.3"
+   ]
+  },
+  {
+   "id": "5.01",
+   "cat": "05",
+   "sub": "WAVEFORM EXPRESSIONS & PHASE RELATIONSHIP",
+   "srcs": [
+    "IN-COURSE 2025 #1 · Q1 · 5 marks"
+   ],
+   "text": [
+    "Write the analytical expression for the waveforms below with the phase angle in degrees:"
+   ],
+   "note": null,
+   "old": [
+    "1.2.1"
+   ]
+  },
+  {
+   "id": "5.02",
+   "cat": "05",
+   "sub": "WAVEFORM EXPRESSIONS & PHASE RELATIONSHIP",
+   "srcs": [
+    "IN-COURSE 2025 #1 · Q3 · 5 marks"
+   ],
+   "text": [
+    "For the following pairs of sinusoids, determine which one leads and by how",
+    "much. Sketch the curves: i(t) = 13 cos 2t + 5 sin 2t and v(t) = 15 cos (2t −",
+    "11.8°). [Hint: Assume i(t) = A cos (2t−φ)]."
+   ],
+   "note": null,
+   "old": [
+    "1.3.2"
+   ]
+  },
+  {
+   "id": "5.03",
+   "cat": "05",
+   "sub": "WAVEFORM EXPRESSIONS & PHASE RELATIONSHIP",
+   "srcs": [
+    "IN-COURSE 2024 #1 · Q1 · 3+3 marks"
+   ],
+   "text": [
+    "Sketch the following waveforms and find the phase relationship between the",
+    "following waveforms:",
+    "(i) v = 2 cos(ωt − 30°) and i = 5 sin(ωt +60°)",
+    "(ii) v = −4 cos(ωt + 90°) and i = −2 sin(ωt +10°)",
+    "In each case, mention if the waveforms are leading or lagging each other or are",
+    "in phase."
+   ],
+   "note": null,
+   "old": [
+    "1.3.1"
+   ]
+  },
+  {
+   "id": "5.04",
+   "cat": "05",
+   "sub": "WAVEFORM EXPRESSIONS & PHASE RELATIONSHIP",
+   "srcs": [
+    "IN-COURSE 2024 #1 · Q4 · 3+3 marks"
+   ],
+   "text": [
+    "Write the analytical expression for the waveforms in the following figures with the phase angle in",
+    "degrees."
+   ],
+   "note": null,
+   "old": [
+    "1.2.2"
+   ]
+  },
+  {
+   "id": "5.05",
+   "cat": "05",
+   "sub": "WAVEFORM EXPRESSIONS & PHASE RELATIONSHIP",
+   "srcs": [
+    "FINAL 2023 · Q1(c) · 4 marks"
+   ],
+   "text": [
+    "Calculate the phase angle between v_1 = −10 cos(ωt+50°) and v_2 = 12 sin",
+    "(ωt−10°). State which sinusoid is leading."
+   ],
+   "note": null,
+   "old": [
+    "1.3.4"
+   ]
+  },
+  {
+   "id": "5.06",
+   "cat": "05",
+   "sub": "WAVEFORM EXPRESSIONS & PHASE RELATIONSHIP",
+   "srcs": [
+    "IN-COURSE 2023 #1 · Q3 · 5 marks"
+   ],
+   "text": [
+    "Find the phase angle between i_1 = −4 sin (377t+55°) and i_2 = −5cos",
+    "(377t−65°). Sketch the phasor diagram and state which one is the leading",
+    "current."
+   ],
+   "note": null,
+   "old": [
+    "1.3.3"
+   ]
+  },
+  {
+   "id": "5.07",
+   "cat": "05",
+   "sub": "WAVEFORM EXPRESSIONS & PHASE RELATIONSHIP",
+   "srcs": [
+    "IN-COURSE 2022 #1 · Q1 · 4 marks"
+   ],
+   "text": [
+    "The voltage across a 1 μF capacitor is given by v = 30 sin 400t where V_m = 30",
+    "V. Find the expression for the sinusoidal expression for the current i. Sketch the",
+    "v v_s i curves showing the appropriate amplitudes and phase angle."
+   ],
+   "note": null,
+   "old": [
+    "1.6.3"
+   ]
+  },
+  {
+   "id": "5.08",
+   "cat": "05",
+   "sub": "AVERAGE / RMS / PEAK & FORM FACTOR",
+   "srcs": [
+    "IN-COURSE 2025 #1 · Q2 · 5 marks"
+   ],
+   "text": [
+    "Find the rms value of the periodic waveform over one full cycle"
+   ],
+   "note": null,
+   "old": [
+    "1.5.2"
+   ]
+  },
+  {
+   "id": "5.09",
+   "cat": "05",
+   "sub": "AVERAGE / RMS / PEAK & FORM FACTOR",
+   "srcs": [
+    "IN-COURSE 2024 #1 · Q2 · 4 marks"
+   ],
+   "text": [
+    "Find the average value of the following",
+    "periodic waveform:"
+   ],
+   "note": null,
+   "old": [
+    "1.5.1"
+   ]
+  },
+  {
+   "id": "5.10",
+   "cat": "05",
+   "sub": "AVERAGE / RMS / PEAK & FORM FACTOR",
+   "srcs": [
+    "IN-COURSE 2023 #1 · Q4 · 10 marks"
+   ],
+   "text": [
+    "Find the peak factor and the form factor of the periodic waveform."
+   ],
+   "note": "NOTE  This figure is cropped from a blurred photo. Pen marks overlap the waveform and the axis labels are hard to read. ",
+   "old": [
+    "1.5.3"
+   ]
+  },
+  {
+   "id": "5.11",
+   "cat": "05",
+   "sub": "PHASORS ↔ TIME DOMAIN, COMPLEX ARITHMETIC",
+   "srcs": [
+    "IN-COURSE 2024 #1 · Q3 · 6+3 marks",
+    "IN-COURSE 2023 #1 · Q1 · 5 marks"
+   ],
+   "text": [
+    "For the following circuit, it is given that v_a =",
+    "50sin(377t+30°), v_b = 50sin(377t+60°), f =",
+    "60 Hz.",
+    "(i) With the help of phasors, find an",
+    "expression for the input voltage e_in.",
+    "Note that Vrms = V_m/√2 when using",
+    "the phasor.",
+    "(ii) Sketch the waveforms v_a, v_b, e_in."
+   ],
+   "note": "NOTE  In-course 2023 Exam 1 asked only part (i) (5 marks, same circuit). Part (ii) is from In-course 2024 Exam 1. ",
+   "old": [
+    "1.4.4"
+   ]
+  },
+  {
+   "id": "5.12",
+   "cat": "05",
+   "sub": "PHASORS ↔ TIME DOMAIN, COMPLEX ARITHMETIC",
+   "srcs": [
+    "IN-COURSE 2025 #1 · Q4 · 5 marks"
+   ],
+   "text": [
+    "Evaluate the following and express your answer in rectangular form:",
+    " (1 / (0.02∠10°)²) · (2 / j)³ · (1 / (6² − j√900))"
+   ],
+   "note": null,
+   "old": [
+    "1.4.3"
+   ]
+  },
+  {
+   "id": "5.13",
+   "cat": "05",
+   "sub": "PHASORS ↔ TIME DOMAIN, COMPLEX ARITHMETIC",
+   "srcs": [
+    "IN-COURSE 2025 #1 · Q5 · 5 marks"
+   ],
+   "text": [
+    " is = 20 × 10−6 sin(ωt + 60°)",
+    " i_2 = 6 × 10−6 sin(ωt − 30°)",
+    "For the circuit shown, find the sinusoidal",
+    "expression for the unknown current i_1",
+    "(using peak values)."
+   ],
+   "note": null,
+   "old": [
+    "1.4.5"
+   ]
+  },
+  {
+   "id": "5.14",
+   "cat": "05",
+   "sub": "PHASORS ↔ TIME DOMAIN, COMPLEX ARITHMETIC",
+   "srcs": [
+    "IN-COURSE 2023 #1 · Q2 · 5 marks"
+   ],
+   "text": [
+    "Find the sinusoidal expression (i. e. time domain) expression of the waveforms",
+    "represented by the following phasors:",
+    "(i) I = −3 + j4",
+    "(ii) V = j8e−j20°"
+   ],
+   "note": "NOTE  The exponent in part (ii) is blurred on the scan (it reads like −j20°). Check it against your original paper. ",
+   "old": [
+    "1.4.1"
+   ]
+  },
+  {
+   "id": "5.15",
+   "cat": "05",
+   "sub": "PHASORS ↔ TIME DOMAIN, COMPLEX ARITHMETIC",
+   "srcs": [
+    "FINAL 2021 · Q4(b) · 4 marks"
+   ],
+   "text": [
+    "Transform these sinusoids to phasors:",
+    "i) i = 6 cos(50t − 40°) A",
+    "ii) v = −4 sin(30t − 50°) V"
+   ],
+   "note": null,
+   "old": [
+    "1.4.2"
+   ]
+  },
+  {
+   "id": "6.01",
+   "cat": "06",
+   "sub": "KVL/KCL & RESISTOR NETWORKS",
+   "srcs": [
+    "FINAL 2021 · Q1(b) · 4 marks"
+   ],
+   "text": [
+    "Find out the total resistance RT for each configuration in the following figure:"
+   ],
+   "note": null,
+   "old": [
+    "1.8.2"
+   ]
+  },
+  {
+   "id": "6.02",
+   "cat": "06",
+   "sub": "KVL/KCL & RESISTOR NETWORKS",
+   "srcs": [
+    "FINAL 2021 · Q1(c) · 6 marks"
+   ],
+   "text": [
+    "For the circuit shown in Figure below, determine:",
+    "(i) v_1 and v_2",
+    "(ii) the power dissipated in the 3KΩ and 20KΩ resistor",
+    "(iii) the power supplied by the current source."
+   ],
+   "note": null,
+   "old": [
+    "1.8.5"
+   ]
+  },
+  {
+   "id": "6.03",
+   "cat": "06",
+   "sub": "KVL/KCL & RESISTOR NETWORKS",
+   "srcs": [
+    "IN-COURSE 2021 · Q(a) · 6 marks"
+   ],
+   "text": [
+    "Find the power delivered to an element at t = 3 ms if the current entering its",
+    "positive terminal is-",
+    " i = 5sin60πt A",
+    "And the voltage is i) v = 4i, ii) v = 2 di/dt"
+   ],
+   "note": null,
+   "old": [
+    "1.7.1"
+   ]
+  },
+  {
+   "id": "6.04",
+   "cat": "06",
+   "sub": "KVL/KCL & RESISTOR NETWORKS",
+   "srcs": [
+    "IN-COURSE 2021 · Q(b) · 3 marks"
+   ],
+   "text": [
+    "Determine the number of branches and nodes in the circuit of Fig. shown below:"
+   ],
+   "note": null,
+   "old": [
+    "1.8.3"
+   ]
+  },
+  {
+   "id": "6.05",
+   "cat": "06",
+   "sub": "KVL/KCL & RESISTOR NETWORKS",
+   "srcs": [
+    "IN-COURSE 2021 · Q(c) · 6 marks"
+   ],
+   "text": [
+    "Calculate I_o in the circuit shown below:"
+   ],
+   "note": null,
+   "old": [
+    "1.8.4"
+   ]
+  },
+  {
+   "id": "6.06",
+   "cat": "06",
+   "sub": "DC STEADY STATE (L = SHORT, C = OPEN)",
+   "srcs": [
+    "FINAL 2021 · Q2(a) · 7 marks"
+   ],
+   "text": [
+    "Find out the voltage v_1 and v_2 across the capacitors (c1 and c2) in the circuit shown below under DC",
+    "conditions."
+   ],
+   "note": null,
+   "old": [
+    "1.9.2"
+   ]
+  },
+  {
+   "id": "6.07",
+   "cat": "06",
+   "sub": "DC STEADY STATE (L = SHORT, C = OPEN)",
+   "srcs": [
+    "IN-COURSE 2021 · Q(d) · 4 marks"
+   ],
+   "text": [
+    "Consider the circuit in the following figure. Under dc conditions, find:",
+    "(i) v_C, i_L",
+    "(ii) the energy stored in the capacitor and inductor."
+   ],
+   "note": null,
+   "old": [
+    "1.9.1"
+   ]
+  },
+  {
+   "id": "6.08",
+   "cat": "06",
+   "sub": "RC / RL SWITCHING TRANSIENTS",
+   "srcs": [
+    "FINAL 2021 · Q2(b) · 7 marks"
+   ],
+   "text": [
+    "For the circuit shown in Figure below, find",
+    "out i_o for t > 0."
+   ],
+   "note": null,
+   "old": [
+    "6.1.2"
+   ]
+  },
+  {
+   "id": "6.09",
+   "cat": "06",
+   "sub": "RC / RL SWITCHING TRANSIENTS",
+   "srcs": [
+    "IN-COURSE 2021 · Q(e) · 6 marks"
+   ],
+   "text": [
+    "The switch in the figure shown below opens at t = 0. Find v_o for t > 0."
+   ],
+   "note": null,
+   "old": [
+    "6.1.1"
+   ]
+  },
+  {
+   "id": "6.10",
+   "cat": "06",
+   "sub": "RC / RL SWITCHING TRANSIENTS",
+   "srcs": [
+    "FINAL 2020 · Q1(b) · 8 marks"
+   ],
+   "text": [
+    "The switch in the above figure moves from position A to position B at t = 0 (please note that the switch",
+    "must connect to point B before it breaks the connection at A, a make-before-break switch). Find v(t) for",
+    "t > 0."
+   ],
+   "note": null,
+   "old": [
+    "6.1.3"
+   ]
+  },
+  {
+   "id": "6.11",
+   "cat": "06",
+   "sub": "RC / RL SWITCHING TRANSIENTS",
+   "srcs": [
+    "FINAL 2020 · Q2 · 14 marks"
+   ],
+   "text": [
+    "Suppose the capacitor in the figure given",
+    "below has 25 volts on it with polarity shown",
+    "at the time the switch is closed.",
+    "i. Determine the expression for V_C.",
+    "ii. Determine the expression for i_C.",
+    "iii. Compute V_C and i_C at t = 0.1 s.",
+    "iv. Sketch V_C and i_C."
+   ],
+   "note": null,
+   "old": [
+    "6.1.4"
+   ]
+  },
+  {
+   "id": "6.12",
+   "cat": "06",
+   "sub": "RC / RL SWITCHING TRANSIENTS",
+   "srcs": [
+    "FINAL 2020 · Q4 · 14 marks"
+   ],
+   "text": [
+    "Having been in position a for a long time, the switch in the following figure is moved to position b at",
+    "t=0. Find v(t) and vR(t) for t>0."
+   ],
+   "note": null,
+   "old": [
+    "6.1.5"
+   ]
+  },
+  {
+   "id": "6.13",
+   "cat": "06",
+   "sub": "SERIES RLC TRANSIENT & DAMPING",
+   "srcs": [
+    "FINAL 2024 · Q2(b) · 3×2 marks"
+   ],
+   "text": [
+    "A series RLC circuit, with R = 3kΩ, L =10 H, and C = 200 μF, has a",
+    "constant-voltage source, V = 50 V, applied at t = 0.",
+    "(i) Obtain the current transient, if the capacitor has no initial charge.",
+    "(ii) Sketch the current and find the time at which it is a maximum."
+   ],
+   "note": null,
+   "old": [
+    "6.2.2"
+   ]
+  },
+  {
+   "id": "6.14",
+   "cat": "06",
+   "sub": "SERIES RLC TRANSIENT & DAMPING",
+   "srcs": [
+    "FINAL 2023 · Q2(b) · 6 marks"
+   ],
+   "text": [
+    "In a series RLC circuit driven by a constant emf, the natural response of the",
+    "circuit is given by",
+    " d2i/dt2 + 4 di/dt + 4i = 0",
+    "for which the initial conditions are i(0) = 2 A and di/dt at t = 0 is 4. State the",
+    "nature of response (overdamped/underdamped/critically damped) of the",
+    "current and find the expression for i."
+   ],
+   "note": null,
+   "old": [
+    "6.2.3"
+   ]
+  },
+  {
+   "id": "7.01",
+   "cat": "07",
+   "sub": "THÉVENIN / NORTON EQUIVALENTS",
+   "srcs": [
+    "FINAL 2025 · Q2(a) · 7 marks"
+   ],
+   "text": [
+    "Find the Thévenin equivalent circuit for the portion of the network in the following figure, external to",
+    "the elements between points a and b. Express Z_Th and E_Th in polar forms."
+   ],
+   "note": null,
+   "old": [
+    "4.2.5"
+   ]
+  },
+  {
+   "id": "7.02",
+   "cat": "07",
+   "sub": "THÉVENIN / NORTON EQUIVALENTS",
+   "srcs": [
+    "FINAL 2025 · Q2(b) · 7 marks"
+   ],
+   "text": [
+    "Find the Norton equivalent circuit for the",
+    "portions of the networks in the following",
+    "figure external to the elements between",
+    "points a and b. Express Z_N and IN in polar",
+    "forms."
+   ],
+   "note": "NOTE  The terminals a and b are hard to see on the scan. ",
+   "old": [
+    "4.3.1"
+   ]
+  },
+  {
+   "id": "7.03",
+   "cat": "07",
+   "sub": "THÉVENIN / NORTON EQUIVALENTS",
+   "srcs": [
+    "FINAL 2023 · Q6(b) · 7 marks"
+   ],
+   "text": [
+    "Find the Thevenin equivalent circuit for the network external to resistor R:"
+   ],
+   "note": null,
+   "old": [
+    "4.2.6"
+   ]
+  },
+  {
+   "id": "7.04",
+   "cat": "07",
+   "sub": "THÉVENIN / NORTON EQUIVALENTS",
+   "srcs": [
+    "FINAL 2022 · Q5(b) · 6 marks",
+    "FINAL 2022 · Q5(c) · 6 marks"
+   ],
+   "text": [
+    "5(b) Calculate Thevenin’s voltage and Thevenin’s resistance from Fig-1.",
+    "5(c) Calculate the current through the load resistance (R_L) = 5 Ω from Fig-2."
+   ],
+   "note": "NOTE  Fig-1 (left) and Fig-2 (right) are printed side by side in the paper. ",
+   "old": [
+    "4.2.3",
+    "4.2.4"
+   ]
+  },
+  {
+   "id": "7.05",
+   "cat": "07",
+   "sub": "THÉVENIN / NORTON EQUIVALENTS",
+   "srcs": [
+    "FINAL 2021 · Q6(b) · 7 marks"
+   ],
+   "text": [
+    "Find the Norton equivalent circuit for the",
+    "network externalto the resistor R in the",
+    "figure shown below:"
+   ],
+   "note": "NOTE  “externalto” is typed that way in the original paper. ",
+   "old": [
+    "4.3.2"
+   ]
+  },
+  {
+   "id": "7.06",
+   "cat": "07",
+   "sub": "THÉVENIN / NORTON EQUIVALENTS",
+   "srcs": [
+    "FINAL 2020 · Q7(b) · 8 marks"
+   ],
+   "text": [
+    "Find the Thévenin equivalent circuit for the portion of the networks in the following figure external to",
+    "the elements between points a and b."
+   ],
+   "note": null,
+   "old": [
+    "4.2.7"
+   ]
+  },
+  {
+   "id": "7.07",
+   "cat": "07",
+   "sub": "MAXIMUM POWER TRANSFER",
+   "srcs": [
+    "FINAL 2021 · Q7(b) · 10 marks"
+   ],
+   "text": [
+    "Find out the load impedance ZL for the below figure for maximum power to the load, and find the",
+    "maximum power to the load."
+   ],
+   "note": null,
+   "old": [
+    "4.4.4"
+   ]
+  },
+  {
+   "id": "8.01",
+   "cat": "08",
+   "sub": "RC HIGH-PASS / LOW-PASS FILTERS",
+   "srcs": [
+    "FINAL 2024 · Q7(a) · 7 marks"
+   ],
+   "text": [
+    "Given R = 20 kΩ and C = 1200 pF:",
+    "i. Sketch the normalized plot if the filter is used as both a high-pass and a",
+    "low-pass filter.",
+    "ii. Sketch the phase plot for both filters in part (a).",
+    "iii. Determine the magnitude and phase of A_v = V_o /V_i at for the high-pass",
+    "filter."
+   ],
+   "note": null,
+   "old": [
+    "7.1.2"
+   ]
+  },
+  {
+   "id": "8.02",
+   "cat": "08",
+   "sub": "RC HIGH-PASS / LOW-PASS FILTERS",
+   "srcs": [
+    "FINAL 2023 · Q7(a) · 7 marks"
+   ],
+   "text": [
+    "Given R = 20 kΩ and C = 1200 pF.",
+    "(i) Sketch the normalized plot if the filter is used as both a high-pass and a",
+    "low-pass filter.",
+    "(ii) Sketch the phase Bode plot for both the filters in part (i)",
+    "(iii) Determine the magnitude and phase of A_v = V_o/V_i at f = f_c/2 for the",
+    "high-pass filter."
+   ],
+   "note": null,
+   "old": [
+    "7.1.2"
+   ]
+  },
+  {
+   "id": "8.03",
+   "cat": "08",
+   "sub": "RC HIGH-PASS / LOW-PASS FILTERS",
+   "srcs": [
+    "FINAL 2021 · Q5(a) · 5 marks"
+   ],
+   "text": [
+    "Design a passive low-pass filter with cut-off frequency f_c=1 kHz."
+   ],
+   "note": null,
+   "old": [
+    "7.1.1"
+   ]
+  },
+  {
+   "id": "8.04",
+   "cat": "08",
+   "sub": "RC HIGH-PASS / LOW-PASS FILTERS",
+   "srcs": [
+    "FINAL 2021 · Q5(b) · 9 marks"
+   ],
+   "text": [
+    "Given R=20 kΩ and C=1200 pF:",
+    "i) Sketch the normalized plot if the filter is used as both a high-pass and a",
+    "low-pass filter.",
+    "Determine the magnitude and phase of A_v=V_o/V_i at f=½fc for the high-pass",
+    "filter."
+   ],
+   "note": null,
+   "old": [
+    "7.1.2"
+   ]
+  },
+  {
+   "id": "8.05",
+   "cat": "08",
+   "sub": "BODE PLOTS",
+   "srcs": [
+    "FINAL 2024 · Q7(b) · 7 marks"
+   ],
+   "text": [
+    "For a network with a following voltage gain, sketch the Bode plots",
+    " H(ω) = 200jω / ((2 + jω)(10 + jω))"
+   ],
+   "note": null,
+   "old": [
+    "7.2.1"
+   ]
+  },
+  {
+   "id": "8.06",
+   "cat": "08",
+   "sub": "BODE PLOTS",
+   "srcs": [
+    "FINAL 2022 · Q7(c) · 4 marks"
+   ],
+   "text": [
+    "For a ladder network with a following voltage gain, sketch the Bode plots",
+    " H(ω) = 10 / ((1 + jω)(10 + jω))"
+   ],
+   "note": null,
+   "old": [
+    "7.2.2"
+   ]
+  },
+  {
+   "id": "8.07",
+   "cat": "08",
+   "sub": "BAND-PASS & BAND-STOP FILTERS",
+   "srcs": [
+    "FINAL 2023 · Q7(b) · 7 marks"
+   ],
+   "text": [
+    "For the band-pass filter shown below:",
+    "(i) Determine the critical frequences for",
+    "the low- and hig-pass filters.",
+    "(ii) Using only the critical frequences,",
+    "sketch the response characteristics",
+    "(iii) Determine the actual value of V_o at",
+    "high-pass critical frequency",
+    "calculated in part (a), and compare it",
+    "to the level that defines the upper",
+    "frequency of the pass-band"
+   ],
+   "note": null,
+   "old": [
+    "7.1.3"
+   ]
+  },
+  {
+   "id": "8.08",
+   "cat": "08",
+   "sub": "BAND-PASS & BAND-STOP FILTERS",
+   "srcs": [
+    "FINAL 2022 · Q7(b) · 3×2 marks"
+   ],
+   "text": [
+    "The circuit parameters for a series RLC band-stop filter are R = 250 Ω, L = 1",
+    "mH, C = 40 pF. Calculate:",
+    "(a) the center frequency",
+    "(b) the half-power frequencies",
+    "(c) the quality factor"
+   ],
+   "note": null,
+   "old": [
+    "7.1.5"
+   ]
+  },
+  {
+   "id": "8.09",
+   "cat": "08",
+   "sub": "TRANSFER FUNCTION, POLES & ZEROS",
+   "srcs": [
+    "FINAL 2020 · Q7(a) · 6 marks"
+   ],
+   "text": [
+    "For the circuit in the following figure,",
+    "calculate the gain I_o(ω)/Ii(ω) and its poles",
+    "and zeroes."
+   ],
+   "note": null,
+   "old": [
+    "7.2.3"
+   ]
+  },
+  {
+   "id": "9.01",
+   "cat": "09",
+   "sub": "IDEAL / IRON-CORE / AIR-CORE TRANSFORMER PROBLEMS",
+   "srcs": [
+    "FINAL 2023 · Q5(b) · 5×2 marks",
+    "FINAL 2022 · Q6(b) · 5×2 marks"
+   ],
+   "text": [
+    "For the ideal transformer in the following",
+    "figure, determine:",
+    "i. the equivalent resistance R_e",
+    "ii. the equivalent reactance Xe",
+    "iii. the equivalent circuit",
+    "iv. the primary current for V_g = 50 V∠0°",
+    "v. the load voltage V_L"
+   ],
+   "note": "NOTE  Asked word-for-word in Final 2023 and Final 2022 (same circuit). ",
+   "old": [
+    "5.2.1"
+   ]
+  },
+  {
+   "id": "9.02",
+   "cat": "09",
+   "sub": "IDEAL / IRON-CORE / AIR-CORE TRANSFORMER PROBLEMS",
+   "srcs": [
+    "FINAL 2025 · Q5(b) · 4 marks"
+   ],
+   "text": [
+    "For the iron-core transformer shown below, find:",
+    "(i) the maximum flux Φ_m.",
+    "(ii) the number of secondary turns, N_s."
+   ],
+   "note": null,
+   "old": [
+    "5.3.1"
+   ]
+  },
+  {
+   "id": "9.03",
+   "cat": "09",
+   "sub": "IDEAL / IRON-CORE / AIR-CORE TRANSFORMER PROBLEMS",
+   "srcs": [
+    "FINAL 2025 · Q5(c) · 6 marks"
+   ],
+   "text": [
+    "For the air-core transformer:",
+    "(i) Find the value of L_s if the mutual",
+    "inductance M is equal to 80 mH.",
+    "(ii) Find the induced voltages e_p and e_s if",
+    "the flux linking the primary coil",
+    "changes at the rate of 0.08 Wb/s.",
+    "(iii) Find the induced voltages e_p and e_s if",
+    "the current i_p changes at the rate of",
+    "0.3 A/ms."
+   ],
+   "note": null,
+   "old": [
+    "5.3.2"
+   ]
+  },
+  {
+   "id": "3.T1",
+   "cat": "03",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2021 · Q8(a) · 2 marks"
+   ],
+   "text": [
+    "What is power factor? What do you mean by power factor correction?"
+   ],
+   "note": null,
+   "old": [
+    "2.7.3"
+   ],
+   "title": "Power factor and its correction"
+  },
+  {
+   "id": "4.T1",
+   "cat": "04",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2025 · Q6(a) · 4 marks",
+    "FINAL 2024 · Q8(a) · 5 marks",
+    "FINAL 2023 · Q8(a) · 6 marks",
+    "FINAL 2022 · Q8(a) · 4 marks"
+   ],
+   "text": [
+    "Why are three-phase systems preferred over single phase? Mention some limitations of the three-phase systems. (2025)",
+    "Discuss the benefits of 3-phase systems over single-phase systems. (2024)",
+    "What is a polyphase system? Mention the advantages and disadvantages of a three-phase system compared to a single phase system. (2023)",
+    "What are the advantages of 3-phase systems over single-phase systems? (2022)"
+   ],
+   "note": null,
+   "old": [
+    "8.1.1"
+   ],
+   "title": "Three-phase versus single-phase"
+  },
+  {
+   "id": "4.T2",
+   "cat": "04",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2020 · Q8(a) · 4 marks"
+   ],
+   "text": [
+    "Prove that the magnitude of the line voltage of a Y-connected generator is √3 times the phase voltage."
+   ],
+   "note": null,
+   "old": [
+    "8.1.2"
+   ],
+   "title": "Line voltage of a Y-connected generator"
+  },
+  {
+   "id": "5.T1",
+   "cat": "05",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2024 · Q6(b) · 4 marks"
+   ],
+   "text": [
+    "Discuss the advantages and disadvantages between AC and DC system."
+   ],
+   "note": null,
+   "old": [
+    "8.1.3"
+   ],
+   "title": "AC versus DC systems"
+  },
+  {
+   "id": "5.T2",
+   "cat": "05",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2023 · Q1(a) · 4 marks"
+   ],
+   "text": [
+    "With appropriate diagram, explain the working principle of an alternating-current generator"
+   ],
+   "note": null,
+   "old": [
+    "1.1.1"
+   ],
+   "title": "Working principle of an AC generator"
+  },
+  {
+   "id": "5.T3",
+   "cat": "05",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2021 · Q4(a) · 4 marks"
+   ],
+   "text": [
+    "Explain the voltage current relationship in the frequency domain for a resistor, an inductor and a capacitor."
+   ],
+   "note": null,
+   "old": [
+    "1.6.1"
+   ],
+   "title": "R, L, C in the frequency domain"
+  },
+  {
+   "id": "5.T4",
+   "cat": "05",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2020 · Q1(a) · 6 marks"
+   ],
+   "text": [
+    "What do you understand by ‘leading’ and ‘lagging’ of a pair of sinusoids? Explain with necessary equation and figure."
+   ],
+   "note": null,
+   "old": [
+    "1.1.2"
+   ],
+   "title": "Leading and lagging"
+  },
+  {
+   "id": "5.T5",
+   "cat": "05",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2020 · Q3(a) · 6 marks"
+   ],
+   "text": [
+    "Find out the impedances and admittances of passive elements (R, L, C) in the frequency domain. Also discuss how inductor and capacitor reacts at dc and high frequencies."
+   ],
+   "note": null,
+   "old": [
+    "1.6.2"
+   ],
+   "title": "Impedance and admittance of R, L, C"
+  },
+  {
+   "id": "6.T1",
+   "cat": "06",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2024 · Q2(a) · 4×2 marks",
+    "FINAL 2023 · Q2(a) · 4×2 marks"
+   ],
+   "text": [
+    "For a series RLC circuit, write down the expression of transient current and state the criterion for the following situations: (i) Overdamped (ii) Critically damped (iii) Underdamped (iv) Sketch the damping response for (i), (ii) and (iii) (2024 wording)",
+    "For a series RLC circuit, derive an expression for current i in: (i) Overdamped case (ii) Critically damped case (iii) Underdamped case (iv) Sketch the damping response for (i), (ii) and (iii) (2023 wording)"
+   ],
+   "note": null,
+   "old": [
+    "6.2.1"
+   ],
+   "title": "Series RLC damping: over, critical, under"
+  },
+  {
+   "id": "6.T2",
+   "cat": "06",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2021 · Q1(a) · 4 marks"
+   ],
+   "text": [
+    "Explain KVL and KCL with proper diagram."
+   ],
+   "note": null,
+   "old": [
+    "1.8.1"
+   ],
+   "title": "KVL and KCL"
+  },
+  {
+   "id": "7.T1",
+   "cat": "07",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2025 · Q8(b) · 2.5 marks"
+   ],
+   "text": [
+    "State the Reciprocity Theorem for AC networks and mention its limitations."
+   ],
+   "note": null,
+   "old": [
+    "4.4.3"
+   ],
+   "title": "Reciprocity theorem"
+  },
+  {
+   "id": "7.T2",
+   "cat": "07",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2025 · Q8(c) · 7 marks"
+   ],
+   "text": [
+    "State Thevenin’s theorem for linear AC circuits. Explain the step-by-step procedure to find the Thevenin equivalent circuit between two terminals of an AC network containing independent sinusoidal sources and linear impedances. Also, List any three practical applications of Thevenin’s theorem in AC circuit analysis."
+   ],
+   "note": null,
+   "old": [
+    "4.2.2"
+   ],
+   "title": "Thévenin’s theorem: statement and procedure"
+  },
+  {
+   "id": "7.T3",
+   "cat": "07",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2022 · Q5(a) · 2 marks"
+   ],
+   "text": [
+    "State Thevenin’s Theorem."
+   ],
+   "note": null,
+   "old": [
+    "4.2.1"
+   ],
+   "title": "State Thévenin’s theorem"
+  },
+  {
+   "id": "7.T4",
+   "cat": "07",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2021 · Q7(a) · 4 marks"
+   ],
+   "text": [
+    "State and explain the substitution theorem with proper diagram."
+   ],
+   "note": null,
+   "old": [
+    "4.4.2"
+   ],
+   "title": "Substitution theorem"
+  },
+  {
+   "id": "7.T5",
+   "cat": "07",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2020 · Q6(a) · 4 marks"
+   ],
+   "text": [
+    "Explain Milliman’s theorem with necessary figure."
+   ],
+   "note": null,
+   "old": [
+    "4.4.1"
+   ],
+   "title": "Millman’s theorem"
+  },
+  {
+   "id": "8.T1",
+   "cat": "08",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2022 · Q7(a) · 4 marks"
+   ],
+   "text": [
+    "Distinguish between bandpass and bandstop filters."
+   ],
+   "note": null,
+   "old": [
+    "7.1.4"
+   ],
+   "title": "Band-pass versus band-stop"
+  },
+  {
+   "id": "9.T1",
+   "cat": "09",
+   "sub": "THEORY AND SHORT ANSWERS",
+   "srcs": [
+    "FINAL 2023 · Q5(a) · 4 marks",
+    "FINAL 2022 · Q6(a) · 4 marks",
+    "FINAL 2025 · Q5(a) · 4 marks"
+   ],
+   "text": [
+    "Briefly discuss the different loss mechanisms in a transformer (2023, 2022)",
+    "Discuss the different types of losses in transformers. (2025)"
+   ],
+   "note": null,
+   "old": [
+    "5.1.1"
+   ],
+   "title": "Losses in a transformer"
+  }
+ ]
+}

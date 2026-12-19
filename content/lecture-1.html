@@ -180,8 +180,107 @@ $$V_{rms}=\sqrt{\frac{V_m^2}{2}}=\frac{V_m}{\sqrt2}=0.707\,V_m$$
 <h3>4.3 Cheat table for common shapes</h3>
 {{fig:l1_waveforms|<b>Average, RMS and form factor</b> of the standard waveforms (all with peak $V_m$). Form factor $=V_{rms}/V_{avg}$ is $1.11$ for a sine; the teacher uses $1.11$, $1.155$ and $1.0$.}}
 
-<h3>4.4 Symmetrical and unsymmetrical waves</h3>
-<p>A wave is <b>symmetrical</b> if its positive and negative half-cycles are identical in shape (sine, square, triangle). For these, a half-cycle is enough for the average and RMS. An <b>unsymmetrical</b> wave (e.g. a half-wave rectified sine, or a wave with a DC offset) must be averaged over the <b>whole period</b>. Always integrate over one complete period when in doubt.</p>
+<h3>4.4 What "symmetrical" means</h3>
+<p>Everything in this section hangs on one question: <b>do the positive and negative half-cycles match?</b></p>
+<div class="two">
+<div class="formula"><span class="ft">Symmetrical (half-wave symmetry)</span>
+$$v\!\left(t+\tfrac T2\right)=-\,v(t)$$
+<p>Slide the wave half a period to the left and flip it upside down: it lands exactly on itself. The negative half-cycle is a mirror copy of the positive one.</p></div>
+<div class="formula"><span class="ft">Unsymmetrical</span>
+$$v\!\left(t+\tfrac T2\right)\neq -\,v(t)$$
+<p>The two halves differ in height, width or shape (or one of them is missing). Then the area above the axis is <b>not</b> equal to the area below.</p></div>
+</div>
+{{fig:l1_sym_asym|<b>Symmetric against unsymmetric.</b> Green is area above the axis, pink is area below. In (a) the two are equal, so they cancel over a full cycle. In (b), (c) and (d) they are not, so a net (DC) value is left over.}}
+
+<div class="callout warn"><span class="ct">Two different meanings of "symmetric"</span>
+<p>In maths class a wave can be <i>even</i> ($\cos$) or <i>odd</i> ($\sin$) about $t=0$. That has nothing to do with this section. Here "symmetrical" only means <b>equal positive and negative half-cycles</b>. $\sin\omega t$ and $\cos\omega t$ are both symmetrical; a half-wave rectified sine is not, whatever its even/odd behaviour.</p></div>
+
+<h3>4.5 Symmetrical waves: average and RMS</h3>
+<ol class="steps">
+<li><b>Full-cycle average is zero.</b> Equal areas above and below cancel: $\dfrac1T\int_0^T v\,dt=0$. It is correct, but it tells you nothing about how big the wave is.</li>
+<li><b>So we quote the half-cycle average</b>, the average of one half-cycle (equivalently, the mean of $|v|$, i.e. of the fully rectified wave):
+$$V_{avg}=\frac{1}{T/2}\int_0^{T/2}v\,dt$$ This is the number a rectifier-type meter responds to.</li>
+<li><b>RMS needs only one half-cycle too.</b> Squaring removes the sign, so $v^2$ is the same in both halves and
+$$V_{rms}^2=\frac1T\int_0^T v^2\,dt=\frac{1}{T/2}\int_0^{T/2}v^2\,dt$$ Averaging over the half-cycle gives the same answer as averaging over the whole cycle, with half the work.</li>
+<li><b>Different waves, different numbers.</b> The shape sets both numbers (table in 4.3). Only the ratio $V_{rms}/V_{avg}$ (the form factor) depends purely on shape.</li>
+</ol>
+<div class="callout key"><span class="ct">The shortcut, and its limit</span>
+<p>The half-cycle shortcut is <b>only</b> valid when the wave really is symmetrical. If you use it on an unsymmetrical wave you are silently throwing away one of its two halves, and the answer is wrong (example 2 below shows by how much).</p></div>
+
+<h3>4.6 Unsymmetrical waves: average and RMS</h3>
+<p>For an unsymmetrical wave there is <b>no shortcut</b>: integrate over one complete period $T$.</p>
+$$V_{avg}=\frac1T\int_0^T v\,dt=\frac{\text{(area above)}-\text{(area below)}}{T}\qquad V_{rms}=\sqrt{\frac1T\int_0^T v^2\,dt}$$
+<p>Now the full-cycle average is <b>not zero</b>, and it is meaningful: it is the wave's <b>DC component</b>. Every periodic wave can be split into a constant plus a part that averages to zero:</p>
+$$v(t)=\underbrace{V_{dc}}_{=\,V_{avg}}+\underbrace{v_{ac}(t)}_{\text{mean}\,=\,0}$$
+<p>Square it: $v^2=V_{dc}^2+2V_{dc}v_{ac}+v_{ac}^2$. The middle term averages to zero (the mean of $v_{ac}$ is zero), so the mean squares simply add:</p>
+$$\boxed{\,V_{rms}^2=V_{dc}^2+V_{ac,rms}^2\,}\qquad\Longrightarrow\qquad V_{ac,rms}=\sqrt{V_{rms}^2-V_{avg}^2}$$
+{{fig:l1_dc_ac|<b>DC and AC add as squares.</b> The wave $5+8\sin\theta$ has a DC level of 5 V and an AC part of RMS $8/\sqrt2$ V. The mean square is $25+32=57$, so $V_{rms}=7.55$ V, not $5+5.66$.}}
+<p>Two consequences worth remembering:</p>
+<ul>
+<li>$V_{rms}\ge|V_{avg}|$ always. They are equal only for a constant (pure DC) signal, which has no AC part.</li>
+<li>The ratios do not mean the same thing here. The form factor $V_{rms}/V_{avg}$ is defined with the half-cycle (rectified) average, so quote what you use: DC mean, or mean of $|v|$.</li>
+</ul>
+
+<h3>4.7 Four worked examples</h3>
+<div class="example"><div class="eh"><b>Example 1</b><span>symmetrical: a triangular wave of peak 10 V</span></div><div class="eb">
+<p><b>Problem.</b> A symmetrical triangular wave rises linearly from 0 to 10 V in a quarter-period, falls to $-10$ V and returns. Find the full-cycle average, half-cycle average, RMS and form factor.</p>
+<ol class="steps">
+<li>Symmetrical, so the full-cycle average is $0$.</li>
+<li>Take the first half-cycle. It is a triangle of height 10 V and base $T/2$, so its area is $\tfrac12\cdot\tfrac T2\cdot10=2.5T$. Divide by $T/2$: $V_{avg}=5$ V.</li>
+<li>On the rising quarter, $v=10\cdot\dfrac{4t}{T}$. Then $\dfrac{1}{T/4}\int_0^{T/4}v^2dt=\dfrac{10^2}{3}$ (the mean square of a ramp $0\to V_m$ is $V_m^2/3$). The other three quarters are identical, so $V_{rms}^2=100/3$ and $V_{rms}=5.774$ V.</li>
+<li>Form factor $=5.774/5=1.155$.</li>
+</ol>
+<div class="answer">Full cycle: $0$. Half cycle: $5$ V. $V_{rms}=10/\sqrt3=5.774$ V. Form factor $1.155$.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Example 2</b><span>unsymmetrical: unequal rectangular levels</span></div><div class="eb">
+<p><b>Problem.</b> A periodic wave is $+10$ V for 2 ms and $-4$ V for 6 ms (period 8 ms), as in panel (b) of the figure. Find its average, RMS and AC part. What goes wrong if you use only the positive half?</p>
+<ol class="steps">
+<li><b>Average.</b> Area above $=10\times2=20$ V·ms. Area below $=4\times6=24$ V·ms. $V_{avg}=\dfrac{20-24}{8}=-0.5$ V. The negative sign is real: the wave spends more of its area below the axis.</li>
+<li><b>Mean square.</b> $\dfrac{10^2(2)+(-4)^2(6)}{8}=\dfrac{200+96}{8}=37$ V². $V_{rms}=\sqrt{37}=6.083$ V.</li>
+<li><b>AC part.</b> $V_{ac,rms}=\sqrt{37-(-0.5)^2}=\sqrt{36.75}=6.062$ V.</li>
+<li><b>The tempting mistake.</b> Using the "positive half only" shortcut would give an RMS of 10 V and an average of 10 V. Both are far off, because the wave has no half-cycle symmetry.</li>
+<li>Mean of $|v|$ (what a rectifier-type meter sees): $\dfrac{20+24}{8}=5.5$ V.</li>
+</ol>
+<div class="answer">$V_{avg}=-0.5$ V, $V_{rms}=6.083$ V, $V_{ac,rms}=6.062$ V, mean of $|v|=5.5$ V.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Example 3</b><span>unsymmetrical: half-wave rectified sine</span></div><div class="eb">
+<p><b>Problem.</b> $v=10\sin\theta$ for $0\le\theta\le\pi$ and $0$ for $\pi\le\theta\le2\pi$. Find the average, RMS, and the DC and AC parts.</p>
+<ol class="steps">
+<li><b>Average over the full period</b> $2\pi$ (only the positive hump contributes): $V_{avg}=\dfrac1{2\pi}\int_0^\pi10\sin\theta\,d\theta=\dfrac{10\cdot2}{2\pi}=\dfrac{10}{\pi}=3.183$ V.</li>
+<li><b>Mean square.</b> $\dfrac1{2\pi}\int_0^\pi100\sin^2\theta\,d\theta=\dfrac{100}{2\pi}\cdot\dfrac\pi2=25$ V². $V_{rms}=5$ V (that is $V_m/2$; half the heating of a full sine, whose mean square is 50).</li>
+<li><b>Split into DC and AC.</b> $V_{dc}=3.183$ V and $V_{ac,rms}=\sqrt{25-3.183^2}=\sqrt{14.87}=3.856$ V.</li>
+</ol>
+<div class="answer">$V_{avg}=V_m/\pi=3.183$ V, $V_{rms}=V_m/2=5$ V, $V_{ac,rms}=3.856$ V.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Example 4</b><span>unsymmetrical: a sine riding on a DC level</span></div><div class="eb">
+<p><b>Problem.</b> $v=5+8\sin\theta$ V. Find the maximum, minimum, average and RMS values.</p>
+<ol class="steps">
+<li>Maximum $5+8=13$ V; minimum $5-8=-3$ V. The two peaks are different sizes, so the wave is unsymmetrical.</li>
+<li>Average $=5$ V: the sine part averages to zero and leaves only the constant.</li>
+<li>Mean square $=5^2+\dfrac{8^2}{2}=25+32=57$ V², so $V_{rms}=\sqrt{57}=7.550$ V.</li>
+<li>Check with the other route: expanding $v^2=25+80\sin\theta+64\sin^2\theta$ and averaging gives $25+0+32=57$. ✓</li>
+</ol>
+<div class="answer">$V_{max}=13$ V, $V_{min}=-3$ V, $V_{avg}=5$ V, $V_{rms}=7.55$ V.</div>
+</div></div>
+
+<h3>4.8 Which meter reads which number?</h3>
+<p>The same waveform gives three different readings, depending on how the instrument is built. This is why the slides ask about "two kinds of ammeter".</p>
+<div class="tablewrap"><table class="t">
+<tr><th>Instrument</th><th>It responds to</th><th>Wave of example 2</th><th>Wave of example 4</th></tr>
+<tr><td>Moving-coil (permanent magnet)</td><td>signed mean = DC component</td><td>$-0.5$ V</td><td>$5$ V</td></tr>
+<tr><td>Rectifier-type moving-coil</td><td>mean of $|v|$, scale marked $\times1.11$ (sine only)</td><td>$5.5\times1.11=6.1$ V (true RMS $6.08$)</td><td>reads mean of $|v|$ ($6.125\times1.11=6.8$ V); only exact for a sine</td></tr>
+<tr><td>Moving-iron or thermal (true RMS)</td><td>RMS (heating)</td><td>$6.083$ V</td><td>$7.55$ V</td></tr>
+</table></div>
+<div class="callout key"><span class="ct">Decision recipe for any periodic wave</span>
+<ol class="steps">
+<li>Is $v(t+T/2)=-v(t)$? If <b>yes</b>: full-cycle average is 0; use one half-cycle for the half-cycle average and for RMS.</li>
+<li>If <b>no</b>: integrate over the whole period. The average is the DC component and can be positive or negative.</li>
+<li>Always get RMS from the mean of $v^2$. For a wave with a DC level, check with $V_{rms}^2=V_{dc}^2+V_{ac,rms}^2$.</li>
+<li>Sanity check: $V_{rms}\ge|V_{avg}|$ and $V_{rms}\le V_{max}$.</li>
+</ol></div>
 
 <div class="example"><div class="eh"><b>Worked example</b><span>two kinds of ammeter (from the slides)</span></div><div class="eb">
 <p><b>Problem.</b> A 20 Ω resistor is driven by $v(t)=120+100\sin\omega t$ V (a DC battery and an AC source in series). A moving-coil ammeter A₁ and a moving-iron ammeter A₂ are in the circuit. What do they read?</p>
