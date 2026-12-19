@@ -322,8 +322,74 @@ $$P_{max}=\frac{|\mathbf V_{Th}|^2}{4R_{Th}}\qquad(\mathbf V_{Th}\text{ in rms})
 
 </section>
 
+<section class="sec" id="s-book">
+<h2><span class="n">7</span>Practice from the textbook</h2>
+<p>From the end-of-chapter problems of Boylestad, Chapter 19 (network theorems for ac circuits). Each is re-worded and solved here, with its book number. Only problems whose figure values I could read with certainty are included. Every number was checked by computer.</p>
+
+{{fig:bk_l4_p2|Book problem 2: the capacitor current is the phasor sum of what each source produces on its own.}}
+<div class="example"><div class="eh"><b>Book problem 2</b><span>superposition with a voltage and a current source</span></div><div class="eb">
+<p><b>Problem.</b> A current source $\mathbf I=0.3\angle60^\circ$ A (into the top node) and a branch of $X_C=5\ \Omega$ in series with $\mathbf E=15\angle0^\circ$ V (+ at the bottom of $X_C$) are connected across a coil $X_L=10\ \Omega$. Find the current $\mathbf I_C$ downward through $X_C$.</p>
+<ol class="steps">
+<li><b>Voltage source alone</b> (replace the current source by an open circuit). The only loop is $\mathbf E\to X_C\to X_L$, with total impedance $-j5+j10=j5\ \Omega$. The current flows upward through $X_C$, so downward it is $\mathbf I_C'=-\dfrac{15}{j5}=+j3=\mathbf{3\angle90^\circ}$ A.</li>
+<li><b>Current source alone</b> (replace $\mathbf E$ by a short circuit). The 0.3 A splits between the coil ($j10$) and the capacitor branch ($-j5$): $\mathbf I_C''=\mathbf I\dfrac{j10}{j10-j5}=0.3\angle60^\circ\times2=\mathbf{0.6\angle60^\circ}$ A.</li>
+<li>Add the phasors: $\mathbf I_C=\mathbf I_C'+\mathbf I_C''=j3+(0.3+j0.520)=0.3+j3.520=\mathbf{3.532\angle85.13^\circ}$ A.</li>
+<li>Check by nodal analysis: $\mathbf V=\dfrac{\mathbf I+\mathbf E/(-j5)}{1/(j10)+1/(-j5)}=32.63\angle-2.64^\circ$ V, and $\mathbf I_C=\dfrac{\mathbf V-\mathbf E}{-j5}=3.532\angle85.13^\circ$ A ✓.</li>
+</ol>
+<div class="answer">$\mathbf I_C=3.532\angle85.13^\circ$ A. Superposition adds <i>phasors</i>, never magnitudes: $3+0.6\ne3.532$.</div>
+</div></div>
+
+{{fig:bk_l4_p16|Book problem 16: find $\mathbf Z_{Th}$ (source shorted) and $\mathbf E_{Th}$ (terminals open).}}
+<div class="example"><div class="eh"><b>Book problem 16</b><span>Thévenin equivalent of an ac network</span></div><div class="eb">
+<p><b>Problem.</b> $\mathbf E=25\angle30^\circ$ V drives $R=2\ \text{k}\Omega$ in series, then a node with $X_C=3\ \text{k}\Omega$ to ground, then $X_L=6\ \text{k}\Omega$ to terminal $a$ (the load $R_L$ is between $a$ and $b$). Find the Thévenin equivalent seen by $R_L$.</p>
+<ol class="steps">
+<li><b>$\mathbf Z_{Th}$.</b> Short the source. From the terminals we see $X_L$ in series with ($R$ in parallel with $-jX_C$).</li>
+<li>$R\parallel(-jX_C)=\dfrac{2\cdot(-j3)}{2-j3}\ \text{k}\Omega=1.385-j0.923\ \text{k}\Omega=1.664\angle-33.69^\circ\ \text{k}\Omega$.</li>
+<li>$\mathbf Z_{Th}=j6+(1.385-j0.923)=1.385+j5.077\ \text{k}\Omega=\mathbf{5.262\angle74.75^\circ}\ \text{k}\Omega$.</li>
+<li><b>$\mathbf E_{Th}$.</b> With $a$–$b$ open, no current flows in $X_L$, so $\mathbf E_{Th}$ is the voltage across $X_C$, found by the divider rule: $\mathbf E_{Th}=\mathbf E\dfrac{-jX_C}{R-jX_C}=25\angle30^\circ\cdot\dfrac{3\angle-90^\circ}{3.606\angle-56.31^\circ}=\mathbf{20.80\angle-3.69^\circ}$ V.</li>
+<li>The load now sees a $20.80\angle-3.69^\circ$ V source in series with $5.262\angle74.75^\circ\ \text{k}\Omega$. For any $R_L$ the load current is $\mathbf E_{Th}/(\mathbf Z_{Th}+R_L)$.</li>
+</ol>
+<div class="answer">$\mathbf E_{Th}=20.80\angle-3.69^\circ$ V, $\mathbf Z_{Th}=1.385+j5.077\ \text{k}\Omega$.</div>
+</div></div>
+
+{{fig:bk_l4_p48|Book problem 48: the part to the left of $Z_L$ is the source the load sees. Replace it by its Thévenin equivalent first.}}
+<div class="example"><div class="eh"><b>Book problem 48</b><span>maximum power transfer to a complex load</span></div><div class="eb">
+<p><b>Problem.</b> $\mathbf E=120\angle0^\circ$ V drives $R=3\ \Omega$ and $X_L=4\ \Omega$ in series. A capacitor $X_C=6\ \Omega$ is connected across the load terminals. Find the load $\mathbf Z_L$ that receives maximum power, and that power.</p>
+<ol class="steps">
+<li>Remove $\mathbf Z_L$ and find the Thévenin equivalent. $\mathbf Z_{Th}=(3+j4)\parallel(-j6)=\dfrac{(3+j4)(-j6)}{3+j4-j6}=\dfrac{24-j18}{3-j2}=\mathbf{8.308-j0.462}\ \Omega$ ($=8.32\angle-3.18^\circ$).</li>
+<li>$\mathbf E_{Th}$ is the voltage across $X_C$ with the load open: $\mathbf E_{Th}=120\cdot\dfrac{-j6}{3-j2}=\mathbf{199.7\angle-56.31^\circ}$ V.</li>
+<li>Maximum power is delivered when the load is the <b>complex conjugate</b> of the source impedance: $\mathbf Z_L=\mathbf Z_{Th}^*=\mathbf{8.308+j0.462}\ \Omega$ (a resistance with a small inductive reactance). The imaginary parts then cancel in the total impedance, leaving $2R_{Th}$.</li>
+<li>$P_{max}=\dfrac{E_{Th}^2}{4R_{Th}}=\dfrac{199.7^2}{4\times8.308}=\mathbf{1200\ W}$ (RMS values).</li>
+</ol>
+<div class="answer">$\mathbf Z_L=8.308+j0.462\ \Omega$, $P_{max}=1200$ W.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 56</b><span>maximum power when only the resistance can be changed</span></div><div class="eb">
+<p><b>Problem.</b> $\mathbf E=54\angle0^\circ$ V drives $R=2\ \text{k}\Omega$ in parallel with $X_C=2\ \text{k}\Omega$, in series with a load made of a variable $R_L$ and a fixed coil $X_L=3\ \text{k}\Omega$. Find the $R_L$ that gives maximum power to the load and that power.</p>
+<ol class="steps">
+<li>The source impedance is $\mathbf Z_s=\dfrac{2\cdot(-j2)}{2-j2}\ \text{k}\Omega=1-j1\ \text{k}\Omega$.</li>
+<li>The coil is fixed, so the complex-conjugate rule cannot be met. When only the resistance can change, maximum power comes at $R_L=|\mathbf Z_s+jX_L|$, the magnitude of all the <i>other</i> impedance in the loop.</li>
+<li>$\mathbf Z_s+jX_L=1+j2\ \text{k}\Omega$, so $R_L=\sqrt{1^2+2^2}=\mathbf{2.236\ k\Omega}$.</li>
+<li>Total impedance $=(1+2.236)\text{k}+j(3-1)\text{k}=3.236+j2\ \text{k}\Omega$. $\ \mathbf I=\dfrac{54}{3.236\text{k}+j2\text{k}}=14.20\angle-31.72^\circ$ mA.</li>
+<li>$P_L=I^2R_L=(14.195\ \text{mA})^2\times2236\ \Omega=\mathbf{0.4505\ W}$.</li>
+<li>For comparison, a full conjugate match (if $X$ could also be tuned) would give $E^2/(4R_s)=54^2/4000=0.729$ W. The difference shows the price of the fixed coil.</li>
+</ol>
+<div class="answer">$R_L=2.236\ \text{k}\Omega$, $P_L=0.4505$ W.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 58</b><span>substitution theorem</span></div><div class="eb">
+<p><b>Problem.</b> A source $\mathbf I=4\ \text{mA}\angle0^\circ$ feeds $R_1=5\ \text{k}\Omega$ in parallel with the branch $a$–$b$, which is $R_2=11\ \text{k}\Omega$. Find two equivalent branches for $a$–$b$ using the substitution theorem.</p>
+<ol class="steps">
+<li>Current in the branch (current divider): $I_{ab}=4\ \text{mA}\cdot\dfrac{5}{5+11}=1.25$ mA.</li>
+<li>Voltage across it: $V_{ab}=1.25\ \text{mA}\times11\ \text{k}\Omega=13.75$ V.</li>
+<li>The theorem says any branch can be replaced by a source that keeps the same voltage or the same current without changing the rest of the circuit.</li>
+<li>Replacement 1: a <b>13.75 V voltage source</b> ($a$ positive). Replacement 2: a <b>1.25 mA current source</b> (flowing from $a$ to $b$). In both cases $R_1$ still has 13.75 V across it and 2.75 mA through it.</li>
+</ol>
+<div class="answer">13.75 V source, or 1.25 mA source, in place of the 11 kΩ branch.</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">7</span>Recap and quiz</h2>
+<h2><span class="n">8</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Theorem</th><th>What it does</th><th>Key rule</th></tr>
 <tr><td>Superposition</td><td>one source at a time, then add</td><td>V source → short, I source → open; add phasors; never add powers</td></tr>

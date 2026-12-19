@@ -610,8 +610,185 @@ $$R_p=\frac{R_s^2+X_s^2}{R_s},\qquad X_p=\frac{R_s^2+X_s^2}{X_s}$$
 
 </section>
 
+<section class="sec" id="s-book">
+<h2><span class="n">8</span>Practice from the textbook</h2>
+<p>These come from the end-of-chapter problem sets of Boylestad (Chapter 15, series ac circuits, and Chapter 16, parallel ac circuits). Each one is re-worded and solved here, with its book number so you can find the original. <b>★</b> marks problems ticked in our class copy. Voltages and currents are RMS phasors unless a sine expression is given. Every number was checked by computer.</p>
+
+<div class="example"><div class="eh"><b>Book problems 12–14 ★</b><span>total impedance of series circuits, and finding the hidden elements</span></div><div class="eb">
+<p><b>Problem.</b> (12) Find $\mathbf Z_T$ for: (a) $R=7.8\ \Omega$ in series with $X_L=8.2\ \Omega$; (b) $R_1=2\ \Omega$, $X_C=8\ \Omega$ and $R_2=20\ \Omega$; (c) $R_1=3\ \text{k}\Omega$, $X_{L_1}=3.2\ \text{k}\Omega$, $R_2=5.6\ \text{k}\Omega$, $X_{L_2}=6.8\ \text{k}\Omega$. (13) The same for: (a) $R=3\ \Omega$, $X_L=5\ \Omega$, $X_C=5\ \Omega$; (b) $R=1\ \text{k}\Omega$, $X_{L_1}=8\ \text{k}\Omega$, $X_{L_2}=6\ \text{k}\Omega$, $X_C=4\ \text{k}\Omega$; (c) $R=500\ \Omega$, $L_1=47$ mH, $L_2=200$ mH, $C=0.1\ \mu$F at 1 kHz. (14) What is in the box if (a) $\mathbf I=6\angle45^\circ$ A and $\mathbf E=120\angle0^\circ$ V; (b) $\mathbf I=20\angle40^\circ$ mA and $\mathbf E=80\angle130^\circ$ V; (c) $\mathbf I=12\angle-30^\circ$ A and $\mathbf E=8000\angle0^\circ$ V?</p>
+<ol class="steps">
+<li>In a series circuit all resistances add, all inductive reactances add (as $+j$), all capacitive reactances add (as $-j$): $\mathbf Z_T=\sum R+j\left(\sum X_L-\sum X_C\right)$.</li>
+<li>(12a) $7.8+j8.2=\mathbf{11.32\angle46.43^\circ}\ \Omega$. (12b) $22-j8=\mathbf{23.41\angle-19.98^\circ}\ \Omega$. (12c) $(3+5.6)\text{k}+j(3.2+6.8)\text{k}=8.6+j10\ \text{k}\Omega=\mathbf{13.19\angle49.30^\circ}\ \text{k}\Omega$.</li>
+<li>(13a) $3+j5-j5=\mathbf{3\angle0^\circ}\ \Omega$: the coil and the capacitor cancel, so the circuit looks purely resistive (this is resonance, see Lecture 6). (13b) $1+j(8+6-4)=1+j10\ \text{k}\Omega=\mathbf{10.05\angle84.29^\circ}\ \text{k}\Omega$.</li>
+<li>(13c) $\omega=2\pi\cdot1000=6283$ rad/s. $X_L=\omega(L_1+L_2)=6283\times0.247=1551.9\ \Omega$, $X_C=1/(\omega C)=1591.5\ \Omega$. So $\mathbf Z_T=500-j39.6=\mathbf{501.6\angle-4.53^\circ}\ \Omega$: almost, but not exactly, at resonance.</li>
+<li>(14) Divide: $\mathbf Z=\mathbf E/\mathbf I$. (a) $120\angle0^\circ/6\angle45^\circ=20\angle-45^\circ=14.14-j14.14\ \Omega$: a <b>14.14 Ω resistor in series with a 14.14 Ω capacitive reactance</b> (the current leads the voltage, so it is capacitive).</li>
+<li>(b) $80\angle130^\circ/20\text{ mA}\angle40^\circ=4\ \text{k}\Omega\angle90^\circ$: a <b>pure inductor with $X_L=4\ \text{k}\Omega$</b>.</li>
+<li>(c) $8000\angle0^\circ/12\angle-30^\circ=666.7\angle30^\circ=577.4+j333.3\ \Omega$: a <b>577.4 Ω resistor in series with $X_L=333.3\ \Omega$</b> (the current lags, so it is inductive).</li>
+</ol>
+<div class="answer">The angle of $\mathbf Z$ tells you what is in the box: 0° resistor only, +90° pure coil, −90° pure capacitor, in between a series mix.</div>
+</div></div>
+
+{{fig:bk_l2_p15|Book problem 15: series R–L circuit, with the phasor triangle $\mathbf E=\mathbf V_R+\mathbf V_L$.}}
+<div class="example"><div class="eh"><b>Book problem 15 ★</b><span>the complete series R–L analysis</span></div><div class="eb">
+<p><b>Problem.</b> A source $\mathbf E=100\angle0^\circ$ V at 60 Hz drives $R=8\ \Omega$ in series with $X_L=6\ \Omega$. Find (a) $\mathbf Z_T$ in polar form, (c) $\mathbf I$, $\mathbf V_R$ and $\mathbf V_L$, (e) check Kirchhoff's voltage law, (f) the average power, (g) the power factor, and (h) the sinusoidal expressions for all voltages and the current.</p>
+<ol class="steps">
+<li>(a) $\mathbf Z_T=8+j6=\sqrt{8^2+6^2}\angle\tan^{-1}\tfrac68=\mathbf{10\angle36.87^\circ}\ \Omega$ (the impedance diagram is the 3-4-5 triangle scaled by two).</li>
+<li>(c) $\mathbf I=\dfrac{\mathbf E}{\mathbf Z_T}=\dfrac{100\angle0^\circ}{10\angle36.87^\circ}=\mathbf{10\angle-36.87^\circ}$ A. Then $\mathbf V_R=R\mathbf I=\mathbf{80\angle-36.87^\circ}$ V and $\mathbf V_L=jX_L\mathbf I=6\angle90^\circ\cdot10\angle-36.87^\circ=\mathbf{60\angle53.13^\circ}$ V.</li>
+<li>(e) KVL: $\mathbf V_R+\mathbf V_L=(64-j48)+(36+j48)=100+j0$. ✓ Note that the magnitudes do <i>not</i> add: $80+60\ne100$. The two phasors are 90° apart, so $80^2+60^2=100^2$.</li>
+<li>(f) $P=I^2R=10^2\times8=\mathbf{800\ W}$ (the same as $EI\cos\theta=100\cdot10\cdot0.8$).</li>
+<li>(g) $F_p=\cos\theta=\cos36.87^\circ=\mathbf{0.8}$. The current lags the voltage, so the circuit is <b>lagging</b>.</li>
+<li>(h) With $\omega=2\pi\cdot60=377$ rad/s, multiply each RMS value by $\sqrt2$: $e=141.4\sin377t$ V, $\ i=14.14\sin(377t-36.87^\circ)$ A, $\ v_R=113.1\sin(377t-36.87^\circ)$ V, $\ v_L=84.85\sin(377t+53.13^\circ)$ V. (And $L=X_L/\omega=15.92$ mH.)</li>
+</ol>
+<div class="answer">$\mathbf Z_T=10\angle36.87^\circ\ \Omega$, $\mathbf I=10\angle-36.87^\circ$ A, $P=800$ W, power factor 0.8 lagging.</div>
+</div></div>
+
+{{fig:bk_l2_p16|Book problem 16: replace the coil by a capacitor and the current moves ahead of the source.}}
+<div class="example"><div class="eh"><b>Book problem 16 ★</b><span>the same analysis for R–C</span></div><div class="eb">
+<p><b>Problem.</b> Repeat problem 15 with $\mathbf E=120\angle20^\circ$ V, $R=18\ \Omega$ and a capacitor $C=91\ \mu$F in place of the coil, at 60 Hz.</p>
+<ol class="steps">
+<li>$X_C=\dfrac1{2\pi fC}=\dfrac{1}{377\times91\times10^{-6}}=29.15\ \Omega$, so $\mathbf Z_T=18-j29.15=\mathbf{34.26\angle-58.30^\circ}\ \Omega$.</li>
+<li>$\mathbf I=\dfrac{120\angle20^\circ}{34.26\angle-58.30^\circ}=\mathbf{3.503\angle78.30^\circ}$ A. The current <b>leads</b> $\mathbf E$ by 58.30°.</li>
+<li>$\mathbf V_R=18\cdot\mathbf I=\mathbf{63.05\angle78.30^\circ}$ V and $\mathbf V_C=X_C\angle-90^\circ\cdot\mathbf I=\mathbf{102.1\angle-11.70^\circ}$ V.</li>
+<li>KVL check: $(12.78+j61.74)+(99.98-j20.70)=112.76+j41.04=120\angle20^\circ$ ✓.</li>
+<li>$P=I^2R=3.503^2\times18=\mathbf{220.8\ W}$ and $F_p=\cos58.30^\circ=\mathbf{0.525}$, <b>leading</b>.</li>
+</ol>
+<div class="answer">$\mathbf I=3.503\angle78.30^\circ$ A, $P=220.8$ W, power factor 0.525 leading.</div>
+</div></div>
+
+{{fig:bk_l2_p17|Book problem 17: with $X_C>X_L$ the capacitor voltage is the longest phasor and the circuit is capacitive.}}
+<div class="example"><div class="eh"><b>Book problem 17 ★</b><span>series R–L–C, element values from reactances</span></div><div class="eb">
+<p><b>Problem.</b> $R=4\ \Omega$, $X_L=6\ \Omega$, $X_C=10\ \Omega$ in series, driven by $e=70.7\sin377t$ V. Find (a) $\mathbf Z_T$, (c) the values of $C$ in farads and $L$ in henries, (d) $\mathbf I$, $\mathbf V_R$, $\mathbf V_L$, $\mathbf V_C$.</p>
+<ol class="steps">
+<li>(a) $\mathbf Z_T=4+j(6-10)=4-j4=\mathbf{5.657\angle-45^\circ}\ \Omega$.</li>
+<li>(c) From $X_L=\omega L$: $L=6/377=\mathbf{15.92\ mH}$. From $X_C=1/(\omega C)$: $C=\dfrac1{377\times10}=\mathbf{265.3\ \mu F}$.</li>
+<li>The source is given by its peak value, so convert to RMS: $E=70.7/\sqrt2=50.0$ V, i.e. $\mathbf E=50\angle0^\circ$ V.</li>
+<li>(d) $\mathbf I=\dfrac{50\angle0^\circ}{5.657\angle-45^\circ}=\mathbf{8.84\angle45^\circ}$ A.</li>
+<li>$\mathbf V_R=4\mathbf I=\mathbf{35.4\angle45^\circ}$ V, $\ \mathbf V_L=6\angle90^\circ\cdot\mathbf I=\mathbf{53.0\angle135^\circ}$ V, $\ \mathbf V_C=10\angle-90^\circ\cdot\mathbf I=\mathbf{88.4\angle-45^\circ}$ V.</li>
+<li>Notice that $V_C=88.4$ V is larger than the source voltage of 50 V. In a series circuit a part can exceed the whole, because $\mathbf V_L$ and $\mathbf V_C$ point in opposite directions and partly cancel. Also $P=I^2R=312$ W and $F_p=0.707$ leading.</li>
+</ol>
+<div class="answer">$L=15.92$ mH, $C=265.3\ \mu$F, $\mathbf I=8.84\angle45^\circ$ A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 19</b><span>series circuit with several reactances</span></div><div class="eb">
+<p><b>Problem.</b> A single series loop contains $X_{L_1}=60\ \Omega$, $X_{C_1}=12\ \Omega$, $X_{C_2}=8\ \Omega$, $X_{L_2}=40\ \Omega$ and $R=30\ \Omega$, driven by $\mathbf E=40\angle60^\circ$ V. Find $\mathbf Z_T$, $\mathbf I$, $\mathbf V_R$ and the power factor.</p>
+<ol class="steps">
+<li>Collect like elements: $X_L=60+40=100\ \Omega$ and $X_C=12+8=20\ \Omega$, so the net reactance is $+80\ \Omega$.</li>
+<li>$\mathbf Z_T=30+j80=\mathbf{85.44\angle69.44^\circ}\ \Omega$.</li>
+<li>$\mathbf I=\dfrac{40\angle60^\circ}{85.44\angle69.44^\circ}=\mathbf{0.468\angle-9.44^\circ}$ A.</li>
+<li>$\mathbf V_R=30\,\mathbf I=\mathbf{14.04\angle-9.44^\circ}$ V. The power factor is $\cos69.44^\circ=\mathbf{0.351}$, lagging because the net reactance is inductive.</li>
+</ol>
+<div class="answer">The order of the elements in a series loop does not matter; only the totals of R, L and C do.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 25 and 27(a)</b><span>power factor to impedance, and the voltage divider</span></div><div class="eb">
+<p><b>Problem.</b> (25) A load with power factor 0.9 lagging dissipates 9 kW at 200 V. Find its impedance in rectangular form. (27a) $\mathbf E=200\angle60^\circ$ V drives $6\ \text{k}\Omega$ (voltage $\mathbf V_1$) in series with a coil of $X_L=8\ \text{k}\Omega$ (voltage $\mathbf V_2$). Find $\mathbf V_1$ and $\mathbf V_2$ with the voltage divider rule.</p>
+<ol class="steps">
+<li>(25) $P=VI\cos\theta\Rightarrow I=\dfrac{9000}{200\times0.9}=50$ A, so $|Z|=200/50=4\ \Omega$.</li>
+<li>$\theta=\cos^{-1}0.9=25.84^\circ$ (positive, because it is lagging), so $\mathbf Z=4\angle25.84^\circ=\mathbf{3.6+j1.744}\ \Omega$.</li>
+<li>(27a) $\mathbf Z_T=6+j8=10\angle53.13^\circ$ kΩ. Divider: $\mathbf V_1=\mathbf E\dfrac{6\ \text{k}}{6\text{k}+j8\text{k}}=200\angle60^\circ\cdot\dfrac{6}{10\angle53.13^\circ}=\mathbf{120\angle6.87^\circ}$ V.</li>
+<li>$\mathbf V_2=\mathbf E\dfrac{j8}{6+j8}=200\angle60^\circ\cdot\dfrac{8\angle90^\circ}{10\angle53.13^\circ}=\mathbf{160\angle96.87^\circ}$ V.</li>
+<li>Sanity check: $120^2+160^2=200^2$ ✓ (the two voltages are 90° apart).</li>
+</ol>
+<div class="answer">(25) $\mathbf Z=3.6+j1.744\ \Omega$. (27a) $\mathbf V_1=120\angle6.87^\circ$ V, $\mathbf V_2=160\angle96.87^\circ$ V.</div>
+</div></div>
+
+{{fig:bk_l2_p29|Book problem 29: here $X_C=25.64\ \Omega$ is a little bigger than $X_L=20\ \Omega$, so the circuit is only weakly capacitive.}}
+<div class="example"><div class="eh"><b>Book problem 29</b><span>a full R–L–C analysis from a time-domain source</span></div><div class="eb">
+<p><b>Problem.</b> $e=\sqrt2\,(20)\sin(1000t+40^\circ)$ V drives $R=30\ \Omega$, $L=20$ mH and $C=39\ \mu$F in series. Find (a) $\mathbf I$, $\mathbf V_R$, $\mathbf V_C$, (b) the power factor, (c) the average power.</p>
+<ol class="steps">
+<li>The $\sqrt2$ in front means the RMS value is 20 V, so $\mathbf E=20\angle40^\circ$ V, and $\omega=1000$ rad/s.</li>
+<li>$X_L=\omega L=1000\times0.02=20\ \Omega$ and $X_C=\dfrac1{\omega C}=\dfrac1{1000\times39\times10^{-6}}=25.64\ \Omega$.</li>
+<li>$\mathbf Z_T=30+j(20-25.64)=30-j5.64=\mathbf{30.53\angle-10.65^\circ}\ \Omega$.</li>
+<li>$\mathbf I=\dfrac{20\angle40^\circ}{30.53\angle-10.65^\circ}=\mathbf{0.655\angle50.65^\circ}$ A.</li>
+<li>$\mathbf V_R=30\,\mathbf I=\mathbf{19.66\angle50.65^\circ}$ V, $\ \mathbf V_L=20\angle90^\circ\cdot\mathbf I=\mathbf{13.10\angle140.65^\circ}$ V, $\ \mathbf V_C=25.64\angle-90^\circ\cdot\mathbf I=\mathbf{16.80\angle-39.35^\circ}$ V.</li>
+<li>(b) $F_p=\cos10.65^\circ=\mathbf{0.983}$, leading (the current is ahead of the voltage because $X_C>X_L$).</li>
+<li>(c) $P=I^2R=0.655^2\times30=\mathbf{12.88\ W}$.</li>
+<li>Cross-check with the voltage divider: $\mathbf V_R=\mathbf E\,\dfrac{R}{\mathbf Z_T}=20\angle40^\circ\cdot\dfrac{30}{30.53\angle-10.65^\circ}=19.66\angle50.65^\circ$ ✓.</li>
+</ol>
+<div class="answer">$\mathbf I=0.655\angle50.65^\circ$ A, power factor 0.983 leading, $P=12.88$ W.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 3 and 8</b><span>admittance of single elements, and finding a parallel network from v and i</span></div><div class="eb">
+<p><b>Problem.</b> (3) Find the admittance of (I) $R=8.8\ \Omega$, (II) $X_L=300\ \Omega$, (III) $X_C=3\ \text{k}\Omega$. (8) A box has current $i=6\ \text{mA}\cdot\sin(10\,000t+10^\circ)$ into it and voltage $v=24\sin(10\,000t-60^\circ)$ V across it. Find the parallel network inside.</p>
+<ol class="steps">
+<li>(3) Admittance is the reciprocal of impedance: $Y_R=1/8.8=\mathbf{113.6\ mS}$ (conductance, angle 0°), $\mathbf Y_L=\dfrac1{j300}=-j\,\mathbf{3.333\ mS}$, $\mathbf Y_C=\dfrac1{-j3000}=+j\,\mathbf{0.333\ mS}$. Inductive susceptance is negative, capacitive is positive.</li>
+<li>(8) The peak values give the ratio directly (the $\sqrt2$ cancels): $\mathbf Y=\dfrac{\mathbf I}{\mathbf V}=\dfrac{6\text{ mA}\angle10^\circ}{24\angle-60^\circ}=0.25\ \text{mS}\angle70^\circ$.</li>
+<li>Rectangular form: $G=0.25\cos70^\circ=85.5\ \mu$S and $B=0.25\sin70^\circ=+234.9\ \mu$S.</li>
+<li>$G$ is a resistor in parallel: $R=1/G=\mathbf{11.70\ k\Omega}$.</li>
+<li>$B$ is positive, so it is capacitive (the current leads the voltage by 70°): $C=B/\omega=\dfrac{234.9\ \mu\text{S}}{10\,000}=\mathbf{23.49\ nF}$.</li>
+</ol>
+<div class="answer">(8) A 11.70 kΩ resistor in parallel with a 23.49 nF capacitor.</div>
+</div></div>
+
+{{fig:bk_l2_p9|Book problem 9: in a parallel circuit the voltage is the reference. $\mathbf I_R$ is in phase with it, $\mathbf I_L$ lags by 90°, and they add up to $\mathbf I_s$.}}
+<div class="example"><div class="eh"><b>Book problem 9 ★</b><span>parallel R–L with a current source</span></div><div class="eb">
+<p><b>Problem.</b> A source $\mathbf I_s=2\angle0^\circ$ A feeds $R=10\ \Omega$ in parallel with $X_L=20\ \Omega$. Find $\mathbf Y_T$, the voltage $\mathbf E$, the branch currents, the average power and the power factor.</p>
+<ol class="steps">
+<li>$\mathbf Y_T=\dfrac1{10}+\dfrac1{j20}=0.1-j0.05=\mathbf{0.1118\angle-26.57^\circ}$ S.</li>
+<li>$\mathbf E=\dfrac{\mathbf I_s}{\mathbf Y_T}=\dfrac{2\angle0^\circ}{0.1118\angle-26.57^\circ}=\mathbf{17.89\angle26.57^\circ}$ V.</li>
+<li>$\mathbf I_R=\dfrac{\mathbf E}{R}=\mathbf{1.789\angle26.57^\circ}$ A and $\mathbf I_L=\dfrac{\mathbf E}{jX_L}=\mathbf{0.894\angle-63.43^\circ}$ A.</li>
+<li>KCL: $(1.6+j0.8)+(0.4-j0.8)=2.0+j0$ ✓.</li>
+<li>$P=E^2/R=17.89^2/10=\mathbf{32\ W}$ and $F_p=\cos26.57^\circ=\mathbf{0.894}$ lagging (the source current lags $\mathbf E$ by 26.57°).</li>
+</ol>
+<div class="answer">$\mathbf E=17.89\angle26.57^\circ$ V, $P=32$ W, power factor 0.894 lagging.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 11</b><span>four parallel branches</span></div><div class="eb">
+<p><b>Problem.</b> A 12 V source ($\mathbf E=12\angle0^\circ$) is connected across four parallel branches: $X_L=40\ \Omega$, $R_1=220\ \Omega$, $R_2=120\ \Omega$ and $X_C=60\ \Omega$. Find the total impedance, the total admittance, the source current, the capacitor current and the power factor.</p>
+<ol class="steps">
+<li>Add the admittances: $\mathbf Y_T=\dfrac1{220}+\dfrac1{120}+\dfrac1{-j60}+\dfrac1{j40}$. The conductances: $4.545+8.333=12.88$ mS. The susceptances: $+j16.67$ mS (capacitor) and $-j25.0$ mS (coil).</li>
+<li>$\mathbf Y_T=12.88-j8.33\ \text{mS}=\mathbf{15.34\angle-32.91^\circ}$ mS, so $\mathbf Z_T=1/\mathbf Y_T=\mathbf{65.19\angle32.91^\circ}\ \Omega$ (it is inductive).</li>
+<li>$\mathbf I_s=\mathbf E\mathbf Y_T=12\times15.34\ \text{mS}\angle-32.91^\circ=\mathbf{0.184\angle-32.91^\circ}$ A.</li>
+<li>$\mathbf I_C=\dfrac{\mathbf E}{-jX_C}=\dfrac{12}{60}\angle90^\circ=\mathbf{0.2\angle90^\circ}$ A.</li>
+<li>$F_p=\cos32.91^\circ=\mathbf{0.840}$, lagging, and $P=E^2G_T=144\times12.88\ \text{mS}=1.855$ W.</li>
+</ol>
+<div class="answer">$\mathbf Z_T=65.19\angle32.91^\circ\ \Omega$, $\mathbf I_s=0.184\angle-32.91^\circ$ A, power factor 0.84 lagging.</div>
+</div></div>
+
+{{fig:bk_l2_p12|Book problem 12: three branches. The two reactive currents pull in opposite directions; the longer one, $\mathbf I_L$, wins.}}
+<div class="example"><div class="eh"><b>Book problem 12</b><span>the complete parallel R–L–C analysis</span></div><div class="eb">
+<p><b>Problem.</b> $i_s=3\sin(377t+60^\circ)$ A feeds $R=1.2\ \Omega$, $X_L=2\ \Omega$ and $X_C=5\ \Omega$ in parallel. Find $\mathbf Y_T$, $\mathbf Z_T$, the capacitance $C$, the voltage $\mathbf E$, the three branch currents, the power and power factor, and the sinusoidal expression for the voltage.</p>
+<ol class="steps">
+<li>The source is given by its peak value: $\mathbf I_s=\dfrac3{\sqrt2}\angle60^\circ=2.121\angle60^\circ$ A (RMS).</li>
+<li>$\mathbf Y_T=\dfrac1{1.2}+\dfrac1{j2}+\dfrac1{-j5}=0.8333-j0.5+j0.2=0.8333-j0.3=\mathbf{0.8857\angle-19.80^\circ}$ S.</li>
+<li>$\mathbf Z_T=1/\mathbf Y_T=\mathbf{1.129\angle19.80^\circ}\ \Omega$.</li>
+<li>$C=\dfrac1{\omega X_C}=\dfrac1{377\times5}=\mathbf{530.5\ \mu F}$.</li>
+<li>$\mathbf E=\dfrac{\mathbf I_s}{\mathbf Y_T}=\dfrac{2.121\angle60^\circ}{0.8857\angle-19.80^\circ}=\mathbf{2.395\angle79.80^\circ}$ V.</li>
+<li>$\mathbf I_R=\dfrac{\mathbf E}{1.2}=\mathbf{1.996\angle79.80^\circ}$ A, $\ \mathbf I_L=\dfrac{\mathbf E}{j2}=\mathbf{1.198\angle-10.20^\circ}$ A, $\ \mathbf I_C=\dfrac{\mathbf E}{-j5}=\mathbf{0.479\angle169.80^\circ}$ A.</li>
+<li>$P=E^2/R=2.395^2/1.2=\mathbf{4.78\ W}$; $F_p=\cos19.80^\circ=\mathbf{0.941}$ lagging (net inductive).</li>
+<li>$e=\sqrt2\,(2.395)\sin(377t+79.80^\circ)=\mathbf{3.387\sin(377t+79.80^\circ)}$ V.</li>
+</ol>
+<div class="answer">$\mathbf Z_T=1.129\angle19.80^\circ\ \Omega$, $C=530.5\ \mu$F, $\mathbf E=2.395\angle79.80^\circ$ V, power 4.78 W.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 14(a), 14(b)</b><span>current divider rule</span></div><div class="eb">
+<p><b>Problem.</b> (a) A current $\mathbf I=30\angle40^\circ$ A splits between $R=22\ \Omega$ (current $\mathbf I_1$) and $X_L=60\ \Omega$ (current $\mathbf I_2$). (b) $\mathbf I=8\angle45^\circ$ A splits between a coil $X_L=4\ \Omega$ ($\mathbf I_1$) and a series pair $R=12\ \Omega$, $X_C=6\ \Omega$ ($\mathbf I_2$). Find $\mathbf I_1$ and $\mathbf I_2$.</p>
+<ol class="steps">
+<li>Each branch current is the total times the <i>other</i> branch's impedance over the sum: $\mathbf I_1=\mathbf I\dfrac{\mathbf Z_2}{\mathbf Z_1+\mathbf Z_2}$, $\ \mathbf I_2=\mathbf I\dfrac{\mathbf Z_1}{\mathbf Z_1+\mathbf Z_2}$.</li>
+<li>(a) $\mathbf Z_1+\mathbf Z_2=22+j60=63.9\angle69.9^\circ$. $\ \mathbf I_1=30\angle40^\circ\cdot\dfrac{60\angle90^\circ}{63.9\angle69.9^\circ}=\mathbf{28.17\angle60.14^\circ}$ A, $\ \mathbf I_2=30\angle40^\circ\cdot\dfrac{22}{63.9\angle69.9^\circ}=\mathbf{10.33\angle-29.86^\circ}$ A.</li>
+<li>Check (a): $(14.03+j24.43)+(8.96-j5.14)=22.99+j19.29=30\angle40^\circ$ ✓.</li>
+<li>(b) $\mathbf Z_1=j4$, $\mathbf Z_2=12-j6$, sum $=12-j2$. $\ \mathbf I_1=8\angle45^\circ\cdot\dfrac{12-j6}{12-j2}=\mathbf{8.82\angle27.90^\circ}$ A, $\ \mathbf I_2=8\angle45^\circ\cdot\dfrac{j4}{12-j2}=\mathbf{2.63\angle144.46^\circ}$ A.</li>
+<li>Check (b): $(7.80+j4.13)+(-2.14+j1.53)=5.66+j5.66=8\angle45^\circ$ ✓.</li>
+</ol>
+<div class="answer">(a) $\mathbf I_1=28.17\angle60.14^\circ$ A, $\mathbf I_2=10.33\angle-29.86^\circ$ A. (b) $\mathbf I_1=8.82\angle27.90^\circ$ A, $\mathbf I_2=2.63\angle144.46^\circ$ A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 20 and 23</b><span>series ↔ parallel equivalents, and a hidden element</span></div><div class="eb">
+<p><b>Problem.</b> (20) Find the parallel circuit with the same impedance as: (a) $20\ \Omega$ in series with $X_C=70\ \Omega$; (b) $R=2\ \text{k}\Omega$, $X_L=8\ \text{k}\Omega$ and $X_C=14\ \text{k}\Omega$ in series. (23) A $20\ \Omega$ resistor in parallel with a hidden element is driven by $\mathbf E=120\angle0^\circ$ V. The total power is 8000 W, the source current is 80 A, and the circuit is lagging. What is the hidden element?</p>
+<ol class="steps">
+<li>(20) For a series circuit $R_s-jX_s$ (or $+jX_s$) the equivalent parallel elements are $R_p=\dfrac{R_s^2+X_s^2}{R_s}$ and $X_p=\dfrac{R_s^2+X_s^2}{X_s}$, and the parallel reactance is of the <i>same kind</i> as the series one.</li>
+<li>(a) $R_s^2+X_s^2=400+4900=5300$. $R_p=5300/20=\mathbf{265\ \Omega}$ and $X_p=5300/70=\mathbf{75.7\ \Omega}$, both in parallel, and capacitive.</li>
+<li>(b) Net series reactance: $8-14=-6\ \text{k}\Omega$ (capacitive), so $\mathbf Z=2-j6\ \text{k}\Omega$, $R_s^2+X_s^2=40\ \text{k}\Omega^2$. $R_p=40/2=\mathbf{20\ k\Omega}$ and $X_{C,p}=40/6=\mathbf{6.667\ k\Omega}$.</li>
+<li>(23) Apparent power $S=EI=120\times80=9600$ VA, so $F_p=P/S=8000/9600=0.8333$ lagging. Reactive power $Q=\sqrt{S^2-P^2}=5307$ var.</li>
+<li>The 20 Ω resistor takes $P_R=E^2/R=120^2/20=720$ W, so the hidden element must absorb $8000-720=7280$ W. The resistor takes no reactive power, so the hidden element takes all of $Q$.</li>
+<li>Lagging means inductive. In parallel with the 20 Ω resistor: $R_{box}=E^2/7280=\mathbf{1.978\ \Omega}$ and $X_L=E^2/Q=14\,400/5307=\mathbf{2.714\ \Omega}$ — an inductor and a resistor in parallel.</li>
+</ol>
+<div class="answer">(20a) 265 Ω ∥ 75.7 Ω capacitive. (20b) 20 kΩ ∥ 6.667 kΩ capacitive. (23) Hidden element: 1.978 Ω in parallel with $X_L=2.714\ \Omega$.</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">8</span>Recap and self-check</h2>
+<h2><span class="n">9</span>Recap and self-check</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Idea</th><th>Formula / rule</th></tr>
 <tr><td>Inductor</td><td>$Z_L=j\omega L$; voltage leads current by 90° (ELI)</td></tr>

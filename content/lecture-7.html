@@ -332,8 +332,125 @@ $$H(j\omega)=K\,\frac{(j\omega)^{n}\,(1+j\omega/z_1)(1+j\omega/z_2)\cdots}{(1+j\
 
 </section>
 
+<section class="sec" id="s-book">
+<h2><span class="n">7</span>Practice from the textbook</h2>
+<p>These come from Boylestad, Chapter 22 (decibels, filters, Bode plots), numbered "Book problem x", and from Sadiku's <i>Fundamentals of Electric Circuits</i>, Chapter 14, numbered "Sadiku 14.x". Each is re-worded and solved here, and every number was checked by computer. In the Boylestad problems the capacitor values read µF (the "m" in some printed scans is a µ).</p>
+
+<div class="example"><div class="eh"><b>Book problems 9–15</b><span>decibel arithmetic</span></div><div class="eb">
+<p><b>Problem.</b> (9) Find the bels and decibels relating $P_2=320$ mW to $P_1=5$ mW. (10) 150 W is 8 dB above what power? (11) A 2 W speaker is replaced by a 40 W one: what is the increase in dB? (12) Express 220 mW in dBm. (13) An amplifier raises a signal from 0.2 mV to 18.8 mV: find the voltage gain in dB. (14) What is the output when 15 mV enters an amplifier with 26 dB of voltage gain? (15) Sound pressure rises from 0.002 mbar to 0.036 mbar: what is the increase in dB?</p>
+<ol class="steps">
+<li>Two rules do all the work: power ratios use $\mathrm{dB}=10\log_{10}(P_2/P_1)$ and voltage (or pressure) ratios use $\mathrm{dB}=20\log_{10}(V_2/V_1)$, because power goes as voltage squared. One bel is 10 dB.</li>
+<li>(9) $\dfrac{320}{5}=64$, so $\log_{10}64=\mathbf{1.806\ B}$, and in decibels $10\times1.806=\mathbf{18.06\ dB}$. The decibel is just ten times the bel number.</li>
+<li>(10) $8=10\log_{10}(150/P_1)$ gives $150/P_1=10^{0.8}=6.31$, so $P_1=\mathbf{23.8\ W}$.</li>
+<li>(11) $10\log_{10}(40/2)=10\log_{10}20=\mathbf{13.0\ dB}$. Twenty times the power is only 13 dB louder in these units.</li>
+<li>(12) dBm means decibels relative to 1 mW: $10\log_{10}(220\ \text{mW}/1\ \text{mW})=\mathbf{23.4\ dBm}$.</li>
+<li>(13) $\dfrac{18.8}{0.2}=94$, so $A_v=20\log_{10}94=\mathbf{39.5\ dB}$.</li>
+<li>(14) $26=20\log_{10}(V_o/15\ \text{mV})$ gives $V_o/15\ \text{mV}=10^{1.3}=19.95$, so $V_o=\mathbf{299\ mV}$ (about 0.3 V).</li>
+<li>(15) $20\log_{10}(0.036/0.002)=20\log_{10}18=\mathbf{25.1\ dB}$.</li>
+</ol>
+<div class="answer">(9) 1.806 B = 18.06 dB · (10) 23.8 W · (11) 13.0 dB · (12) 23.4 dBm · (13) 39.5 dB · (14) 299 mV · (15) 25.1 dB.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 20 and 22</b><span>RC low-pass filter: octaves, decades, and where the gain falls to 1 %</span></div><div class="eb">
+<p><b>Problem.</b> (20) In an RC low-pass filter ($R=3.2\ \mathrm{k\Omega}$ in series, $C=0.2\ \mu$F across the output) with $V_i=10$ mV, find $V_o$ one octave above $f_c$ and one decade below $f_c$. (22) For $R=5\ \mathrm{k\Omega}$ and $C=450$ pF find $f_c$, the gain at $0.1f_c$ and at $10f_c$, and the frequency where $V_o=V_i/100$.</p>
+<ol class="steps">
+<li>The low-pass gain magnitude is $A_v=\dfrac{1}{\sqrt{1+(f/f_c)^2}}$ with $f_c=\dfrac1{2\pi RC}$.</li>
+<li>(20) $f_c=\dfrac{1}{2\pi\times3200\times0.2\times10^{-6}}=\mathbf{248.7\ Hz}$. One octave above is $f=2f_c$, so $A_v=\dfrac1{\sqrt{1+4}}=0.447$ and $V_o=\mathbf{4.47\ mV}$. One decade below is $f=0.1f_c$, so $A_v=\dfrac1{\sqrt{1.01}}=0.995$ and $V_o=\mathbf{9.95\ mV}$.</li>
+<li>These confirm the expected shape: almost no loss well below $f_c$ (9.95 of 10 mV), and 4.47 mV, i.e. $-7$ dB, an octave above it, heading down at 6 dB per octave.</li>
+<li>(22) $f_c=\dfrac{1}{2\pi\times5000\times450\times10^{-12}}=\mathbf{70.7\ kHz}$. At $0.1f_c$: $A_v=0.995$, only 0.5 % under the maximum of 1. At $10f_c$: $A_v=\dfrac1{\sqrt{101}}=0.0995$, about 10 %, well above the ideal 0 but falling.</li>
+<li>For $A_v=0.01$ solve $\sqrt{1+(f/f_c)^2}=100$, so $f=f_c\sqrt{9999}=\mathbf{7.07\ MHz}$, one hundred times $f_c$.</li>
+</ol>
+<div class="answer">(20) 4.47 mV and 9.95 mV · (22) $f_c=70.7$ kHz; 0.995; 0.0995; 7.07 MHz.</div>
+</div></div>
+
+{{fig:bk_l7_hp23|High-pass filter of book problem 23: gain and phase at one decade and one octave either side of the corner frequency}}
+
+<div class="example"><div class="eh"><b>Book problems 23, 24 and 26</b><span>RC high-pass filter: gain and phase</span></div><div class="eb">
+<p><b>Problem.</b> (23) A high-pass RC filter has $C=0.02\ \mu$F in series and $R=2.2\ \mathrm{k\Omega}$ across the output. Find the gain and the phase (output leading input) at $f_c$, an octave either side of $f_c$ and a decade either side. (24) For $R=130\ \mathrm{k\Omega}$ and $C=52$ pF find the gain at $f_c$ and at two octaves and two decades above, and the power in $R$ at $f_c$ if $V_i=15$ mV. (26) For $C=20$ pF and $R=100\ \mathrm{k\Omega}$ find $f_c$, the gain at $0.01f_c$ and $100f_c$, and the frequency at which $V_o=V_i/2$.</p>
+<ol class="steps">
+<li>High-pass: $A_v=\dfrac{1}{\sqrt{1+(f_c/f)^2}}$ and $\theta=\arctan\dfrac{f_c}{f}$, with $f_c=\dfrac1{2\pi RC}$.</li>
+<li>(23) $f_c=\dfrac1{2\pi\times2200\times0.02\times10^{-6}}=\mathbf{3617\ Hz}$. Using $n=f/f_c$: $n=0.1$ gives $A_v=0.0995$ (−20.0 dB), $\theta=84.3^\circ$; $n=0.5$: 0.447 (−7.0 dB), 63.4°; $n=1$: 0.707 (−3.0 dB), 45°; $n=2$: 0.894 (−1.0 dB), 26.6°; $n=10$: 0.995 (−0.04 dB), 5.7°. The curve rises 20 dB per decade at the bottom, flattens above the corner, and the phase lead shrinks from 90° to 0° as frequency rises.</li>
+<li>(24) $f_c=\dfrac{1}{2\pi\times130000\times52\times10^{-12}}=23.5$ kHz. At $f_c$: $A_v=0.707$. Two octaves up, $f=4f_c$: $A_v=\dfrac1{\sqrt{1+1/16}}=0.970$. Two decades up, $f=100f_c$: $A_v=0.99995\approx1$. From the corner level of 0.707 the rise to 0.970 is about 37 %, which is significant; the further step to 1.000 is only 3 %.</li>
+<li>At $f_c$ the output is $V_o=\dfrac{15\ \text{mV}}{\sqrt2}=10.6$ mV, so the power in $R$ is $P=\dfrac{V_o^2}{R}=\dfrac{(10.6\times10^{-3})^2}{130\,000}=\mathbf{0.865\ nW}$, which is half the power the same $R$ would get at high frequency.</li>
+<li>(26) $f_c=\dfrac1{2\pi\times100000\times20\times10^{-12}}=\mathbf{79.6\ kHz}$. At $0.01f_c$: $A_v=0.0100$, essentially the low-frequency floor of 0. At $100f_c$: $A_v=0.99995$, essentially the maximum of 1. For $V_o=V_i/2$: $\dfrac1{\sqrt{1+(f_c/f)^2}}=\dfrac12$ gives $(f_c/f)^2=3$, so $f=\dfrac{f_c}{\sqrt3}=\mathbf{45.9\ kHz}$.</li>
+</ol>
+<div class="answer">(23) $f_c=3617$ Hz; table above · (24) 0.707, 0.970, 0.99995; 0.865 nW · (26) 79.6 kHz; 0.0100; 0.99995; 45.9 kHz.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 21 and 25</b><span>designing RC filters to a specification</span></div><div class="eb">
+<p><b>Problem.</b> (21) Design an RC low-pass filter with a 500 Hz cutoff using a 1.2 kΩ resistor. (25) Design a high-pass RC filter with a 2 kHz corner using a 0.1 µF capacitor, choose the nearest standard resistor, and recompute the corner.</p>
+<ol class="steps">
+<li>Both use $f_c=\dfrac{1}{2\pi RC}$, rearranged to find the missing part.</li>
+<li>(21) $C=\dfrac1{2\pi Rf_c}=\dfrac1{2\pi\times1200\times500}=\mathbf{0.265\ \mu F}$. Plot it from $0.1f_c=50$ Hz to $10f_c=5$ kHz: gain 0.995 at 50 Hz, 0.707 at 500 Hz and 0.0995 at 5 kHz, with the phase lagging from about 5.7° through 45° to 84.3°.</li>
+<li>(25) $R=\dfrac{1}{2\pi f_cC}=\dfrac1{2\pi\times2000\times0.1\times10^{-6}}=795.8\ \Omega$. The nearest standard value is $\mathbf{820\ \Omega}$ and the corner moves to $f_c=\dfrac1{2\pi\times820\times0.1\times10^{-6}}=\mathbf{1.94\ kHz}$, about 3 % low, which is well within normal component tolerance.</li>
+</ol>
+<div class="answer">(21) $C=0.265\ \mu$F · (25) $R=796\ \Omega\to820\ \Omega$, giving $f_c=1.94$ kHz.</div>
+</div></div>
+
+{{fig:bk_l7_bp29|Book problem 29: a series RLC band-pass filter and its gain curve (output taken across the 160 Ω resistor)}}
+
+<div class="example"><div class="eh"><b>Book problem 29</b><span>series-resonant band-pass filter</span></div><div class="eb">
+<p><b>Problem.</b> The band-pass filter has $R_l=12\ \Omega$ (coil resistance), $L=4.7$ mH and $C=560$ pF in series with a $160\ \Omega$ resistor, and $V_o$ is taken across the $160\ \Omega$ resistor, with $V_i=1\angle0^\circ$ V. Find (a) $f_s$, (b) $Q_s$ and the bandwidth, (d) $V_o$ at $f_s$ and the cutoff frequencies.</p>
+<ol class="steps">
+<li>(a) Series resonance: $f_s=\dfrac{1}{2\pi\sqrt{LC}}=\dfrac{1}{2\pi\sqrt{4.7\times10^{-3}\times560\times10^{-12}}}=\mathbf{98.1\ kHz}$.</li>
+<li>(b) At $f_s$ the inductive reactance is $X_L=2\pi f_sL=2897\ \Omega$. The total resistance in the loop is $R+R_l=172\ \Omega$, so $Q_s=\dfrac{X_L}{R+R_l}=\dfrac{2897}{172}=\mathbf{16.8}$ and $\mathrm{BW}=\dfrac{f_s}{Q_s}=\mathbf{5.82\ kHz}$.</li>
+<li>(d) At resonance $L$ and $C$ cancel, leaving a voltage divider of the two resistors: $V_o=V_i\dfrac{160}{172}=\mathbf{0.930\ V}$.</li>
+<li>The cutoff frequencies are where the gain falls to $0.930/\sqrt2=0.658$ V. Because $Q_s>10$ they sit symmetrically at about $f_s\pm\mathrm{BW}/2=95.2$ kHz and 101.0 kHz; solving the exact circuit equation gives 95.23 kHz and 101.06 kHz.</li>
+</ol>
+<div class="answer">$f_s=98.1$ kHz · $Q_s=16.8$, BW $=5.82$ kHz · $V_o=0.930$ V at $f_s$ · cutoffs ≈ 95.2 kHz and 101.1 kHz.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Sadiku 14.47 and 14.51</b><span>the RL low-pass filter</span></div><div class="eb">
+<p><b>Problem.</b> (47) Show that a series LR circuit is a low-pass filter when the output is taken across the resistor, and find $f_c$ for $L=2$ mH and $R=10\ \mathrm{k\Omega}$. (51) Design an RL low-pass filter using a 40 mH coil with a 5 kHz cutoff.</p>
+<ol class="steps">
+<li>The output is the voltage divider $H(\omega)=\dfrac{R}{R+j\omega L}=\dfrac{1}{1+j\omega L/R}$. At very low frequency $L$ is a short, so $H\to1$ (passed). At very high frequency $L$ is an open circuit, so $H\to0$ (blocked). That is a low-pass filter.</li>
+<li>The magnitude falls to $1/\sqrt2$ when $\omega L/R=1$, so $\omega_c=\dfrac{R}{L}$ and $f_c=\dfrac{R}{2\pi L}$. (47) $f_c=\dfrac{10\,000}{2\pi\times0.002}=\mathbf{795.8\ kHz}$.</li>
+<li>(51) Solve the same equation for $R$: $R=2\pi f_cL=2\pi\times5000\times0.04=\mathbf{1257\ \Omega}$ (a 1.2 kΩ standard resistor would give 4.77 kHz).</li>
+</ol>
+<div class="answer">(47) $f_c=795.8$ kHz · (51) $R\approx1.26$ kΩ.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Sadiku 14.53, 14.55 and 14.58</b><span>series RLC band-pass and band-stop filters</span></div><div class="eb">
+<p><b>Problem.</b> (53) Design a series RLC band-pass filter with cutoffs 10 kHz and 11 kHz, given $C=80$ pF; find $R$, $L$ and $Q$. (55) A series RLC band-pass filter has $R=10\ \Omega$, $L=25$ mH and $C=0.4\ \mu$F: find the passband and $Q$. (58) A series RLC band-stop filter has $R=250\ \Omega$, $L=1$ mH and $C=40$ pF: find the centre frequency, the half-power frequencies and $Q$.</p>
+<ol class="steps">
+<li>(53) Bandwidth $B=2\pi(11\,000-10\,000)=6283$ rad/s. The centre is the geometric mean $f_0=\sqrt{10\times11}=10.488$ kHz, so $\omega_0=65\,899$ rad/s. Then $L=\dfrac1{\omega_0^2C}=\dfrac{1}{(65899)^2\times80\times10^{-12}}=\mathbf{2.88\ H}$, $R=BL=\mathbf{18.1\ k\Omega}$ and $Q=\dfrac{\omega_0}{B}=\mathbf{10.5}$.</li>
+<li>(55) $\omega_0=\dfrac1{\sqrt{LC}}=\dfrac1{\sqrt{0.025\times0.4\times10^{-6}}}=10\,000$ rad/s and $B=\dfrac RL=\dfrac{10}{0.025}=400$ rad/s, so $Q=\dfrac{\omega_0}{B}=\mathbf{25}$. The passband runs from $\omega_1=-\dfrac B2+\sqrt{\left(\dfrac B2\right)^2+\omega_0^2}=9802$ rad/s to $\omega_2=\omega_1+B=10\,202$ rad/s, i.e. <b>1560 Hz to 1624 Hz</b>.</li>
+<li>(58) The band-stop (notch) filter has the same resonance numbers: $f_0=\dfrac1{2\pi\sqrt{LC}}=\dfrac{1}{2\pi\sqrt{10^{-3}\times40\times10^{-12}}}=\mathbf{795.8\ kHz}$, $B=\dfrac{R}{L}=2.5\times10^5$ rad/s $=39.8$ kHz, and $Q=\dfrac{\omega_0}{B}=\mathbf{20}$. The half-power frequencies are $f_{1,2}=\mp\dfrac{B}{2}+\sqrt{\left(\dfrac B2\right)^2+\omega_0^2}$ (in rad/s, then ÷2π) = <b>776.1 kHz and 815.9 kHz</b>. Signals between them are blocked.</li>
+</ol>
+<div class="answer">(53) $L=2.88$ H, $R=18.1$ kΩ, $Q=10.5$ · (55) 1560–1624 Hz, $Q=25$ · (58) $f_0=795.8$ kHz, stop band 776.1–815.9 kHz, $Q=20$.</div>
+</div></div>
+
+{{fig:bk_l7_bode15|Bode plot for Sadiku 14.15: one zero at 1 rad/s and poles at 2 and 10 rad/s}}
+
+<div class="example"><div class="eh"><b>Sadiku 14.15</b><span>Bode plot with one zero and two poles</span></div><div class="eb">
+<p><b>Problem.</b> Draw the Bode magnitude and phase plots of $H(s)=\dfrac{2(s+1)}{(s+2)(s+10)}$, with $s=j\omega$.</p>
+<ol class="steps">
+<li>Put it in standard form by taking out the constants: $H=\dfrac{2}{2\times10}\cdot\dfrac{1+j\omega}{(1+j\omega/2)(1+j\omega/10)}=0.1\,\dfrac{1+j\omega}{(1+j\omega/2)(1+j\omega/10)}$.</li>
+<li>The constant $0.1$ gives a flat level of $20\log_{10}0.1=-20$ dB at low frequency. The corner frequencies are a zero at 1 rad/s and poles at 2 and 10 rad/s.</li>
+<li>Straight-line magnitude: flat at $-20$ dB up to $\omega=1$; then $+20$ dB/decade (the zero) up to $\omega=2$, a rise of $20\log_{10}2=6.02$ dB to $-13.98$ dB; then <b>flat</b> from 2 to 10, since the pole at 2 cancels the slope of the zero; then $-20$ dB/decade above 10 (only the poles are left, net one extra).</li>
+<li>The exact curve cuts the corners by up to 3 dB: $-19.97$ dB at $\omega=0.1$, $-18.00$ at 1, $-16.19$ at 2, $-15.42$ at 5, $-17.12$ at 10 and $-34.02$ at 100 (the straight line gives $-33.98$ there).</li>
+<li>Phase: 0° at low frequency, ending at $-90^\circ$ because there is one more pole than zeros. In between the zero's lead briefly wins, giving $+12.7^\circ$ at $\omega=1$, then the phase falls through $-39.4^\circ$ at 10 and $-83.7^\circ$ at 100.</li>
+</ol>
+<div class="answer">Magnitude: −20 dB, +20 dB/dec from 1 to 2, flat to 10, then −20 dB/dec. Phase: 0° → +12.7° near 1 → −90°.</div>
+</div></div>
+
+{{fig:bk_l7_bode19|Bode plot for Sadiku 14.19: a zero at the origin and three poles, a band-pass shape}}
+
+<div class="example"><div class="eh"><b>Sadiku 14.19</b><span>Bode plot of a band-pass transfer function</span></div><div class="eb">
+<p><b>Problem.</b> Sketch the asymptotic Bode magnitude and phase plots of $H(s)=\dfrac{80s}{(s+10)(s+20)(s+40)}$, $s=j\omega$.</p>
+<ol class="steps">
+<li>Standard form: the constants in the denominator are $10\times20\times40=8000$, so $H=\dfrac{80}{8000}\cdot\dfrac{j\omega}{(1+j\omega/10)(1+j\omega/20)(1+j\omega/40)}=0.01\,\dfrac{j\omega}{(1+j\omega/10)(1+j\omega/20)(1+j\omega/40)}$.</li>
+<li>The factor $0.01\,j\omega$ alone is a straight line rising 20 dB/decade, which is $20\log_{10}(0.01\omega)=-40$ dB at $\omega=1$ and $-20$ dB at $\omega=10$.</li>
+<li>Each pole bends the slope by $-20$ dB/decade: at 10 rad/s the slope becomes 0, so the level stays at $-20$ dB until $\omega=20$; at 20 it becomes $-20$ dB/decade, reaching $-26.0$ dB at 40; at 40 it becomes $-40$ dB/decade, reaching $-81.9$ dB at 1000 rad/s.</li>
+<li>The exact curve rounds off the plateau: it peaks at $-24.0$ dB near $\omega=12.7$ (4 dB under the straight-line value, since the corners are so close together), and has $-40.1$ dB at 1, $-24.2$ at 10, $-24.9$ at 20, $-30.3$ at 40 and $-81.9$ at 1000.</li>
+<li>Phase: $+90^\circ$ from the origin zero at the start, then each pole subtracts up to $90^\circ$, ending at $90-270=-180^\circ$. Exact values: $+80.0^\circ$ at 1, $+4.4^\circ$ at 10, $-45.0^\circ$ at 20, $-94.4^\circ$ at 40, $-141.2^\circ$ at 100 and $-176.0^\circ$ at 1000.</li>
+</ol>
+<div class="answer">Magnitude: +20 dB/dec to 10 rad/s, flat to 20, −20 dB/dec to 40, −40 dB/dec after · Phase: +90° → −180°.</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">7</span>Recap and quiz</h2>
+<h2><span class="n">8</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Topic</th><th>Key result</th></tr>
 <tr><td>Decibels</td><td>$10\log P_2/P_1$; $20\log V_2/V_1$; ×10 = 20 dB, ×2 = 6 dB, 0.707 = −3 dB; gains in dB add</td></tr>

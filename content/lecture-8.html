@@ -283,8 +283,167 @@ $$\tan\varphi=\sqrt3\,\frac{W_1-W_2}{W_1+W_2}$$
 
 </section>
 
+<section class="sec" id="s-book">
+<h2><span class="n">8</span>Practice from the textbook</h2>
+<p>From Boylestad, Chapter 24 (polyphase systems), numbered "Book problem x". Each is re-worded and solved here, and every number was checked by computer. Two facts do most of the work. In a <b>Y</b> connection $V_L=\sqrt3\,V_\phi$ and $I_L=I_\phi$; in a <b>Δ</b> connection $V_L=V_\phi$ and $I_L=\sqrt3\,I_\phi$. In both, total power is $P_T=3I_\phi^2R=\sqrt3\,V_LI_L\cos\theta$. The problems marked "Final 2022" were ticked in the class copy.</p>
+
+<div class="example"><div class="eh"><b>Book problems 1, 2, 3 and 31</b><span>balanced Y load on a Y generator, line voltage 228 V</span></div><div class="eb">
+<p><b>Problem.</b> A balanced Y load is fed from a three-phase four-wire Y generator with a line voltage of 228 V. Find the generator phase voltage, the load phase voltage, the phase current and the line current when each leg is (1) 15 Ω, (2) 14 Ω in series with 20 Ω of capacitive reactance, (3) 8 Ω in parallel with 8 Ω of capacitive reactance. (31) For the case (2) find the total watts, vars, volt-amperes and power factor.</p>
+<ol class="steps">
+<li>In a Y system the phase voltage is the line voltage divided by $\sqrt3$: $V_\phi=\dfrac{228}{\sqrt3}=\mathbf{131.6\ V}$. This is the generator phase voltage, and with a neutral wire it is also the voltage across each load leg. In a Y connection the line current equals the phase current.</li>
+<li>(1) $I=\dfrac{131.6}{15}=\mathbf{8.78\ A}$ in every line.</li>
+<li>(2) $Z=14-j20=24.41\angle-55.0^\circ\ \Omega$, so $I=\dfrac{131.6}{24.41}=\mathbf{5.39\ A}$.</li>
+<li>(3) $Z=\dfrac{8(-j8)}{8-j8}=4-j4=5.657\ \Omega$, so $I=\dfrac{131.6}{5.657}=\mathbf{23.27\ A}$.</li>
+<li>(31) Using case (2): $P=3I^2R=3\times5.392^2\times14=\mathbf{1221\ W}$, $Q=-3I^2X_C=-3\times5.392^2\times20=\mathbf{-1744\ var}$ (negative means capacitive), $S=3I^2|Z|=\mathbf{2129\ VA}$ and $F_p=\dfrac{14}{24.41}=\mathbf{0.573}$ leading.</li>
+</ol>
+<div class="answer">$V_\phi=131.6$ V throughout · (1) 8.78 A · (2) 5.39 A · (3) 23.27 A · (31) 1221 W, −1744 var, 2129 VA, $F_p=0.573$ leading.</div>
+</div></div>
+
+{{fig:bk_l8_p4|Book problem 4: a four-wire Y-Y system with 20 Ω loads. The three equal line currents are 120° apart and close tip to tail, so no current flows in the neutral wire}}
+
+<div class="example"><div class="eh"><b>Book problems 4, 5 and 32</b><span>Y-Y system with the phase sequence ABC: phasors and neutral current</span></div><div class="eb">
+<p><b>Problem.</b> A four-wire Y-Y system has phase voltages $120\angle0^\circ$, $120\angle\theta_2$, $120\angle\theta_3$ V with sequence ABC and a 20 Ω resistor in each load leg. (a) Find the two angles. (b,c) Find the voltages across, and the currents through, each load. (d) Show that the currents sum to zero. (e,f) Find the line currents and line voltages. (5) Repeat with each leg 9 Ω in series with 12 Ω of inductive reactance. (32) Find the total power for problem 4. (The book's figure labels the two angles $\theta_1,\theta_2$ while the question calls them $\theta_2,\theta_3$; with sequence ABC it is B that lags by 120° and C that leads by 120° either way.)</p>
+<ol class="steps">
+<li>(a) Sequence ABC means B lags A by 120° and C lags A by 240°, which is the same as leading by 120°: $\theta_2=-120^\circ$ and $\theta_3=+120^\circ$.</li>
+<li>(b) With the neutral wire each load sees its own source: $V_{an}=120\angle0^\circ$, $V_{bn}=120\angle-120^\circ$, $V_{cn}=120\angle120^\circ$ V.</li>
+<li>(c) For a resistor the current is in phase with its voltage: $I_{an}=\dfrac{120\angle0^\circ}{20}=6\angle0^\circ$, $I_{bn}=6\angle-120^\circ$, $I_{cn}=6\angle120^\circ$ A.</li>
+<li>(d) $6\left[1+(-\tfrac12-j0.866)+(-\tfrac12+j0.866)\right]=0$. Drawn tip to tail the three arrows form a closed equilateral triangle, so the neutral current is $I_N=0$.</li>
+<li>(e,f) Line current = phase current = <b>6 A</b>, and the line voltage is $\sqrt3\times120=\mathbf{207.8\ V}$.</li>
+<li>(32) Resistive load, so $P=3\times120\times6=\mathbf{2160\ W}$, $Q=0$, $S=2160$ VA and $F_p=1$.</li>
+<li>(5) $Z=9+j12=15\angle53.13^\circ\ \Omega$, so each current is $\dfrac{120}{15}=8$ A, lagging its voltage by 53.13°: $I_{an}=8\angle-53.13^\circ$, $I_{bn}=8\angle-173.13^\circ$, $I_{cn}=8\angle66.87^\circ$ A. They still sum to zero, and the line voltage is again 207.8 V. For this load $P=3\times8^2\times9=1728$ W, $Q=3\times8^2\times12=2304$ var, $S=2880$ VA, $F_p=0.6$ lagging.</li>
+</ol>
+<div class="answer">$\theta_2=-120^\circ$, $\theta_3=+120^\circ$ · currents $6\angle0^\circ$, $6\angle-120^\circ$, $6\angle120^\circ$ A · $I_N=0$ · lines 6 A, 207.8 V · $P=2160$ W · (5): 8 A at −53.13°.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 11, 12, 13 and 34</b><span>balanced Δ load on a Y generator, line voltage 208 V</span></div><div class="eb">
+<p><b>Problem.</b> A balanced Δ load is fed from a three-wire Y generator with a line voltage of 208 V. Find the generator phase voltage, the load phase voltage, the load phase current and the line current for each leg being (11) 20 Ω, (12) 6.8 Ω in series with 14 Ω of inductive reactance, (13) 18 Ω in parallel with 18 Ω of capacitive reactance. (34) Find the total power quantities for case (13).</p>
+<ol class="steps">
+<li>The generator is a Y, so its phase voltage is $\dfrac{208}{\sqrt3}=\mathbf{120.1\ V}$. The Δ load is connected line to line, so each load leg sees the full line voltage, <b>208 V</b>. For a Δ the line current is $\sqrt3$ times the phase current.</li>
+<li>(11) $I_\phi=\dfrac{208}{20}=\mathbf{10.4\ A}$ and $I_L=\sqrt3\times10.4=\mathbf{18.01\ A}$.</li>
+<li>(12) $|Z|=\sqrt{6.8^2+14^2}=15.56\ \Omega$, so $I_\phi=\dfrac{208}{15.56}=\mathbf{13.36\ A}$ and $I_L=\mathbf{23.15\ A}$.</li>
+<li>(13) $Z=\dfrac{18(-j18)}{18-j18}=9-j9=12.73\angle-45^\circ\ \Omega$, so $I_\phi=\dfrac{208}{12.73}=\mathbf{16.34\ A}$ and $I_L=\mathbf{28.31\ A}$.</li>
+<li>(34) $P=3I_\phi^2R=3\times16.34^2\times9=\mathbf{7211\ W}$, $Q=-\mathbf{7211\ var}$ (capacitive), $S=\mathbf{10\,197\ VA}$ and $F_p=\cos45^\circ=\mathbf{0.707}$ leading.</li>
+</ol>
+<div class="answer">120.1 V, 208 V · (11) 10.4 A, 18.01 A · (12) 13.36 A, 23.15 A · (13) 16.34 A, 28.31 A · (34) 7211 W, −7211 var, 10 197 VA, 0.707 leading.</div>
+</div></div>
+
+{{fig:bk_l8_p14|Book problem 14: a Y source feeding a Δ load of three 22 Ω resistors. The line current I_Aa is the difference of two phase currents, which makes it √3 times bigger and 30° behind}}
+
+<div class="example"><div class="eh"><b>Book problems 14, 15 and 35 ★ Final 2022</b><span>Y-Δ system, phase sequence ABC: line current versus phase current</span></div><div class="eb">
+<p><b>Problem.</b> A Y generator with $E_{AB}=208\angle0^\circ$ V (sequence ABC) feeds a Δ load of three 22 Ω resistors. (a) Find $\theta_2$ and $\theta_3$. (b,c) Find the voltage across each load leg and show it sums to zero around the Δ. (d) Find the phase currents. (e) Find the line currents. (f) Find the generator phase voltage. (15) Repeat with each leg 100 Ω in series with 100 Ω of capacitive reactance. (35) Find the total power quantities for (15).</p>
+<ol class="steps">
+<li>(a) As before $\theta_2=-120^\circ$ and $\theta_3=+120^\circ$, so $E_{AB}=208\angle0^\circ$, $E_{BC}=208\angle-120^\circ$, $E_{CA}=208\angle120^\circ$ V.</li>
+<li>(b,c) The Δ load connects line to line, so the leg voltages are the line voltages: $V_{ab}=208\angle0^\circ$, $V_{bc}=208\angle-120^\circ$, $V_{ca}=208\angle120^\circ$ V. Their sum is $208\left[1+(-\tfrac12-j0.866)+(-\tfrac12+j0.866)\right]=0$: the three arrows close into a triangle.</li>
+<li>(d) $I_{ab}=\dfrac{208\angle0^\circ}{22}=9.455\angle0^\circ$, $I_{bc}=9.455\angle-120^\circ$, $I_{ca}=9.455\angle120^\circ$ A.</li>
+<li>(e) Apply KCL at corner $a$: $I_{Aa}=I_{ab}-I_{ca}=9.455\angle0^\circ-9.455\angle120^\circ=\mathbf{16.38\angle-30^\circ\ A}$. So every line current is $\sqrt3\times9.455=\mathbf{16.38\ A}$, and it lags the phase current by 30° (see the figure: the difference of two 120°-apart phasors).</li>
+<li>(f) The generator is a Y, so its phase voltage is $\dfrac{208}{\sqrt3}=\mathbf{120.1\ V}$.</li>
+<li>(15) $Z=100-j100=141.4\angle-45^\circ\ \Omega$. Each phase current is $\dfrac{208}{141.4}=\mathbf{1.471\ A}$, now <i>leading</i> its voltage by 45°: $I_{ab}=1.471\angle45^\circ$, $I_{bc}=1.471\angle-75^\circ$, $I_{ca}=1.471\angle165^\circ$ A. The line currents are $\sqrt3\times1.471=\mathbf{2.547\ A}$.</li>
+<li>(35) $P=3I_\phi^2R=3\times1.471^2\times100=\mathbf{649\ W}$, $Q=\mathbf{-649\ var}$, $S=\mathbf{918\ VA}$ and $F_p=0.707$ leading.</li>
+</ol>
+<div class="answer">(14) −120°, +120° · 9.455 A per leg · line current 16.38 A at −30° · generator phase 120.1 V · (15) 1.471 A, 2.547 A · (35) 649 W, −649 var, 918 VA, 0.707 leading.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 19, 20, 21 and 37</b><span>balanced Y load on a Δ generator, line voltage 208 V</span></div><div class="eb">
+<p><b>Problem.</b> A balanced Y load is fed from a three-wire Δ generator with a line voltage of 208 V. Find the generator phase voltage, the load phase voltage, the phase current and the line current for each leg being (19) 30 Ω, (20) 12 Ω in series with 12 Ω of inductive reactance, (21) 15 Ω in parallel with 20 Ω of capacitive reactance. (37) Find the power quantities for (21).</p>
+<ol class="steps">
+<li>A Δ generator's phase voltage is the line voltage: <b>208 V</b>. A Y load, however, has each leg connected from a line to the neutral point, so its phase voltage is $\dfrac{208}{\sqrt3}=\mathbf{120.1\ V}$. In the Y load the phase current is the line current.</li>
+<li>(19) $I=\dfrac{120.1}{30}=\mathbf{4.00\ A}$.</li>
+<li>(20) $|Z|=\sqrt{12^2+12^2}=16.97\ \Omega$, so $I=\dfrac{120.1}{16.97}=\mathbf{7.08\ A}$.</li>
+<li>(21) $Z=\dfrac{15(-j20)}{15-j20}=9.6-j7.2=12\angle-36.87^\circ\ \Omega$, so $I=\dfrac{120.1}{12}=\mathbf{10.0\ A}$.</li>
+<li>(37) $P=3I^2R=3\times10.007^2\times9.6=\mathbf{2884\ W}$, $Q=-3I^2X=\mathbf{-2163\ var}$, $S=\mathbf{3605\ VA}$ and $F_p=\dfrac{9.6}{12}=\mathbf{0.8}$ leading.</li>
+</ol>
+<div class="answer">208 V, 120.1 V · (19) 4.00 A · (20) 7.08 A · (21) 10.0 A · (37) 2884 W, −2163 var, 3605 VA, 0.8 leading.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 22, 23, 24 and 38</b><span>Δ generator feeding a three-wire Y load: voltages and currents</span></div><div class="eb">
+<p><b>Problem.</b> A Δ generator (sequence ABC) with $E_{AB}=120\angle0^\circ$, $E_{BC}=120\angle-120^\circ$, $E_{CA}=120\angle120^\circ$ V feeds a Y load of three 24 Ω resistors. (22) Find all the unknown voltages and currents. (23) Repeat for each leg 10 Ω in series with 20 Ω of inductive reactance. (24) Repeat for each leg 20 Ω in parallel with 15 Ω of capacitive reactance. (38) Find the power quantities for (23).</p>
+<ol class="steps">
+<li>(22) The load phase voltage is $\dfrac{120}{\sqrt3}=69.28$ V, and each phase voltage lags its line voltage by 30°: $V_{an}=69.28\angle-30^\circ$, $V_{bn}=69.28\angle-150^\circ$, $V_{cn}=69.28\angle90^\circ$ V.</li>
+<li>With 24 Ω resistors the currents are in phase with those voltages: $I=\dfrac{69.28}{24}=\mathbf{2.887\ A}$ at $-30^\circ$, $-150^\circ$ and $90^\circ$, and these are also the line currents $I_{Aa},I_{Bb},I_{Cc}$.</li>
+<li>(23) $|Z|=\sqrt{10^2+20^2}=22.36\ \Omega$, so $I=\dfrac{69.28}{22.36}=\mathbf{3.10\ A}$ in each line (lagging its voltage by 63.43°).</li>
+<li>(24) $Z=\dfrac{20(-j15)}{20-j15}=7.2-j9.6=12\angle-53.13^\circ\ \Omega$, so $I=\dfrac{69.28}{12}=\mathbf{5.77\ A}$.</li>
+<li>(38) For (23): $P=3I^2R=3\times3.098^2\times10=\mathbf{288\ W}$, $Q=3I^2X_L=\mathbf{576\ var}$, $S=\mathbf{644\ VA}$ and $F_p=\dfrac{10}{22.36}=\mathbf{0.447}$ lagging.</li>
+</ol>
+<div class="answer">(22) 69.28 V per leg, 2.887 A · (23) 3.10 A · (24) 5.77 A · (38) 288 W, 576 var, 644 VA, 0.447 lagging.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 25, 26, 27 and 39</b><span>balanced Δ load on a Δ generator, line voltage 440 V</span></div><div class="eb">
+<p><b>Problem.</b> A balanced Δ load is fed from a Δ generator with a line voltage of 440 V. Find the generator and load phase voltages, the load phase current and the line current for each leg being (25) 220 Ω, (26) 12 Ω in series with 9 Ω of capacitive reactance, (27) 22 Ω in parallel with 22 Ω of inductive reactance. (39) Find the power quantities for (27).</p>
+<ol class="steps">
+<li>Δ to Δ: both the generator phase voltage and the load phase voltage equal the line voltage, <b>440 V</b>, and $I_L=\sqrt3I_\phi$.</li>
+<li>(25) $I_\phi=\dfrac{440}{220}=\mathbf{2\ A}$ and $I_L=\sqrt3\times2=\mathbf{3.46\ A}$.</li>
+<li>(26) $|Z|=\sqrt{12^2+9^2}=15\ \Omega$, so $I_\phi=\dfrac{440}{15}=\mathbf{29.33\ A}$ and $I_L=\mathbf{50.81\ A}$.</li>
+<li>(27) $Z=\dfrac{22(j22)}{22+j22}=11+j11=15.56\angle45^\circ\ \Omega$, so $I_\phi=\dfrac{440}{15.56}=\mathbf{28.28\ A}$ and $I_L=\mathbf{48.99\ A}$.</li>
+<li>(39) $P=3I_\phi^2R=3\times28.28^2\times11=\mathbf{26\,400\ W}$, $Q=\mathbf{26\,400\ var}$ (inductive), $S=\mathbf{37\,335\ VA}$ and $F_p=\cos45^\circ=\mathbf{0.707}$ lagging.</li>
+</ol>
+<div class="answer">440 V · (25) 2 A, 3.46 A · (26) 29.33 A, 50.81 A · (27) 28.28 A, 48.99 A · (39) 26.4 kW, 26.4 kvar, 37.3 kVA, 0.707 lagging.</div>
+</div></div>
+
+{{fig:bk_l8_p28|Book problem 28: in a Δ-Δ system the three branch voltages close into a triangle, and each line current is the difference of two phase currents}}
+
+<div class="example"><div class="eh"><b>Book problems 28, 29 and 40</b><span>Δ-Δ system with 20 Ω legs and a 100 V line voltage</span></div><div class="eb">
+<p><b>Problem.</b> In a Δ-Δ system (sequence ABC, $E_{AB}=100\angle0^\circ$ V) each load leg is 20 Ω. Find the angles $\theta_2,\theta_3$, the voltage across and current through each leg, and the line currents. (29) Repeat with each leg 12 Ω in series with 16 Ω of inductive reactance. (40) Find the total power quantities for (29).</p>
+<ol class="steps">
+<li>$\theta_2=-120^\circ$ and $\theta_3=+120^\circ$. The leg voltages are the line voltages: $V_{ab}=100\angle0^\circ$, $V_{bc}=100\angle-120^\circ$, $V_{ca}=100\angle120^\circ$ V; tip to tail they form an equilateral triangle that closes, so their sum is zero.</li>
+<li>Each leg current is $\dfrac{100}{20}=5$ A in phase with its voltage: $I_{ab}=5\angle0^\circ$, $I_{bc}=5\angle-120^\circ$, $I_{ca}=5\angle120^\circ$ A.</li>
+<li>The line currents are $I_{Aa}=I_{ab}-I_{ca}=5\angle0^\circ-5\angle120^\circ=\mathbf{8.66\angle-30^\circ\ A}$, and by symmetry $8.66\angle-150^\circ$ and $8.66\angle90^\circ$ A: magnitude $\sqrt3\times5=\mathbf{8.66\ A}$.</li>
+<li>(29) $Z=12+j16=20\angle53.13^\circ\ \Omega$ has the same magnitude, so the leg currents are again 5 A and the line currents again 8.66 A, but now each leg current lags its voltage by 53.13°: $I_{ab}=5\angle-53.13^\circ$, $I_{bc}=5\angle-173.13^\circ$, $I_{ca}=5\angle66.87^\circ$ A.</li>
+<li>(40) $P=3I_\phi^2R=3\times25\times12=\mathbf{900\ W}$, $Q=3\times25\times16=\mathbf{1200\ var}$, $S=\mathbf{1500\ VA}$ and $F_p=\dfrac{12}{20}=\mathbf{0.6}$ lagging. (Check: $\sqrt3\times100\times8.66\times0.6=900$ W ✓.)</li>
+</ol>
+<div class="answer">$\theta_2=-120^\circ$, $\theta_3=120^\circ$ · legs 5 A · lines 8.66 A at −30° · (40) 900 W, 1200 var, 1500 VA, 0.6 lagging.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 41 and 42</b><span>finding the impedance of a balanced load from its power</span></div><div class="eb">
+<p><b>Problem.</b> (41) A balanced Δ load on a 200 V line consumes 4800 W at a power factor of 0.8 lagging. Find the impedance of each phase. (42) A balanced Y load on a 208 V line consumes 1600 W at a power factor of 0.8 leading. Find the impedance of each phase.</p>
+<ol class="steps">
+<li>Total power is $P=\sqrt3V_LI_L\cos\theta$, so $I_L=\dfrac{P}{\sqrt3V_LF_p}$. Then convert to phase quantities for the connection, and the angle of $Z$ is $\pm\arccos F_p=\pm36.87^\circ$ (plus for lagging, minus for leading).</li>
+<li>(41) $I_L=\dfrac{4800}{\sqrt3\times200\times0.8}=17.32$ A. In a Δ the phase current is $\dfrac{17.32}{\sqrt3}=10$ A and the phase voltage is the full 200 V, so $|Z|=\dfrac{200}{10}=20\ \Omega$ and $Z=20\angle36.87^\circ=\mathbf{16+j12\ \Omega}$.</li>
+<li>(42) $I_L=\dfrac{1600}{\sqrt3\times208\times0.8}=5.551$ A, which is also the phase current of the Y. The phase voltage is $\dfrac{208}{\sqrt3}=120.1$ V, so $|Z|=\dfrac{120.1}{5.551}=21.63\ \Omega$ and $Z=21.63\angle-36.87^\circ=\mathbf{17.31-j12.98\ \Omega}$ (a resistor in series with a capacitor).</li>
+</ol>
+<div class="answer">(41) $Z=16+j12\ \Omega$ per phase · (42) $Z=17.31-j12.98\ \Omega$ per phase.</div>
+</div></div>
+
+{{fig:bk_l8_p44|Book problem 44: one phase of the balanced Y-Y system, with the numbers it produces}}
+
+<div class="example"><div class="eh"><b>Book problem 44</b><span>Y-Y system with line impedance: power, efficiency and the load impedance</span></div><div class="eb">
+<p><b>Problem.</b> A balanced Y-Y system has $Z_{line}=4+j20\ \Omega$ in each line. The generator line voltage is 16 000 V, and the load takes 1200 kW with a line current of 80 A. Find (a) the generator phase voltage, (b) the line current, (c) the total power the source delivers, (d) the power-factor angle seen by the source, (e) $I_{Aa}$ if $E_{AN}$ is the reference, (f) the load phase voltage $V_{an}$, (g) the load impedance, (h) the difference between the load power factor and the whole-system power factor, (i) the efficiency.</p>
+<ol class="steps">
+<li>Because everything is balanced, analyse one phase. (a) $E_{AN}=\dfrac{16000}{\sqrt3}=\mathbf{9238\ V}$. (b) The line current is the given <b>80 A</b>.</li>
+<li>(c) The line wires burn $3I^2R_{line}=3\times80^2\times4=76\,800$ W, so the source supplies $1200+76.8=\mathbf{1276.8\ kW}$.</li>
+<li>(d) The source's power factor is $\dfrac{P}{\sqrt3V_LI_L}=\dfrac{1\,276\,800}{\sqrt3\times16000\times80}=0.576$, so $\theta=\arccos0.576=\mathbf{54.84^\circ}$ (lagging).</li>
+<li>(e) $I_{Aa}=\mathbf{80\angle-54.84^\circ\ A}$ (the current lags the source voltage by that angle).</li>
+<li>(f) Subtract the line drop from the source voltage: $V_{an}=E_{AN}-I_{Aa}(4+j20)=9238-80\angle-54.84^\circ\times20.40\angle78.69^\circ=\mathbf{7773\angle-4.87^\circ\ V}$.</li>
+<li>(g) $Z_{load}=\dfrac{V_{an}}{I_{Aa}}=\dfrac{7773\angle-4.87^\circ}{80\angle-54.84^\circ}=97.17\angle49.97^\circ=\mathbf{62.5+j74.4\ \Omega}$. (Check: $3\times80^2\times62.5=1200$ kW ✓.)</li>
+<li>(h) The load alone has $F_p=\cos49.97^\circ=0.643$ and the whole system $0.576$: a difference of <b>0.067</b>. The inductive lines make the source see a worse power factor than the load has.</li>
+<li>(i) Efficiency $=\dfrac{1200}{1276.8}=\mathbf{94.0\ \%}$.</li>
+</ol>
+<div class="answer">(a) 9238 V · (b) 80 A · (c) 1276.8 kW · (d) 54.84° · (e) $80\angle-54.84^\circ$ A · (f) $7773\angle-4.87^\circ$ V · (g) $62.5+j74.4\ \Omega$ · (h) 0.067 · (i) 94.0 %.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 45</b><span>Y-Y system: what the source must supply to give the load its voltage</span></div><div class="eb">
+<p><b>Problem.</b> A balanced Y-Y system has a line impedance of $1+j10\ \Omega$ per line. The load receives 2400 kW in total at a power factor of 0.6 lagging, and its line-to-line voltage is 12.4 kV. Find (a) the load phase voltage, (b) the phase and line currents, (c) the source phase voltage, (d) the source line-to-line voltage.</p>
+<ol class="steps">
+<li>(a) $V_{an}=\dfrac{12\,400}{\sqrt3}=\mathbf{7159\ V}$.</li>
+<li>(b) $I_L=\dfrac{P}{\sqrt3V_LF_p}=\dfrac{2\,400\,000}{\sqrt3\times12400\times0.6}=\mathbf{186.2\ A}$. In a Y, the phase and line currents are equal. Taking $V_{an}$ as the reference, the current lags it by $\arccos0.6=53.13^\circ$: $I=186.2\angle-53.13^\circ$ A.</li>
+<li>(c) The source must supply the load voltage plus the drop in the line: $E_{AN}=V_{an}+I(1+j10)=7159+186.2\angle-53.13^\circ\times10.05\angle84.29^\circ=7159+1872\angle31.16^\circ=\mathbf{8814\angle6.3^\circ\ V}$, so the source phase voltage is 8814 V.</li>
+<li>(d) $E_L=\sqrt3\times8814=\mathbf{15\,267\ V}$, about 15.3 kV. The generator must be 23 % higher than the load voltage to overcome the line drop, and the line itself wastes $3\times186.2^2\times1=104$ kW.</li>
+</ol>
+<div class="answer">(a) 7159 V · (b) 186.2 A · (c) 8814 V · (d) 15.27 kV.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 48(b)</b><span>two-wattmeter method: the total is the sum of the two readings</span></div><div class="eb">
+<p><b>Problem.</b> Two wattmeters measure a three-wire load. One reads 200 W and the other 85 W, and the total power factor is about 0.8 leading. What is the total power?</p>
+<ol class="steps">
+<li>For a balanced three-wire load, the two-wattmeter method gives the total power as the plain sum of the two readings: $P_T=P_1+P_2=200+85=\mathbf{285\ W}$.</li>
+<li>The power factor can be recovered from the same two readings: $\tan\theta=\sqrt3\,\dfrac{P_1-P_2}{P_1+P_2}=\sqrt3\times\dfrac{115}{285}=0.699$, so $\theta=34.9^\circ$ and $F_p=\cos\theta=0.82$. That matches the "about 0.8" in the question (the book rounds). The meter with the larger reading is on the phase whose current is more nearly in phase with its line voltage.</li>
+<li>(Part (c) of the same problem is not included here: its printed wording does not say which of the two meters reads 100 W, so two different answers are possible.)</li>
+</ol>
+<div class="answer">$P_T=285$ W, with $F_p\approx0.82$.</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">8</span>Recap and quiz</h2>
+<h2><span class="n">9</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Topic</th><th>Key result</th></tr>
 <tr><td>Phase voltages</td><td>Equal size, 120° apart: $0^\circ$, $-120^\circ$, $+120^\circ$ for ABC; their sum is zero</td></tr>

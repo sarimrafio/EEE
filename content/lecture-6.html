@@ -276,8 +276,82 @@ $$Q=\frac{\omega_0L}{R}=\frac1{\omega_0CR}=\frac1R\sqrt{\frac LC},\qquad V_L=V_C
 
 </section>
 
+<section class="sec" id="s-book">
+<h2><span class="n">5</span>Practice from the textbook</h2>
+<p>The series-RLC transient problems are from Schaum's <i>Electric Circuits</i>, Chapter 8 (numbers "Schaum 8.x"). The resonance problems are from Sadiku's <i>Fundamentals of Electric Circuits</i>, Chapter 14 (numbers "Sadiku 14.x"), which sits in the Lecture 7 book file. Every one is re-worded and solved here with the book number so you can find the original. All numbers were checked by computer.</p>
+
+{{fig:bk_l6_rlc|Series RLC step responses: the overdamped and critically damped current of problems 23 and 24 (left), and the ringing resistor voltage of problem 26 (right)}}
+
+<div class="example"><div class="eh"><b>Schaum 8.23 and 8.24</b><span>series RLC step: overdamped, then critical</span></div><div class="eb">
+<p><b>Problem.</b> A series RLC circuit has $R=200\ \Omega$, $L=0.1$ H and $C=100\ \mu$F. A 200 V source is switched on at $t=0$ with the capacitor uncharged. (23) Find the current. (24) What value of $C$ in place of 100 µF makes the circuit critically damped?</p>
+<ol class="steps">
+<li>Damping coefficient and natural frequency: $\alpha=\dfrac{R}{2L}=\dfrac{200}{0.2}=1000\ \mathrm{s^{-1}}$ and $\omega_0=\dfrac1{\sqrt{LC}}=\dfrac1{\sqrt{0.1\times100\times10^{-6}}}=316.2$ rad/s. Since $\alpha>\omega_0$ the response is <b>overdamped</b>: two real decaying exponentials.</li>
+<li>The roots are $s=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}=-1000\pm948.7$, so $s_1=-51.3$ and $s_2=-1948.7\ \mathrm{s^{-1}}$.</li>
+<li>Starting conditions: the inductor forces $i(0)=0$, and with the capacitor uncharged the whole 200 V sits across $L$, so $\dfrac{di}{dt}(0)=\dfrac{200}{0.1}=2000$ A/s. Write $i=A(e^{s_1t}-e^{s_2t})$, which is zero at $t=0$; its slope at 0 is $A(s_1-s_2)=1897.4A=2000$, so $A=1.054$ A.</li>
+<li>Result: $i(t)=\mathbf{1.054\,(e^{-51.3t}-e^{-1948.7t})}$ A. (The book rounds the exponents to $-52$ and $-1948$.) The current peaks at $t=\dfrac{\ln(|s_2|/|s_1|)}{|s_2|-|s_1|}=1.92$ ms at 0.930 A and then dies away slowly, with the slow time constant $1/51.3=19.5$ ms.</li>
+<li>(24) Critical damping means $\alpha=\omega_0$, i.e. $\dfrac{R^2}{4L^2}=\dfrac1{LC}$, so $C=\dfrac{4L}{R^2}=\dfrac{0.4}{40000}=\mathbf{10\ \mu F}$. The current is then $i=\dfrac{V}{L}\,t\,e^{-\alpha t}=2000\,t\,e^{-1000t}$ A, which peaks at $t=1/\alpha=1$ ms with $2000\times10^{-3}e^{-1}=0.736$ A. That is the quickest return to zero with no overshoot.</li>
+</ol>
+<div class="answer">(23) $i=1.054(e^{-51.3t}-e^{-1948.7t})$ A · (24) $C=10\ \mu$F.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Schaum 8.26</b><span>series RLC step: underdamped, so it rings</span></div><div class="eb">
+<p><b>Problem.</b> A 10 V step is applied at $t=0$ to a series RLC circuit with $R=5\ \Omega$, $L=0.1$ H and $C=500\ \mu$F. Find the transient voltage across the resistor.</p>
+<ol class="steps">
+<li>$\alpha=\dfrac{5}{0.2}=25\ \mathrm{s^{-1}}$ and $\omega_0=\dfrac{1}{\sqrt{0.1\times500\times10^{-6}}}=141.4$ rad/s. Now $\alpha&lt;\omega_0$, so the circuit is <b>underdamped</b> with damped frequency $\omega_d=\sqrt{\omega_0^2-\alpha^2}=\sqrt{20000-625}=139.2$ rad/s.</li>
+<li>With zero initial current and charge, the solution has the form $i=Be^{-\alpha t}\sin\omega_dt$. Its starting slope is $B\omega_d=\dfrac{V}{L}=100$ A/s, so $B=\dfrac{100}{139.19}=0.7184$ A.</li>
+<li>The resistor voltage is $v_R=Ri=\mathbf{3.59\,e^{-25t}\sin(139.2\,t)}$ V (the book writes 3.60 and 139 after rounding).</li>
+<li>What the curve looks like: one ring every $2\pi/\omega_d=45.1$ ms, shrinking by the factor $e^{-25t}$ (down to 37% after 40 ms). The first peak comes at $t=\dfrac{\arctan(\omega_d/\alpha)}{\omega_d}=10.0$ ms, where $v_R=2.75$ V.</li>
+</ol>
+<div class="answer">$v_R=3.59\,e^{-25t}\sin(139.2t)$ V; damped frequency 139.2 rad/s, damping ratio $\alpha/\omega_0=0.177$.</div>
+</div></div>
+
+{{fig:bk_l6_z25|The same R = 2 kΩ, L = 40 mH and C = 1 µF connected in series and in parallel: very different resonance behaviour}}
+
+<div class="example"><div class="eh"><b>Sadiku 14.25 and 14.37</b><span>impedance near resonance, series then parallel</span></div><div class="eb">
+<p><b>Problem.</b> $R=2\ \mathrm{k\Omega}$, $L=40$ mH and $C=1\ \mu$F. Find the impedance at resonance and at ¼, ½, 2 and 4 times the resonant frequency when the three are in <b>series</b> (14.25), and again when they are in <b>parallel</b> (14.37).</p>
+<ol class="steps">
+<li>Resonant frequency: $\omega_0=\dfrac1{\sqrt{LC}}=\dfrac1{\sqrt{0.04\times10^{-6}}}=5000$ rad/s, i.e. $f_0=795.8$ Hz. Put $n=f/f_0$; the reactances at $\omega_0$ are $\omega_0L=200\ \Omega$ and $1/\omega_0C=200\ \Omega$.</li>
+<li><b>Series.</b> $Z=R+j\,200\,(n-1/n)$. At resonance $Z=R=2000\ \Omega$. For $n=\tfrac14$: $X=200(0.25-4)=-750\ \Omega$, so $Z=2000-j750=2136\angle-20.6^\circ\ \Omega$. For $n=\tfrac12$: $X=-300$, so $Z=2022\angle-8.5^\circ$. For $n=2$: $X=+300$, $Z=2022\angle8.5^\circ$. For $n=4$: $Z=2136\angle20.6^\circ\ \Omega$.</li>
+<li><b>Parallel.</b> $Y=\dfrac1R+j\,5\,\mathrm{mS}\,(n-1/n)$, with $\dfrac1R=0.5$ mS. At resonance $Y=0.5$ mS, so $Z=2000\ \Omega$ (the maximum). For $n=\tfrac14$: $Y=0.5-j18.75$ mS, so $Z=\dfrac1Y=53.3\angle88.5^\circ\ \Omega$. For $n=\tfrac12$: $Y=0.5-j7.5$ mS, $Z=133.0\angle86.2^\circ$. For $n=2$: $Z=133.0\angle-86.2^\circ$. For $n=4$: $Z=53.3\angle-88.5^\circ\ \Omega$.</li>
+<li>Why the two look so different: the quality factor is $Q_s=\dfrac{\omega_0L}{R}=0.1$ in series but $Q_p=\dfrac{R}{\omega_0L}=10$ in parallel. A circuit needs $Q$ well above 1 to show a sharp resonance, so the series version is nearly flat while the parallel one has a tall narrow peak.</li>
+</ol>
+<div class="answer">Series: 2136, 2022, 2000, 2022, 2136 Ω · Parallel: 53.3, 133.0, 2000, 133.0, 53.3 Ω (at ¼, ½, 1, 2, 4 × $f_0$).</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Sadiku 14.30</b><span>tuning a coil to resonance at 15 kHz</span></div><div class="eb">
+<p><b>Problem.</b> A coil of 10 mH and 20 Ω resistance is in series with a capacitor and a 120 V (rms) generator. Find (a) the capacitance giving resonance at 15 kHz, (b) the current at resonance, (c) the circuit's $Q$.</p>
+<ol class="steps">
+<li>(a) $\omega_0=2\pi\times15000=94\,248$ rad/s, and resonance needs $\omega_0^2LC=1$, so $C=\dfrac1{\omega_0^2L}=\dfrac1{(94248)^2\times0.01}=\mathbf{11.26\ nF}$.</li>
+<li>(b) At resonance the reactances cancel and only the coil resistance limits the current: $I=\dfrac{V}{R}=\dfrac{120}{20}=\mathbf{6\ A}$ (rms).</li>
+<li>(c) $Q=\dfrac{\omega_0L}{R}=\dfrac{94248\times0.01}{20}=\mathbf{47.1}$. So the voltage across the capacitor (and across the coil's inductance) at resonance is $QV=47.1\times120\approx5655$ V, far above the 120 V supply.</li>
+</ol>
+<div class="answer">$C=11.26$ nF · $I=6$ A · $Q=47.1$.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Sadiku 14.34 and 14.35</b><span>parallel RLC: Q, resonant frequency, bandwidth</span></div><div class="eb">
+<p><b>Problem.</b> (34) A parallel RLC circuit has $R=100\ \mathrm{k\Omega}$, $L=100$ mH and $C=10\ \mu$F. Find $Q$, $\omega_0$ and the bandwidth, and say what changes if $R$ is raised to 200 kΩ. (35) A parallel circuit has $R=10\ \mathrm{k\Omega}$, $L=100$ mH and resonates at 200 krad/s. Find $C$, $Q$ and the bandwidth.</p>
+<ol class="steps">
+<li>(34) $\omega_0=\dfrac1{\sqrt{LC}}=\dfrac1{\sqrt{0.1\times10\times10^{-6}}}=1000$ rad/s. For a parallel circuit $Q=\dfrac{R}{\omega_0L}=\dfrac{100\,000}{100}=\mathbf{1000}$ and $B=\dfrac{\omega_0}{Q}=\mathbf{1\ rad/s}$.</li>
+<li>Doubling $R$ to 200 kΩ leaves $\omega_0$ alone (it depends only on $L$ and $C$) but doubles $Q$ to 2000 and halves the bandwidth to 0.5 rad/s. In a parallel circuit a <i>bigger</i> resistor means less damping and a sharper peak.</li>
+<li>(35) $C=\dfrac1{\omega_0^2L}=\dfrac1{(2\times10^5)^2\times0.1}=\mathbf{250\ pF}$. Then $Q=\dfrac{R}{\omega_0L}=\dfrac{10\,000}{20\,000}=\mathbf{0.5}$ and $B=\dfrac{\omega_0}{Q}=\mathbf{400\ krad/s}$ (check: $B=\dfrac1{RC}=\dfrac1{10^4\times250\times10^{-12}}=4\times10^5$ ✓). A $Q$ as low as 0.5 means no real resonance: the "bandwidth" is wider than the centre frequency itself.</li>
+</ol>
+<div class="answer">(34) $Q=1000$, $\omega_0=1000$ rad/s, $B=1$ rad/s; with 200 kΩ: $Q=2000$, $B=0.5$ rad/s · (35) $C=250$ pF, $Q=0.5$, $B=400$ krad/s.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Sadiku 14.36 and 14.40</b><span>working back from the response to R, L and C</span></div><div class="eb">
+<p><b>Problem.</b> (36) A parallel RLC circuit has a midband admittance of 25 mS, $Q=120$ and $\omega_0=200$ krad/s. Find $R$, $L$, $C$, the bandwidth and the half-power frequencies. (40) A parallel resonant circuit has $R=2\ \mathrm{k\Omega}$ and half-power frequencies 86 kHz and 90 kHz. Find $C$, $L$, the resonant frequency, the bandwidth and $Q$.</p>
+<ol class="steps">
+<li>(36) At resonance the admittance is just $1/R$, so $R=\dfrac1{0.025}=\mathbf{40\ \Omega}$. From $Q=\omega_0RC$: $C=\dfrac{Q}{\omega_0R}=\dfrac{120}{2\times10^5\times40}=\mathbf{15\ \mu F}$, and $L=\dfrac1{\omega_0^2C}=\dfrac1{(2\times10^5)^2\times15\times10^{-6}}=\mathbf{1.667\ \mu H}$.</li>
+<li>Bandwidth $B=\dfrac{\omega_0}{Q}=\dfrac{200\,000}{120}=\mathbf{1667\ rad/s}$. With $Q$ this large the half-power frequencies sit almost symmetrically at $\omega_0\pm B/2$: exactly 199 168 and 200 835 rad/s (about 199.17 and 200.83 krad/s).</li>
+<li>(40) The bandwidth is the gap between the half-power frequencies: $B=90-86=\mathbf{4\ kHz}=25\,133$ rad/s. For a parallel circuit $B=\dfrac1{RC}$, so $C=\dfrac1{BR}=\dfrac1{25133\times2000}=\mathbf{19.89\ nF}$.</li>
+<li>The resonant frequency is the geometric mean of the two half-power frequencies: $f_0=\sqrt{86\times90}=\mathbf{87.98\ kHz}$. Then $L=\dfrac1{\omega_0^2C}=\dfrac1{(2\pi\times87\,977)^2\times19.89\times10^{-9}}=\mathbf{0.1645\ mH}$ and $Q=\dfrac{f_0}{B}=\dfrac{87.98}{4}=\mathbf{22.0}$.</li>
+</ol>
+<div class="answer">(36) $R=40\ \Omega$, $C=15\ \mu$F, $L=1.667\ \mu$H, $B=1667$ rad/s · (40) $C=19.9$ nF, $L=0.1645$ mH, $f_0=87.98$ kHz, $B=4$ kHz, $Q=22$.</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">5</span>Recap and quiz</h2>
+<h2><span class="n">6</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Topic</th><th>Key result</th></tr>
 <tr><td>First order</td><td>$x=x_f+(x_i-x_f)e^{-t/\tau}$; $\tau=RC$ or $L/R$; 63.2 % at 1τ, 99.3 % at 5τ</td></tr>

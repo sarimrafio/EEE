@@ -450,8 +450,108 @@ $$\eta=\frac{xS\cos\varphi}{xS\cos\varphi+P_c+x^2P_{cu}}\qquad
 
 </section>
 
+<section class="sec" id="s-book">
+<h2><span class="n">9</span>Practice from the textbook</h2>
+<p>From the end-of-chapter problems of Boylestad, Chapter 23 (transformers). Each is re-worded and solved here, with its book number. Take $a=N_p/N_s$ throughout, so that $V_p=aV_s$, $I_p=I_s/a$ and $Z_p=a^2Z_L$. Every number was checked by computer.</p>
+
+<div class="example"><div class="eh"><b>Book problem 1</b><span>coupled coils: mutual inductance and induced voltage</span></div><div class="eb">
+<p><b>Problem.</b> An air-core transformer has $L_p=50$ mH, $N_p=20$, $N_s=80$ and coupling coefficient $k=0.8$. (a) If $M=40$ mH, what is $L_s$? (b) Find $e_p$ and $e_s$ when the flux linking the primary changes at 0.08 Wb/s. (c) Find $e_p$ and $e_s$ when $i_p$ changes at 0.3 A/s.</p>
+<ol class="steps">
+<li>(a) The coupling relation is $M=k\sqrt{L_pL_s}$, so $L_s=\dfrac{(M/k)^2}{L_p}=\dfrac{(0.04/0.8)^2}{0.05}=\dfrac{0.0025}{0.05}=\mathbf{50\ mH}$.</li>
+<li>(b) The primary sees all its own flux: $e_p=N_p\dfrac{d\phi_p}{dt}=20\times0.08=\mathbf{1.6\ V}$. Only a fraction $k$ of the flux links the secondary: $e_s=N_s\,k\,\dfrac{d\phi_p}{dt}=80\times0.8\times0.08=\mathbf{5.12\ V}$.</li>
+<li>(c) A changing primary current induces $e_p=L_p\dfrac{di_p}{dt}=0.05\times0.3=\mathbf{15\ mV}$ and, through the mutual inductance, $e_s=M\dfrac{di_p}{dt}=0.04\times0.3=\mathbf{12\ mV}$.</li>
+</ol>
+<div class="answer">$L_s=50$ mH; (b) 1.6 V and 5.12 V; (c) 15 mV and 12 mV.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 4–7</b><span>voltage ratio and the transformer EMF equation</span></div><div class="eb">
+<p><b>Problem.</b> (4) An iron-core transformer ($k=1$) has $N_p=20$, $N_s=120$, $E_p=40$ V at $f=60$ Hz. Find $E_s$ and the maximum flux $\Phi_m$. (5) Repeat for $N_p=240$, $N_s=30$. (6) The secondary voltage is 240 V with $N_p=60$, $N_s=720$: what is the applied voltage? (7) If $\Phi_m$ of problem 4 is 3.75 mWb, find the frequency.</p>
+<ol class="steps">
+<li>For an ideal iron-core transformer $\dfrac{E_s}{E_p}=\dfrac{N_s}{N_p}$, and the induced EMF is $E_p=4.44\,f\,N_p\,\Phi_m$.</li>
+<li>(4) $E_s=40\times\dfrac{120}{20}=\mathbf{240\ V}$ and $\Phi_m=\dfrac{E_p}{4.44fN_p}=\dfrac{40}{4.44\times60\times20}=\mathbf{7.508\ mWb}$.</li>
+<li>(5) $E_s=40\times\dfrac{30}{240}=\mathbf{5\ V}$ (a step-down transformer) and $\Phi_m=\dfrac{40}{4.44\times60\times240}=\mathbf{0.6256\ mWb}$.</li>
+<li>(6) $E_p=E_s\dfrac{N_p}{N_s}=240\times\dfrac{60}{720}=\mathbf{20\ V}$.</li>
+<li>(7) $f=\dfrac{E_p}{4.44N_p\Phi_m}=\dfrac{40}{4.44\times20\times3.75\times10^{-3}}=\mathbf{120.1\ Hz}$. A flux smaller than 7.5 mWb needs a <i>higher</i> frequency to give the same voltage.</li>
+</ol>
+<div class="answer">(4) 240 V, 7.508 mWb · (5) 5 V, 0.626 mWb · (6) 20 V · (7) 120.1 Hz.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 8–12</b><span>reflected impedance and the turns ratio</span></div><div class="eb">
+<p><b>Problem.</b> (8) $a=1/4$, $I_p=3$ A, $Z_L=3\ \Omega$: find $I_L$, $V_L$ and the input resistance. (9) $a=3$, $I_p=5$ A, $V_g=140$ V: find the input impedance. (10) The input impedance is $5\ \Omega$, $V_L=500$ V and $a=1/5$: find $V_g$ and $I_p$. (11) $V_L=220$ V, $Z_L=20\ \Omega$, $I_p=0.04$ A and $N_s=60$: find $N_p$. (12) $N_p=600$, $N_s=1200$, $V_g=120$ V, $Z_L=10+j10\ \Omega$: find $I_p$, $V_L$, $I_L$.</p>
+<ol class="steps">
+<li>(8) $I_L=aI_p=\tfrac14\times3=\mathbf{0.75\ A}$, so $V_L=I_LZ_L=\mathbf{2.25\ V}$. The input resistance is the load seen through the transformer, $a^2Z_L=\tfrac1{16}\times3=\mathbf{0.1875\ \Omega}$ (check: $V_p=aV_L=0.5625$ V and $0.5625/3=0.1875$ ✓).</li>
+<li>(9) The input impedance needs no transformer theory at all: $Z_{in}=V_g/I_p=140/5=\mathbf{28\ \Omega}$ (it equals $a^2Z_L$, so here $Z_L=28/9=3.11\ \Omega$).</li>
+<li>(10) $V_g=aV_L=\tfrac15\times500=\mathbf{100\ V}$ and $I_p=\dfrac{100}{5}=\mathbf{20\ A}$.</li>
+<li>(11) $I_L=\dfrac{220}{20}=11$ A. Currents go inversely with turns: $\dfrac{I_p}{I_L}=\dfrac{N_s}{N_p}\Rightarrow N_p=N_s\dfrac{I_L}{I_p}=60\times\dfrac{11}{0.04}=\mathbf{16\,500}$ turns.</li>
+<li>(12) $a=600/1200=0.5$. The reflected load is $a^2Z_L=0.25(10+j10)=2.5+j2.5\ \Omega$, magnitude 3.536 Ω, so $I_p=\dfrac{120}{3.536}=\mathbf{33.94\ A}$. The load voltage is $V_L=V_g/a=\mathbf{240\ V}$ and $I_L=\dfrac{240}{|10+j10|}=\dfrac{240}{14.14}=\mathbf{16.97\ A}$.</li>
+</ol>
+<div class="answer">(8) 0.75 A, 2.25 V, 0.1875 Ω · (9) 28 Ω · (10) 100 V, 20 A · (11) 16 500 turns · (12) 33.94 A, 240 V, 16.97 A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 13</b><span>impedance matching to a speaker</span></div><div class="eb">
+<p><b>Problem.</b> A $20$ V source with a series $36\ \Omega$ resistor must drive a $4\ \Omega$ speaker through a transformer. Find the turns ratio that gives maximum power to the speaker, and that power.</p>
+<ol class="steps">
+<li>Maximum power transfer needs the load, as seen by the source, to equal the source resistance: $a^2\times4\ \Omega=36\ \Omega\Rightarrow a^2=9\Rightarrow a=\mathbf3$. So the transformer is $N_p:N_s=3:1$.</li>
+<li>With the match, the total series resistance is $36+36=72\ \Omega$, so $I_p=\dfrac{20}{72}=0.2778$ A.</li>
+<li>The power in the reflected load (which is all of the power reaching the speaker, since an ideal transformer loses none) is $P=I_p^2\times36=0.2778^2\times36=\mathbf{2.78\ W}$.</li>
+</ol>
+<div class="answer">$a=3$ (a 3 : 1 step-down), $P_{max}=2.78$ W. Without the transformer the speaker would get only $\left(\tfrac{20}{40}\right)^2\times4=1$ W.</div>
+</div></div>
+
+<figure class="fig"><svg viewBox="0 0 880 470" role="img" aria-label="Transformer with winding resistances and reactances, then the same circuit reflected to the primary side" xmlns="http://www.w3.org/2000/svg"><g transform="translate(60 185) rotate(-90)"><path d="M0 0 L39.5 0 M75.5 0 L115 0" class="w"/><circle cx="57.5" cy="0" r="18" class="bx"/><path d="M47.5 0 q5 -11 10 0 t10 0" class="w thin"/></g><text x="33" y="132.5" class="l b" text-anchor="end"></text><text x="60" y="225" class="s b tv" text-anchor="middle">V<tspan dy="4" font-size="74%">g</tspan><tspan dy="-4"> = 120∠0° V</tspan></text><path d="M60 70 L90 70" class="w"/><g transform="translate(90 70) rotate(0)"><path d="M0 0 L17 0 M73 0 L90 0" class="w"/><path d="M17 0 L22 -9 L31 9 L40 -9 L49 9 L58 -9 L67 9 L73 0" class="w"/></g><text x="135" y="52" class="l b" text-anchor="middle">R<tspan dy="4" font-size="74%">p</tspan><tspan dy="-4"> = 4 Ω</tspan></text><g transform="translate(180 70) rotate(0)"><path d="M0 0 L17 0 M73 0 L90 0" class="w"/><path d="M17 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 " class="w"/></g><text x="225" y="53" class="l b" text-anchor="middle">X<tspan dy="4" font-size="74%">p</tspan><tspan dy="-4"> = 12 Ω</tspan></text><path d="M270 70 L300 70" class="w"/><path d="M60 185 L300 185" class="w"/><g transform="translate(300 185) rotate(-90)"><path d="M0 0 L29.5 0 M85.5 0 L115 0" class="w"/><path d="M29.5 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 " class="w"/></g><text x="319" y="132.5" class="l b" text-anchor="start"></text><g transform="translate(350 70) rotate(90)"><path d="M0 0 L29.5 0 M85.5 0 L115 0" class="w"/><path d="M29.5 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 " class="w"/></g><text x="369" y="132.5" class="l b" text-anchor="start"></text><line x1="320" y1="64" x2="320" y2="191" class="wt"/><line x1="330" y1="64" x2="330" y2="191" class="wt"/><text x="325" y="225" class="s b ty" text-anchor="middle">ideal 4 : 1</text><path d="M350 70 L400 70" class="w"/><g transform="translate(400 70) rotate(0)"><path d="M0 0 L17 0 M73 0 L90 0" class="w"/><path d="M17 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 " class="w"/></g><text x="445" y="53" class="l b" text-anchor="middle">X<tspan dy="4" font-size="74%">s</tspan><tspan dy="-4"> = 2 Ω</tspan></text><g transform="translate(490 70) rotate(0)"><path d="M0 0 L17 0 M73 0 L90 0" class="w"/><path d="M17 0 L22 -9 L31 9 L40 -9 L49 9 L58 -9 L67 9 L73 0" class="w"/></g><text x="535" y="52" class="l b" text-anchor="middle">R<tspan dy="4" font-size="74%">s</tspan><tspan dy="-4"> = 1 Ω</tspan></text><path d="M580 70 L640 70" class="w"/><path d="M640 70 L640 100" class="w"/><g transform="translate(640 100) rotate(90)"><path d="M0 0 L-0.5 0 M55.5 0 L55 0" class="w"/><path d="M-0.5 0 L4.5 -9 L13.5 9 L22.5 -9 L31.5 9 L40.5 -9 L49.5 9 L55.5 0" class="w"/></g><text x="660" y="132.5" class="l b" text-anchor="start">R<tspan dy="4" font-size="74%">L</tspan><tspan dy="-4"> = 12 Ω</tspan></text><path d="M640 155 L640 185" class="w"/><path d="M350 185 L640 185" class="w"/><text x="410" y="28" class="l b" text-anchor="middle">The real circuit (book figure 23.61)</text><line x1="20" y1="245" x2="800" y2="245" class="gr"/><text x="410" y="275" class="l b" text-anchor="middle">Everything moved to the primary side (multiply secondary impedances by a² = 16)</text><g transform="translate(60 445) rotate(-90)"><path d="M0 0 L39.5 0 M75.5 0 L115 0" class="w"/><circle cx="57.5" cy="0" r="18" class="bx"/><path d="M47.5 0 q5 -11 10 0 t10 0" class="w thin"/></g><text x="33" y="392.5" class="l b" text-anchor="end"></text><text x="60" y="445" class="s" text-anchor="middle"></text><path d="M60 330 L90 330" class="w"/><g transform="translate(90 330) rotate(0)"><path d="M0 0 L27 0 M83 0 L110 0" class="w"/><path d="M27 0 L32 -9 L41 9 L50 -9 L59 9 L68 -9 L77 9 L83 0" class="w"/></g><text x="145" y="312" class="l b" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 20 Ω</tspan></text><g transform="translate(200 330) rotate(0)"><path d="M0 0 L37 0 M93 0 L130 0" class="w"/><path d="M37 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 " class="w"/></g><text x="265" y="313" class="l b" text-anchor="middle">X<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 44 Ω</tspan></text><path d="M330 330 L430 330" class="w"/><path d="M430 330 L430 360" class="w"/><g transform="translate(430 360) rotate(90)"><path d="M0 0 L-0.5 0 M55.5 0 L55 0" class="w"/><path d="M-0.5 0 L4.5 -9 L13.5 9 L22.5 -9 L31.5 9 L40.5 -9 L49.5 9 L55.5 0" class="w"/></g><text x="450" y="392.5" class="l b" text-anchor="start">a²R<tspan dy="4" font-size="74%">L</tspan><tspan dy="-4"> = 192 Ω</tspan></text><path d="M430 415 L430 445" class="w"/><path d="M60 445 L430 445" class="w"/><text x="590" y="340" class="s m" text-anchor="start">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = R</tspan><tspan dy="4" font-size="74%">p</tspan><tspan dy="-4"> + a²R</tspan><tspan dy="4" font-size="74%">s</tspan><tspan dy="-4"> = 4 + 16·1 = 20 Ω</tspan></text><text x="590" y="362" class="s m" text-anchor="start">X<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = X</tspan><tspan dy="4" font-size="74%">p</tspan><tspan dy="-4"> + a²X</tspan><tspan dy="4" font-size="74%">s</tspan><tspan dy="-4"> = 12 + 16·2 = 44 Ω</tspan></text><text x="590" y="396" class="l b ty" text-anchor="start">Z(total) = 20 + 192 + j44</text><text x="590" y="418" class="l b ty" text-anchor="start">= 212 + j44 = 216.5∠11.7° Ω</text></svg><figcaption>Book problems 14–16: the real circuit (top) and the same circuit with every secondary-side impedance multiplied by $a^2=16$ (bottom).</figcaption></figure>
+<div class="example"><div class="eh"><b>Book problems 14–16</b><span>the equivalent circuit of a real transformer</span></div><div class="eb">
+<p><b>Problem.</b> A transformer with $R_p=4\ \Omega$, $X_p=12\ \Omega$, $R_s=1\ \Omega$, $X_s=2\ \Omega$ and an ideal 4 : 1 stage feeds $R_L=12\ \Omega$ from $\mathbf V_g=120\angle0^\circ$ V. Find (a, b) the equivalent resistance and reactance, (c, d) the primary current and the load voltage, (g) the load voltage if the transformer were ideal. Then (15) replace the load by $X_L=20\ \Omega$ (inductive) and (16) by $X_C=20\ \Omega$, and find the primary current.</p>
+<ol class="steps">
+<li>Reflect the secondary side to the primary: multiply by $a^2=4^2=16$. $R_e=R_p+a^2R_s=4+16=\mathbf{20\ \Omega}$ and $X_e=X_p+a^2X_s=12+32=\mathbf{44\ \Omega}$.</li>
+<li>The reflected load is $a^2R_L=16\times12=192\ \Omega$. Total: $\mathbf Z=20+192+j44=212+j44=216.5\angle11.73^\circ\ \Omega$.</li>
+<li>$\mathbf I_p=\dfrac{120\angle0^\circ}{216.5\angle11.73^\circ}=\mathbf{0.554\angle-11.73^\circ}$ A.</li>
+<li>Voltage across the reflected load: $\mathbf I_p\times192=106.4\angle-11.73^\circ$ V. Divide by $a$ to bring it back to the secondary: $\mathbf V_L=\mathbf{26.60}$ V. (Voltage drops: $20\times0.554=11.1$ V in $R_e$ and $44\times0.554=24.4$ V in $X_e$, which reduce the output.)</li>
+<li>(g) An ideal 4 : 1 transformer would give $V_L=120/4=\mathbf{30\ V}$. The winding impedances cost $30-26.6=3.4$ V, about 11 %.</li>
+<li>(15) Inductive load: the reflected reactance is $16\times20=320\ \Omega$, so $\mathbf Z=20+j(44+320)=20+j364=364.5\angle86.86^\circ\ \Omega$ and $\mathbf I_p=\mathbf{0.329\angle-86.86^\circ}$ A. (The current is nearly 90° behind the voltage, as expected for an almost purely inductive load.)</li>
+<li>(16) Capacitive load: the reactances partly cancel, $\mathbf Z=20+j(44-320)=20-j276=276.7\angle-85.86^\circ\ \Omega$ and $\mathbf I_p=\mathbf{0.434\angle85.86^\circ}$ A, with the current <i>leading</i>.</li>
+</ol>
+<div class="answer">$R_e=20\ \Omega$, $X_e=44\ \Omega$, $\mathbf I_p=0.554\angle-11.73^\circ$ A, $V_L=26.6$ V (ideal: 30 V).</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 22 and 23</b><span>air-core reflected impedance, and nameplate ratings</span></div><div class="eb">
+<p><b>Problem.</b> (22) An air-core transformer has $R_p=2\ \Omega$, $L_p=8$ H, $L_s=2$ H, $R_s=1\ \Omega$, $k=0.05$, $\omega=1000$ rad/s and a load $R=20\ \Omega$ on the secondary. Find the input impedance. (23) An ideal transformer is rated 12 kVA, 3600/120 V, 60 Hz. Find the turns ratio and the primary and secondary current ratings with 120 V as secondary, and then with 3600 V as secondary.</p>
+<ol class="steps">
+<li>(22) $M=k\sqrt{L_pL_s}=0.05\sqrt{8\times2}=0.2$ H, so $\omega M=200\ \Omega$. The secondary loop impedance is $\mathbf Z_s=R_s+R+j\omega L_s=21+j2000\ \Omega$.</li>
+<li>The impedance reflected into the primary is $\mathbf Z_r=\dfrac{(\omega M)^2}{\mathbf Z_s}=\dfrac{40\,000}{21+j2000}=\mathbf{0.210-j20.0}\ \Omega$ (it is capacitive: the secondary reactance makes the reflection opposite in sign).</li>
+<li>$\mathbf Z_{in}=R_p+j\omega L_p+\mathbf Z_r=2+j8000+0.21-j20.0=\mathbf{2.21+j7980}\ \Omega$. With a coupling of only 0.05, the secondary barely changes the primary: the input looks like the bare 8 H coil.</li>
+<li>(23a) With 120 V as the secondary, $a=3600/120=\mathbf{30}$. (23b) Secondary rating: $12\,000/120=\mathbf{100\ A}$. (23c) Primary rating: $12\,000/3600=\mathbf{3.33\ A}$.</li>
+<li>(23d) If 3600 V is the secondary instead, then $a=120/3600=1/30$, the secondary current rating is $12\,000/3600=3.33$ A and the primary rating is $12\,000/120=100$ A. The kVA rating is the same, because it is the product of voltage and current on either side.</li>
+</ol>
+<div class="answer">(22) $\mathbf Z_{in}\approx2.21+j7980\ \Omega$. (23) $a=30$, 100 A secondary, 3.33 A primary.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 24</b><span>the autotransformer</span></div><div class="eb">
+<p><b>Problem.</b> An autotransformer is fed with $V_g=240$ V and a current $I_1=2$ A, and delivers $V_L=48$ V. Find the voltages across, and the currents in, the series winding ($E_s$, $I_s$) and the common winding ($E_p$, $I_p$).</p>
+<ol class="steps">
+<li>The load is connected across the common winding, so $E_p=V_L=\mathbf{48\ V}$.</li>
+<li>The series winding carries the rest of the input voltage: $E_s=V_g-E_p=240-48=\mathbf{192\ V}$.</li>
+<li>The input current flows through the series winding: $I_s=I_1=\mathbf{2\ A}$.</li>
+<li>Power in = power out: $240\times2=480$ W $=48\times I_L$, so $I_L=10$ A.</li>
+<li>At the tap, the load current is the sum of the series-winding current and the common-winding current, so $I_p=I_L-I_s=10-2=\mathbf{8\ A}$. Check: $E_sI_s=192\times2=384$ W $=E_pI_p=48\times8$ ✓.</li>
+</ol>
+<div class="answer">$E_s=192$ V, $I_s=2$ A, $E_p=48$ V, $I_p=8$ A. Only 384 W of the 480 W goes through the magnetic coupling; the rest (96 W) passes directly by conduction. This is why autotransformers are smaller and cheaper than two-winding ones.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 26, 27 and 30</b><span>multiple-load transformers and the current transformer</span></div><div class="eb">
+<p><b>Problem.</b> (26) A transformer with $N_1=90$ turns has two secondaries: $N_2=15$ feeding $\mathbf Z_2=8\ \Omega$ and $N_3=45$ feeding $\mathbf Z_3=5\ \Omega$, with $\mathbf E_1=60\angle0^\circ$ V. Find the load voltages and currents, and the input impedance. (27) The same for $N_1=120$, $N_2=40$ ($12\ \Omega$), $N_3=30$ ($10\ \Omega$) and $\mathbf E_1=120\angle60^\circ$ V. (30) A current transformer has a 250-turn secondary reading 400 mA. What current is being measured?</p>
+<ol class="steps">
+<li>(26) Each secondary voltage follows its own turns ratio: $V_2=60\times\dfrac{15}{90}=\mathbf{10\ V}$ and $V_3=60\times\dfrac{45}{90}=\mathbf{30\ V}$. The currents are $I_2=\dfrac{10}8=\mathbf{1.25\ A}$ and $I_3=\dfrac{30}5=\mathbf{6\ A}$.</li>
+<li>Reflect each load to the primary with $(N_1/N_x)^2$: $\ (90/15)^2\times8=288\ \Omega$ and $(90/45)^2\times5=20\ \Omega$. They sit in parallel: $\mathbf Z_1=288\parallel20=\mathbf{18.70\ \Omega}$.</li>
+<li>Primary current $I_1=\dfrac{60}{18.70}=3.208$ A. Check from the ampere-turns: $I_1=I_2\dfrac{15}{90}+I_3\dfrac{45}{90}=0.208+3=3.208$ A ✓.</li>
+<li>(27) $\mathbf V_2=120\angle60^\circ\times\tfrac{40}{120}=\mathbf{40\angle60^\circ}$ V, $\mathbf V_3=\mathbf{30\angle60^\circ}$ V, $\mathbf I_2=\dfrac{40}{12}\angle60^\circ=\mathbf{3.333\angle60^\circ}$ A, $\mathbf I_3=\mathbf{3\angle60^\circ}$ A. Reflected loads $(120/40)^2\times12=108\ \Omega$ and $(120/30)^2\times10=160\ \Omega$, so $\mathbf Z_1=108\parallel160=\mathbf{64.48\ \Omega}$.</li>
+<li>(30) A current transformer's primary is the single wire passing through its core (one turn). Currents are inversely proportional to turns: $I_{measured}=0.4\ \text{A}\times\dfrac{250}{1}=\mathbf{100\ A}$. A 0.4 A reading, safe for a small meter, stands for 100 A in the line.</li>
+</ol>
+<div class="answer">(26) 10 V, 30 V, 1.25 A, 6 A, $\mathbf Z_1=18.70\ \Omega$ · (27) $\mathbf Z_1=64.48\ \Omega$ · (30) 100 A.</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">9</span>Recap and quiz</h2>
+<h2><span class="n">10</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Topic</th><th>Key result</th></tr>
 <tr><td>Faraday</td><td>$e=N\,d\Phi/dt$; the same $\Phi$ links both coils</td></tr>

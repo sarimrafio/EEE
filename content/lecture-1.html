@@ -604,8 +604,119 @@ and find its value at $t=10$ ms.</p>
 
 </section>
 
+<section class="sec" id="s-book">
+<h2><span class="n">9</span>Practice from the textbook</h2>
+<p>These problems come from the end-of-chapter sets of the course book (Boylestad, <i>Introductory Circuit Analysis</i>, Chapters 13 and 14). Each one is re-worded and solved here step by step, with its book number so you can find the original. Problems marked <b>★</b> are the ones ticked in our class copy of the book. Every number was checked by computer.</p>
+
+<div class="example"><div class="eh"><b>Book problems 14–18 ★</b><span>ω, f, T and angle ↔ time</span></div><div class="eb">
+<p><b>Problem.</b> (a) Find ω for a wave with period $T$ = 1.6 s, 0.5 ms, 7 ms, 3 µs. (b) Find ω for frequency 150 Hz, 0.5 kHz, 4 kHz, 8 kHz. (c) Find $f$ and $T$ for ω = 654, 18, 6600 and 0.19 rad/s. (d) At 60 Hz, how long does a sine wave take to sweep through 120°? (e) A sine wave sweeps through 45° in 9 ms: what is ω?</p>
+<ol class="steps">
+<li>Two links do almost everything: $\omega=\dfrac{2\pi}{T}=2\pi f$ and $T=\dfrac1f$.</li>
+<li>(a) $\omega=2\pi/T$ gives <b>3.927</b> rad/s, <b>12 566</b> rad/s, <b>897.6</b> rad/s and <b>2.094×10⁶</b> rad/s.</li>
+<li>(b) $\omega=2\pi f$ gives <b>942.5</b>, <b>3141.6</b>, <b>25 133</b> and <b>50 265</b> rad/s.</li>
+<li>(c) $f=\omega/2\pi$, $T=1/f$: 654 rad/s → 104.1 Hz, 9.608 ms; 18 rad/s → 2.865 Hz, 0.349 s; 6600 rad/s → 1050 Hz, 0.952 ms; 0.19 rad/s → 0.0302 Hz, 33.07 s.</li>
+<li>(d) 120° is one third of a cycle and one cycle takes $1/60$ s, so $t=\tfrac13\cdot\tfrac1{60}=$ <b>5.556 ms</b>.</li>
+<li>(e) 45° is $\pi/4$ rad, so $\omega=\dfrac{\pi/4}{9\ \text{ms}}=$ <b>87.27 rad/s</b>.</li>
+</ol>
+<div class="answer">Angle = ωt is the only formula you need: time and angle are the same quantity measured in different units.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 19, 22, 25, 26</b><span>reading amplitude and frequency, and building an expression</span></div><div class="eb">
+<p><b>Problem.</b> (a) State the amplitude and frequency of $20\sin377t$, $12\sin(2\pi\,120\,t)$, $10^6\sin10\,000t$ and $-8\sin10\,058t$. (b) For $e=500\sin176t$, how long does half a cycle take? (c) For $v=40\ \text{mV}\cdot\sin\alpha$, at which angles is $v=8$ mV? (d) A sine voltage equals 60 V when $\alpha=30^\circ$, and that angle is reached at $t=1.5$ ms. Write $v(t)$.</p>
+<ol class="steps">
+<li>(a) Compare with $V_m\sin\omega t$: amplitudes are 20, 12, $10^6$ and 8 (the minus sign is a 180° shift, not a negative amplitude). Frequencies $f=\omega/2\pi$: <b>60 Hz</b>, <b>120 Hz</b>, <b>1591.5 Hz</b>, <b>1600.8 Hz</b>.</li>
+<li>(b) $T=2\pi/176=35.70$ ms, so half a cycle takes <b>17.85 ms</b>.</li>
+<li>(c) $\sin\alpha=8/40=0.2$, so $\alpha=\sin^{-1}0.2=$ <b>11.54°</b>, and by symmetry also $180^\circ-11.54^\circ=$ <b>168.46°</b> (plus any whole number of turns).</li>
+<li>(d) $V_m\sin30^\circ=60\Rightarrow V_m=120$ V. The angle $30^\circ=\pi/6$ rad is reached after 1.5 ms, so $\omega=\dfrac{\pi/6}{1.5\times10^{-3}}=349.1$ rad/s (that is 55.6 Hz).</li>
+</ol>
+<div class="answer">(d) $v(t)=120\sin(349.1\,t)$ V.</div>
+</div></div>
+
+{{fig:bk_l1_expr|The five waveforms of book problems 29–32. Read the amplitude, the frequency, and where the wave rises through zero.}}
+<div class="example"><div class="eh"><b>Book problems 29–32 ★</b><span>write the expression from a graph</span></div><div class="eb">
+<p><b>Problem.</b> Write the expression for each waveform in the figure (phase in degrees; in radians for problem 32).</p>
+<ol class="steps">
+<li>Recipe: amplitude = height of the peak; $\omega=2\pi f$; the phase is minus the angle at which the wave <i>rises through zero</i>. If it rises through zero at the left of the origin, the phase is positive (the wave is ahead); to the right, negative.</li>
+<li>29(a): 6 mV, 2 kHz, rises through zero at −30° → $v=6\sin(2\pi\,2000\,t+30^\circ)$ mV.</li>
+<li>29(b): the wave starts with a negative lobe, so the rising crossing is at +60° → $i=20\sin(2\pi\,60\,t-60^\circ)$ mA. (Equivalent form: $-20\sin(\omega t+120^\circ)$; both describe the same wave.)</li>
+<li>30: 120 µV, 1 kHz, rising crossing at +80° → $v=120\sin(2\pi\,1000\,t-80^\circ)$ µV.</li>
+<li>31: 12 mV, 2 kHz, the positive lobe starts 135° (that is $3\pi/4$) before the origin → $v=12\sin(2\pi\,2000\,t+135^\circ)$ mV.</li>
+<li>32: 8 mV, 500 Hz, rising crossing at −30° = $-\pi/6$ → $v=8\sin(2\pi\,500\,t+\pi/6)$ mV, with the phase in radians.</li>
+</ol>
+<div class="answer">29(a) $6\sin(4000\pi t+30^\circ)$ mV · 29(b) $20\sin(120\pi t-60^\circ)$ mA · 30 $120\sin(2000\pi t-80^\circ)$ µV · 31 $12\sin(4000\pi t+135^\circ)$ mV · 32 $8\sin(1000\pi t+\pi/6)$ mV.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 33–36 ★</b><span>phase relationship between two waves</span></div><div class="eb">
+<p><b>Problem.</b> For each pair, say which wave leads and by how many degrees. (33) $v=25\sin(\omega t+80^\circ)$, $i=4\sin(\omega t-10^\circ)$. (34) $v=0.3\sin(\omega t-65^\circ)$, $i=0.2\sin(\omega t-30^\circ)$. (35) $v=5\cos(\omega t-30^\circ)$, $i=8\sin(\omega t+50^\circ)$. (36) $v=-5\cos(\omega t+90^\circ)$, $i=-3\sin(\omega t+20^\circ)$.</p>
+<ol class="steps">
+<li>First put both waves in the <b>same form</b> (both positive sines). Then subtract the phase angles.</li>
+<li>(33) Already both sines: $80^\circ-(-10^\circ)=90^\circ$ → <b>$v$ leads $i$ by 90°</b>.</li>
+<li>(34) $-65^\circ-(-30^\circ)=-35^\circ$ → <b>$i$ leads $v$ by 35°</b>.</li>
+<li>(35) $\cos x=\sin(x+90^\circ)$, so $v=5\sin(\omega t+60^\circ)$. Then $60^\circ-50^\circ=10^\circ$ → <b>$v$ leads $i$ by 10°</b>.</li>
+<li>(36) $\cos(x+90^\circ)=-\sin x$, so $v=-5\cos(\omega t+90^\circ)=+5\sin\omega t$ (phase 0°). Also $i=-3\sin(\omega t+20^\circ)=3\sin(\omega t+20^\circ-180^\circ)=3\sin(\omega t-160^\circ)$. Then $0^\circ-(-160^\circ)=160^\circ$ → <b>$v$ leads $i$ by 160°</b>.</li>
+</ol>
+<div class="answer">(33) $v$ leads by 90° · (34) $i$ leads by 35° · (35) $v$ leads by 10° · (36) $v$ leads by 160°. A minus sign in front of a sine is the same as a 180° shift: never compare phases until both waves have a positive amplitude and the same trig function.</div>
+</div></div>
+
+{{fig:bk_l1_p37|Book problem 37: $v=160\sin(\omega t+60^\circ)$. The wave starts 60° into its cycle, so it peaks early and crosses zero at 120°.}}
+<div class="example"><div class="eh"><b>Book problems 37–39 ★</b><span>when does the wave cross zero or peak?</span></div><div class="eb">
+<p><b>Problem.</b> (37) $v=160\sin(2\pi\,1000\,t+60^\circ)$ V. Find the time $t_1$ of its first zero crossing after $t=0$. (38) $i=20\ \text{mA}\cdot\sin(50\,000t-40^\circ)$: find the time $t_1$ at which it first crosses zero after $t=0$. (39) For the wave of problem 37, find the time of its first peak.</p>
+<ol class="steps">
+<li>Set the <i>whole angle</i> equal to the value you want: zero crossing at $180^\circ$ (going down) or $0^\circ$ (going up); peak at $90^\circ$. Then solve for $\omega t$.</li>
+<li>(37) $\omega t+60^\circ=180^\circ\Rightarrow\omega t=120^\circ$. Since 360° takes $1/1000$ s, $t_1=\dfrac{120}{360}\cdot1\ \text{ms}=$ <b>333.3 µs</b>.</li>
+<li>(38) The wave is $40^\circ$ late, so it rises through zero when $\omega t-40^\circ=0\Rightarrow\omega t=40^\circ=0.6981$ rad. Then $t_1=\dfrac{0.6981}{50\,000}=$ <b>13.96 µs</b>.</li>
+<li>(39) $\omega t+60^\circ=90^\circ\Rightarrow\omega t=30^\circ$, so $t=\dfrac{30}{360}\cdot1\ \text{ms}=$ <b>83.33 µs</b>.</li>
+</ol>
+<div class="answer">$t_1=333.3$ µs (problem 37), $13.96$ µs (problem 38), peak at $83.33$ µs (problem 39).</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problems 49–50 ★</b><span>RMS values and writing a wave from its RMS</span></div><div class="eb">
+<p><b>Problem.</b> (49) Find the RMS value of $v=130\sin(377t+45^\circ)$, of $i=5\ \text{mA}\cdot\sin(2\pi\,1500\,t)$ and of $v=9\ \mu\text{V}\cdot\sin(2\pi\,4500\,t+60^\circ)$. (50) Write sine expressions at 60 Hz, zero phase, for RMS values of 6.8 V, 60 mA and 5 kV.</p>
+<ol class="steps">
+<li>For any sine, $V_{rms}=V_m/\sqrt2=0.7071\,V_m$, and the reverse is $V_m=\sqrt2\,V_{rms}$. Frequency and phase do not matter for the size.</li>
+<li>(49) $130/\sqrt2=$ <b>91.92 V</b>; $5/\sqrt2=$ <b>3.536 mA</b>; $9/\sqrt2=$ <b>6.364 µV</b>.</li>
+<li>(50) $\omega=2\pi\cdot60=377$ rad/s. $V_m=\sqrt2\cdot6.8=9.617$ V; $I_m=\sqrt2\cdot60=84.85$ mA; $V_m=\sqrt2\cdot5=7.071$ kV.</li>
+</ol>
+<div class="answer">(50) $v=9.617\sin377t$ V, $\ i=84.85\sin377t$ mA, $\ v=7.071\sin377t$ kV.</div>
+</div></div>
+
+{{fig:bk_l1_p41|Book problem 41: a stepped waveform. The numbers on the bars are the areas (height × width).}}
+<div class="example"><div class="eh"><b>Book problem 41 ★</b><span>average value of a stepped waveform</span></div><div class="eb">
+<p><b>Problem.</b> A periodic voltage is 0 V from 0 to 5 ms, 6 V from 5 to 10 ms, 3 V from 10 to 20 ms, −3 V from 20 to 30 ms, and then repeats (period 30 ms). Find its average value.</p>
+<ol class="steps">
+<li>$V_{avg}=\dfrac{\text{net area under the curve in one period}}{T}$.</li>
+<li>Areas: $0\times5=0$; $6\times5=30$; $3\times10=30$; $(-3)\times10=-30$ (all in V·ms).</li>
+<li>Net area $=0+30+30-30=30$ V·ms.</li>
+<li>$V_{avg}=30/30=$ <b>1 V</b>.</li>
+</ol>
+<div class="answer">$V_{avg}=1$ V: the waveform spends more area above the axis than below.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Book problem 53 ★</b><span>average and RMS of a square wave</span></div><div class="eb">
+<p><b>Problem.</b> A square wave is +8 V for 5 µs and −8 V for the next 5 µs (period 10 µs). Find its average and RMS values.</p>
+<ol class="steps">
+<li>Average: the positive and negative areas are equal, $8\cdot5-8\cdot5=0$, so $V_{avg}=0$.</li>
+<li>RMS: squaring makes both halves $64$, so the mean square is $\dfrac{64\cdot5+64\cdot5}{10}=64$ and $V_{rms}=\sqrt{64}=8$ V.</li>
+</ol>
+<div class="answer">$V_{avg}=0$, $V_{rms}=8$ V. For a symmetric square wave the RMS value equals the peak value.</div>
+</div></div>
+
+{{fig:bk_l1_p55|Book problem 55: ramp, flat top, a short negative step, then rest.}}
+<div class="example"><div class="eh"><b>Book problem 55 ★</b><span>average and RMS of a ramp-and-step waveform</span></div><div class="eb">
+<p><b>Problem.</b> Over a 12 s period a voltage ramps from 0 to 8 V in 4 s, stays at 8 V until $t=8$ s, drops to −2 V until $t=10$ s, and is 0 V until $t=12$ s. Find the average and RMS values, and compare them.</p>
+<ol class="steps">
+<li>The ramp is $v=2t$ for $0\le t\le4$.</li>
+<li><b>Average.</b> Areas: ramp $\tfrac12\cdot4\cdot8=16$; flat $8\cdot4=32$; negative step $-2\cdot2=-4$. Net $=44$ V·s, so $V_{avg}=44/12=$ <b>3.667 V</b>.</li>
+<li><b>Mean square.</b> Ramp: $\int_0^4(2t)^2dt=4\cdot\tfrac{64}{3}=85.33$. Flat: $8^2\cdot4=256$. Step: $(-2)^2\cdot2=8$. Total $349.33$ V²·s, so $V^2_{rms}=349.33/12=29.11$.</li>
+<li>$V_{rms}=\sqrt{29.11}=$ <b>5.395 V</b>.</li>
+<li>Comparison: the RMS value (5.395 V) is larger than the average (3.667 V). That is always true unless the wave is perfectly flat, because squaring weights the big values more.</li>
+</ol>
+<div class="answer">$V_{avg}=3.667$ V, $V_{rms}=5.395$ V.</div>
+</div></div>
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">9</span>Recap and self-check</h2>
+<h2><span class="n">10</span>Recap and self-check</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Idea</th><th>Formula / rule</th></tr>
 <tr><td>Generated EMF</td><td>$e=NBA\omega\sin\omega t$, $E_m=2\pi fN\Phi_m$</td></tr>
