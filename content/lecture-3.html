@@ -245,6 +245,7 @@ It is not enough for the magnitudes to match; the angles must match too. This is
 <h2><span class="n">6</span>More worked problems from the class notes</h2>
 <p>Problems taken from the handwritten notes on source conversion, mesh, nodal and supernode methods, and Δ–Y reduction. All values below were solved by computer; where the notes disagree, that is flagged.</p>
 
+{{fig:x_l3_conv|Source conversion for problem 3.1(a).}}
 <div class="example"><div class="eh"><b>Notes problem 3.1</b><span>four source conversions</span></div><div class="eb">
 <p><b>Problem.</b> Convert each source to its equivalent. (a) A voltage source $100\angle0^\circ$ V in series with $Z=3+j4\ \Omega$. (b) A current source $10\angle60^\circ$ A in parallel with a capacitor of $4\ \Omega$ and an inductor of $6\ \Omega$. (c) A source $20V_x$ with $V_x=120\angle0^\circ$ V in series with $5$ k$\Omega$. (d) A current source $100I_x$ with $I_x=80$ mA in parallel with $40\ \Omega$.</p>
 <ol class="steps">
@@ -257,6 +258,7 @@ It is not enough for the magnitudes to match; the angles must match too. This is
 <p class="note">Rule of thumb: voltage source in series with $Z$ ↔ current source $E/Z$ in parallel with $Z$. A <i>dependent</i> source converts the same way, as long as its controlling quantity is not inside the part being converted.</p>
 </div></div>
 
+{{fig:x_l3_mesh|Circuit of problem 3.2 with clockwise mesh currents.}}
 <div class="example"><div class="eh"><b>Notes problem 3.2</b><span>two-mesh circuit with a sine source in each mesh</span></div><div class="eb">
 <p><b>Problem.</b> Mesh 1 has $\mathbf E_1=2\angle0^\circ$ V and $Z_1=j2\ \Omega$. The shared branch is $Z_2=4\ \Omega$. Mesh 2 has $Z_3=-j1\ \Omega$ and $\mathbf E_2=6\angle0^\circ$ V. Both mesh currents are taken clockwise. Find $\mathbf I_1$ and $\mathbf I_2$.</p>
 <ol class="steps">
@@ -290,6 +292,7 @@ It is not enough for the magnitudes to match; the angles must match too. This is
 <p class="note">A current source that sits between two meshes lets you write one KVL equation around the combined “supermesh” and one KCL constraint, instead of introducing an unknown source voltage.</p>
 </div></div>
 
+{{fig:x_l3_nodal13|Circuit of problem 3.5.}}
 <div class="example"><div class="eh"><b>Notes problem 3.5</b><span>nodal analysis with an inductor and a capacitor</span></div><div class="eb">
 <p><b>Problem.</b> $\mathbf E=12\angle0^\circ$ V feeds node 1 through $0.5$ k$\Omega$. Node 1 has $X_L=10$ k$\Omega$ to ground and is joined to node 2 by $2$ k$\Omega$. Node 2 has $X_C=5$ k$\Omega$ to ground and a $4$ mA current source drawing current out of the node. Find the voltage across the inductor.</p>
 <ol class="steps">
@@ -301,6 +304,7 @@ It is not enough for the magnitudes to match; the angles must match too. This is
 <p class="note">The notes give $9.958\angle1.88^\circ$ V because intermediate values were rounded; the unrounded solution is $9.95\angle1.84^\circ$ V.</p>
 </div></div>
 
+{{fig:x_l3_depnodal|Circuit of problem 3.6. The dependent source is the diamond.}}
 <div class="example"><div class="eh"><b>Notes problem 3.6</b><span>nodal analysis with a dependent current source</span></div><div class="eb">
 <p><b>Problem.</b> $20\cos4t$ V drives $10\ \Omega$ into node 1. At $\omega=4$: a $0.1$ F capacitor ($-j2.5\ \Omega$) from node 1 to ground, a $1$ H inductor ($j4\ \Omega$) between nodes 1 and 2, and a $0.5$ H inductor ($j2\ \Omega$) from node 2 to ground, with a dependent current source $2i_x$ injected into node 2, where $i_x$ is the current in the capacitor. Find $i_x$.</p>
 <ol class="steps">
@@ -314,6 +318,7 @@ It is not enough for the magnitudes to match; the angles must match too. This is
 <p class="note">The notes write the phase as $108.58^\circ$ (and $V_1$ as $18.98\angle18.58^\circ$). The exact angle is $108.43^\circ$, which is $90^\circ$ plus the $18.43^\circ$ of $\mathbf V_1$.</p>
 </div></div>
 
+{{fig:x_l3_supernode|Circuit of problem 3.7. The dashed outline is the supernode.}}
 <div class="example"><div class="eh"><b>Notes problem 3.7</b><span>supernode around a voltage source</span></div><div class="eb">
 <p><b>Problem.</b> A $10\angle45^\circ$ V source joins node 1 (positive side) to node 2. A $4\ \Omega$ resistor also joins nodes 1 and 2. Node 1 has $-j3\ \Omega$ to ground and a $3\angle0^\circ$ A source feeding into it; node 2 has $j6\ \Omega$ and $12\ \Omega$ to ground. Find $\mathbf V_1$ and $\mathbf V_2$.</p>
 <ol class="steps">
@@ -328,6 +333,7 @@ It is not enough for the magnitudes to match; the angles must match too. This is
 
 <div class="callout warn"><span class="ct">A slip to avoid in the class notes</span><p>The notes give $\mathbf V_2=31.71\angle-86.88^\circ$ V and $\mathbf V_1=26.15\angle-70.08^\circ$ V for this circuit. Substituting those back does not return $3$ A into the supernode, so they are slightly off; the values worked out here do.</p></div>
 
+{{fig:x_l3_bridge|The delta of problem 3.8 and its equivalent star.}}
 <div class="example"><div class="eh"><b>Notes problem 3.8</b><span>bridge network reduced with a Δ–Y transformation</span></div><div class="eb">
 <p><b>Problem.</b> The bridge in the notes contains a delta made of $Z_A=-j4\ \Omega$, $Z_B=-j4\ \Omega$ and $Z_C=3+j4\ \Omega$. After the transformation, the star legs continue through $2\ \Omega$ and $3\ \Omega$ resistors to the output terminals. Find $Z_T$.</p>
 <ol class="steps">
