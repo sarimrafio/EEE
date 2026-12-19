@@ -547,8 +547,65 @@ and find its value at $t=10$ ms.</p>
 </div></div>
 </section>
 
+<section class="sec" id="s-notes">
+<h2><span class="n">8</span>More worked problems from the class notes</h2>
+<p>These problems come from the handwritten lecture notes. They were not in the slides or handouts, so they are worked here step by step; every number was checked by computer.</p>
+
+{{fig:x_l1_wave|The waveform of problem 1.1 with the two areas that give the average.}}
+<div class="example"><div class="eh"><b>Notes problem 1.1</b><span>average and RMS of a pulse-pair waveform</span></div><div class="eb">
+<p><b>Problem.</b> Over one period $T$ a voltage rises linearly from $0$ to $10$ V during $0\le t\le T/4$, drops to zero and stays there until $T/2$, then ramps linearly from $0$ to $-5$ V during $T/2\le t\le 3T/4$, and is zero for the rest of the period. Find $V_{avg}$ and $V_{rms}$.</p>
+<ol class="steps">
+<li>Area of the positive triangle: $\tfrac12\cdot10\cdot\tfrac T4=1.25\,T$. Area of the negative triangle: $-\tfrac12\cdot5\cdot\tfrac T4=-0.625\,T$.</li>
+<li>$V_{avg}=\dfrac{1.25T-0.625T}{T}=0.625$ V.</li>
+<li>A ramp $0\to V_p$ over a quarter period has mean-square value $V_p^2/3$ <i>over its own quarter</i>, and it occupies only $\tfrac14$ of $T$. So the first ramp adds $\tfrac14\cdot\tfrac{100}{3}=\tfrac{100}{12}$ and the second adds $\tfrac14\cdot\tfrac{25}{3}=\tfrac{25}{12}$.</li>
+<li>$V_{rms}^2=\dfrac{100+25}{12}=\dfrac{125}{12}=10.417$, so $V_{rms}=3.227$ V.</li>
+<li>Check by brute force: averaging $v(t)$ and $v(t)^2$ over 400 000 samples gives $0.625$ V and $3.227$ V.</li>
+</ol>
+<div class="answer">$V_{avg}=0.625$ V, $V_{rms}=3.227$ V. The RMS is much larger than the average because squaring removes the cancellation between the positive and negative parts.</div>
+</div></div>
+
+{{fig:x_l1_phasorsum|Phasor addition for problem 1.2(a).}}
+<div class="example"><div class="eh"><b>Notes problem 1.2</b><span>adding, subtracting, multiplying and dividing sinusoids</span></div><div class="eb">
+<p><b>Problem.</b> Let $i_1=5\sin\omega t$ A and $i_2=10\sin(\omega t+60^\circ)$ A. Find (a) $i_1+i_2$, (b) $i_1-i_2$, and, using RMS phasors, (c) the product and (d) the quotient $\mathbf I_1/\mathbf I_2$.</p>
+<ol class="steps">
+<li>Both are sines, so use them directly as peak phasors: $\mathbf I_1=5\angle0^\circ=5+j0$ and $\mathbf I_2=10\angle60^\circ=5+j8.660$.</li>
+<li>(a) Add in rectangular form: $\mathbf I_1+\mathbf I_2=10+j8.660=13.229\angle40.9^\circ$ A, so $i=13.23\sin(\omega t+40.9^\circ)$ A.</li>
+<li>(b) Subtract: $\mathbf I_1-\mathbf I_2=0-j8.660=8.660\angle-90^\circ$ A, so $i=8.66\sin(\omega t-90^\circ)$ A.</li>
+<li>(c) The RMS phasors are $\mathbf I_1=\tfrac5{\sqrt2}\angle0^\circ$ and $\mathbf I_2=\tfrac{10}{\sqrt2}\angle60^\circ$. Multiply magnitudes, add angles: $\tfrac{5\cdot10}{2}\angle(0^\circ+60^\circ)=25\angle60^\circ$.</li>
+<li>(d) Divide magnitudes, subtract angles: $\dfrac{5}{10}\angle(0^\circ-60^\circ)=0.5\angle-60^\circ$.</li>
+</ol>
+<div class="answer">(a) $13.23\sin(\omega t+40.9^\circ)$ A, (b) $8.66\sin(\omega t-90^\circ)$ A, (c) $25\angle60^\circ$, (d) $0.5\angle-60^\circ$.</div>
+<p class="note">Sums and differences are done in rectangular form; products and quotients are easiest in polar form. A product or quotient of two currents is not itself a current, so it has no time-domain sinusoid to convert back to.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 1.3</b><span>adding a cosine and a lagging sine by phasors</span></div><div class="eb">
+<p><b>Problem.</b> $i_1=71\cos\omega t$ and $i_2=100\sin(\omega t-\pi/4)$, both in mA. Find $i_3=i_1+i_2$.</p>
+<ol class="steps">
+<li>Put both on the sine reference. A cosine leads a sine by $90^\circ$, so $i_1=71\sin(\omega t+90^\circ)\Rightarrow\mathbf I_1=71\angle90^\circ=0+j71$.</li>
+<li>$\mathbf I_2=100\angle-45^\circ=70.711-j70.711$.</li>
+<li>$\mathbf I_3=\mathbf I_1+\mathbf I_2=70.711+j0.289=70.711\angle0.234^\circ$.</li>
+</ol>
+<div class="answer">$i_3=70.71\sin(\omega t+0.234^\circ)$ mA, effectively $70.7\sin\omega t$.</div>
+<p class="note">The figure 71 in the question is a rounded $50\sqrt2=70.71$. With $i_1=50\sqrt2\cos\omega t$ the imaginary parts cancel exactly and $i_3=50\sqrt2\sin\omega t$, which is the clean answer.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 1.4</b><span>time function to phasor (cosine reference)</span></div><div class="eb">
+<p><b>Problem.</b> Convert to phasors, using the cosine as reference: (a) $v=21\cos(4t-15^\circ)$ V, (b) $i=-8\sin(10t+70^\circ)$ mA, (c) $v=120\sin(10t-50^\circ)$ V, (d) $i=-60\cos(30t+10^\circ)$ mA.</p>
+<ol class="steps">
+<li>(a) Already a cosine: $\mathbf V=21\angle-15^\circ$ V.</li>
+<li>(b) $\sin x=\cos(x-90^\circ)$ and a minus sign is $\pm180^\circ$: $-8\sin(10t+70^\circ)=-8\cos(10t-20^\circ)=8\cos(10t+160^\circ)$, so $\mathbf I=8\angle160^\circ$ mA.</li>
+<li>(c) $120\sin(10t-50^\circ)=120\cos(10t-50^\circ-90^\circ)=120\cos(10t-140^\circ)$, so $\mathbf V=120\angle-140^\circ$ V.</li>
+<li>(d) $-60\cos(30t+10^\circ)=60\cos(30t+190^\circ)$, so $\mathbf I=60\angle190^\circ$ mA, the same as $60\angle-170^\circ$.</li>
+</ol>
+<div class="answer">(a) $21\angle-15^\circ$ V, (b) $8\angle160^\circ$ mA, (c) $120\angle-140^\circ$ V, (d) $60\angle190^\circ$ mA.</div>
+</div></div>
+
+<div class="callout warn"><span class="ct">A slip to avoid in the class notes</span><p>Part (c) is written as $120\angle140^\circ$ in the notes. Subtracting $90^\circ$ from $-50^\circ$ gives $-140^\circ$, not $+140^\circ$. A quick test: a sine delayed by $50^\circ$ must still be <i>behind</i> the cosine reference, so its angle has to be negative.</p></div>
+
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">8</span>Recap and self-check</h2>
+<h2><span class="n">9</span>Recap and self-check</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Idea</th><th>Formula / rule</th></tr>
 <tr><td>Generated EMF</td><td>$e=NBA\omega\sin\omega t$, $E_m=2\pi fN\Phi_m$</td></tr>

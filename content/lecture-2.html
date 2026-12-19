@@ -494,8 +494,124 @@ $$R_p=\frac{R_s^2+X_s^2}{R_s},\qquad X_p=\frac{R_s^2+X_s^2}{X_s}$$
 <p>Six parts of the mixed problem page in Handout 3 (1(b), 2(a), 2(b), 3(a), 3(b) and 4(a)) refer to figures that are not printed in the file, so I cannot solve them as given. Send me the figures and I will add them. Judging by their wording they are a network voltage, a Thévenin equivalent, an R-L-C voltmeter problem, a three-phase load, a switched RC circuit and an average/RMS waveform, which belong to Lectures 3, 4, 6, 8 and 1.</p></div>
 </section>
 
+<section class="sec" id="s-notes">
+<h2><span class="n">7</span>More worked problems from the class notes</h2>
+<p>These problems come from the handwritten lecture notes and are not in the slides or handouts. Every number was recomputed by machine, and the few places where the notes round too early are flagged.</p>
+
+{{fig:x_l2_rlc|Series RLC circuit of problem 2.1.}}
+<div class="example"><div class="eh"><b>Notes problem 2.1</b><span>series RLC driven by a sine source (time-domain answer)</span></div><div class="eb">
+<p><b>Problem.</b> $v=100\sin40t$ V drives $R=10\ \Omega$, $L=0.2$ H and $C=0.0014$ F in series. Find $i(t)$ and the element voltages, the power and the power factor, and sketch the phasor diagram.</p>
+<ol class="steps">
+<li>$X_L=\omega L=40\times0.2=8\ \Omega$ and $X_C=\dfrac1{\omega C}=\dfrac1{40\times0.0014}=17.857\ \Omega$.</li>
+<li>$Z=10+j(8-17.857)=10-j9.857=14.04\angle-44.59^\circ\ \Omega$, so the circuit is capacitive (current leads).</li>
+<li>$\mathbf I=\dfrac{100\angle0^\circ}{14.04\angle-44.59^\circ}=7.12\angle44.59^\circ$ A, so $i=7.12\sin(40t+44.59^\circ)$ A.</li>
+<li>$\mathbf V_R=10\mathbf I=71.22\angle44.59^\circ$ V, $\mathbf V_L=j8\,\mathbf I=56.97\angle134.59^\circ$ V, $\mathbf V_C=-j17.857\,\mathbf I=127.17\angle-45.41^\circ$ V.</li>
+<li>$P=\tfrac12|I|^2R=\tfrac12(7.122)^2(10)=253.6$ W and $\mathrm{PF}=\cos(-44.59^\circ)=0.712$ leading.</li>
+</ol>
+<div class="answer">$i=7.12\sin(40t+44.6^\circ)$ A, $P=254$ W, PF $=0.712$ leading.</div>
+<p class="note">The class notes round $X_C$ to $10\ \Omega$ to get $Z=10-j10$, $i=7.07\sin(40t+45^\circ)$ A, $P=250$ W and PF $0.707$. That is a neat answer but it is not what these numbers give; with $C=0.0025$ F the reactance really is $10\ \Omega$. Use the exact $X_C$.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 2.2</b><span>complex power from phasors</span></div><div class="eb">
+<p><b>Problem.</b> $\mathbf V=100+j200$ V and $\mathbf I=10+j5$ A (RMS). Find $P$, $Q$, $S$ and the power factor.</p>
+<ol class="steps">
+<li>$\mathbf S=\mathbf V\mathbf I^*=(100+j200)(10-j5)=1000-j500+j2000+1000=2000+j1500$ VA.</li>
+<li>$P=2000$ W, $Q=1500$ VAR (positive, so inductive), $|S|=2500$ VA.</li>
+<li>$\theta_v-\theta_i=36.87^\circ$, so $\mathrm{PF}=\cos36.87^\circ=0.80$ lagging.</li>
+</ol>
+<div class="answer">$P=2000$ W, $Q=1500$ VAR, $S=2500$ VA, PF $=0.8$ lagging.</div>
+</div></div>
+
+{{fig:x_l2_ex1|Series circuit of problem 2.3.}}
+<div class="example"><div class="eh"><b>Notes problem 2.3</b><span>five elements in series</span></div><div class="eb">
+<p><b>Problem.</b> A $100\angle0^\circ$ V source feeds, in series, $4\ \Omega$, $j3\ \Omega$, $6\ \Omega$, $-j8\ \Omega$ and $2\ \Omega$. Find $\mathbf I$, the three group voltages, the power in each resistor and the power factor.</p>
+<ol class="steps">
+<li>Add real and imaginary parts: $Z=(4+6+2)+j(3-8)=12-j5=13.00\angle-22.62^\circ\ \Omega$.</li>
+<li>$\mathbf I=\dfrac{100}{13.00\angle-22.62^\circ}=7.692\angle22.62^\circ$ A.</li>
+<li>$\mathbf V_1=\mathbf I(4+j3)=38.46\angle59.49^\circ$ V; $\mathbf V_2=\mathbf I(6-j8)=76.92\angle-30.51^\circ$ V; $\mathbf V_3=\mathbf I(2)=15.38\angle22.62^\circ$ V.</li>
+<li>$P=|I|^2R$: $4\ \Omega\to236.7$ W, $6\ \Omega\to355.0$ W, $2\ \Omega\to118.3$ W; total $710.06$ W. Check: $VI\cos\theta=100(7.692)(0.923)=710.1$ W.</li>
+<li>$\mathrm{PF}=\cos22.62^\circ=12/13=0.9231$, leading, because the net reactance is capacitive.</li>
+</ol>
+<div class="answer">$I=7.692\angle22.62^\circ$ A, $P=710.1$ W, PF $=0.923$ leading.</div>
+<p class="note">The notes quote $7.7\angle22.62^\circ$ A and therefore $711$ W. That comes from rounding the current to $7.7$ A; the exact total is $710.06$ W.</p>
+</div></div>
+
+{{fig:x_l2_ex2|Circuit of problem 2.4 with the five meter readings.}}
+<div class="example"><div class="eh"><b>Notes problem 2.4</b><span>finding unknown values from voltmeter readings (an exam-style problem)</span></div><div class="eb">
+<p><b>Problem.</b> A resistor $R$, a coil (resistance $r$ and inductance $L$) and a $50\ \mu$F capacitor are in series. An ammeter reads $35$ A and the voltmeters read: across $R$, $25$ V; across the coil, $40$ V; across $R$ and the coil together, $50$ V; across the capacitor, $45$ V. Find $R$, $r$, $L$, the supply frequency, the supply voltage, the power factor and the power.</p>
+<ol class="steps">
+<li>$R=\dfrac{25}{35}=0.714\ \Omega$. The capacitor: $X_C=\dfrac{45}{35}=1.2857\ \Omega$, and $X_C=\dfrac1{\omega C}\Rightarrow\omega=\dfrac1{50\times10^{-6}\times1.2857}=15555.6$ rad/s, so $f=2475.7$ Hz.</li>
+<li>Take $\mathbf I$ as the reference. The three voltages $25$, $40$, $50$ form a triangle: $V_3^2=V_1^2+V_2^2$ is not true, so use the cosine rule for the angle $\theta$ between $\mathbf V_3$ (the $R$+coil voltage) and $\mathbf I$: $\cos\theta=\dfrac{50^2+25^2-40^2}{2\cdot50\cdot25}=0.61$, so $\theta=52.41^\circ$.</li>
+<li>Resolve $\mathbf V_3$: along $\mathbf I$ it is $50\cos\theta=30.50$ V, so the coil's resistive drop is $V_r=30.5-25=5.50$ V. The inductive part is $V_L=50\sin\theta=39.62$ V. (Check: $\sqrt{5.50^2+39.62^2}=40$ V ✓.)</li>
+<li>$r=\dfrac{5.50}{35}=0.157\ \Omega$ and $L=\dfrac{V_L}{I\omega}=\dfrac{39.62}{35\times15555.6}=0.0728$ mH.</li>
+<li>Total voltage: resistive part $25+5.50=30.5$ V, net reactive part $39.62-45=-5.38$ V, so $V=\sqrt{30.5^2+5.38^2}=30.97$ V.</li>
+<li>$\mathrm{PF}=\dfrac{30.5}{30.97}=0.9848$ leading (the capacitor wins). $P=I^2(R+r)=35^2(0.714+0.157)=1068$ W.</li>
+</ol>
+<div class="answer">$R=0.714\ \Omega$, $r=0.157\ \Omega$, $L=0.073$ mH, $f=2476$ Hz, $V\approx31$ V, PF $=0.9848$ leading, $P\approx1068$ W.</div>
+</div></div>
+
+{{fig:x_l2_ex2ph|Phasor diagram of problem 2.4, built from the meter readings alone.}}
+
+<div class="example"><div class="eh"><b>Notes problem 2.5</b><span>power-factor correction with a capacitor</span></div><div class="eb">
+<p><b>Problem.</b> A load takes $10$ kVA at power factor $0.8$ lagging from a $231$ V, $50$ Hz supply. (a) Find the capacitor that raises the overall power factor to $0.95$ lagging. (b) Find the supply current before and after.</p>
+<ol class="steps">
+<li>Load: $P=10\,000\times0.8=8000$ W and $Q=10\,000\times0.6=6000$ VAR. Before: $I=\dfrac{10\,000}{231}=43.29$ A.</li>
+<li>Target: $\cos\phi=0.95\Rightarrow\tan\phi=0.3287$, so the supply may keep only $Q_{new}=8000\times0.3287=2629.5$ VAR.</li>
+<li>The capacitor must cancel $Q_C=6000-2629.5=3370.5$ VAR.</li>
+<li>$Q_C=V^2\omega C\Rightarrow C=\dfrac{3370.5}{231^2\times2\pi\times50}=201.1\ \mu$F.</li>
+<li>After: $S=\dfrac{8000}{0.95}=8421$ VA so $I=\dfrac{8000}{0.95\times231}=36.45$ A. The capacitor current is $\dfrac{3370.5}{231}=14.59$ A.</li>
+</ol>
+<div class="answer">$C\approx201\ \mu$F; supply current falls from $43.29$ A to $36.45$ A.</div>
+<p class="note">The real power stays at 8 kW, so the lower current means smaller losses in the supply lines. This is why factories correct their power factor.</p>
+</div></div>
+
+{{fig:x_l2_ex4|Parallel circuit of problem 2.6.}}
+<div class="example"><div class="eh"><b>Notes problem 2.6</b><span>two parallel branches</span></div><div class="eb">
+<p><b>Problem.</b> A $100\angle0^\circ$ V source feeds branch 1, $Z_1=6+j8\ \Omega$, in parallel with branch 2, $Z_2=4-j3\ \Omega$. Find the branch currents, total current, admittances, power factor and power.</p>
+<ol class="steps">
+<li>$\mathbf I_1=\dfrac{100}{6+j8}=10.00\angle-53.13^\circ$ A and $\mathbf I_2=\dfrac{100}{4-j3}=20.00\angle36.87^\circ$ A.</li>
+<li>$\mathbf I=\mathbf I_1+\mathbf I_2=(6.0-j8.0)+(16.0+j12.0)=22.0+j4.0=22.36\angle10.30^\circ$ A.</li>
+<li>$\mathbf Y_1=\dfrac1{6+j8}=0.06-j0.08$ S, $\mathbf Y_2=0.16+j0.12$ S, $\mathbf Y=0.22+j0.04$ S. The conductances are $0.06$ and $0.16$ S and the susceptances $-0.08$ (inductive) and $+0.12$ (capacitive).</li>
+<li>The total susceptance is positive, so the circuit is capacitive: $\mathrm{PF}=\cos(10.30^\circ)=0.9839$ leading.</li>
+<li>$P=V^2G=100^2\times0.22=2200$ W (check: $10^2\times6+20^2\times4=600+1600$ W).</li>
+</ol>
+<div class="answer">$\mathbf I=22.36\angle10.30^\circ$ A, $\mathbf Y=0.22+j0.04$ S, PF $=0.9839$ leading, $P=2200$ W.</div>
+</div></div>
+
+{{fig:x_l2_ex5|Circuit of problem 2.7.}}
+<div class="example"><div class="eh"><b>Notes problem 2.7</b><span>series impedance feeding a parallel pair</span></div><div class="eb">
+<p><b>Problem.</b> A $100\angle0^\circ$ V source drives $Z_{ef}=1.6+j7.2\ \Omega$ in series with the parallel pair $Z_{ab}=6-j8\ \Omega$ and $Z_{cd}=4+j3\ \Omega$. Find the total current, the voltage across each part and each branch current, and check the power.</p>
+<ol class="steps">
+<li>$\mathbf Z_{fg}=\dfrac{(6-j8)(4+j3)}{(6-j8)+(4+j3)}=4.40+j0.80\ \Omega$ (admittance form: $0.06+j0.08+0.16-j0.12=0.22-j0.04$ S).</li>
+<li>$\mathbf Z_T=(1.6+j7.2)+(4.4+j0.8)=6.0+j8.0=10.00\angle53.13^\circ\ \Omega$.</li>
+<li>$\mathbf I=10.00\angle-53.13^\circ$ A, so PF $=\cos53.13^\circ=0.6$ lagging and $P=100\times10\times0.6=600$ W.</li>
+<li>$\mathbf V_{fg}=\mathbf I\mathbf Z_{fg}=44.72\angle-42.83^\circ$ V and $\mathbf V_{ef}=\mathbf I\mathbf Z_{ef}=73.76\angle24.34^\circ$ V.</li>
+<li>$\mathbf I_{ab}=\mathbf V_{fg}/Z_{ab}=4.47\angle10.30^\circ$ A and $\mathbf I_{cd}=\mathbf V_{fg}/Z_{cd}=8.94\angle-79.70^\circ$ A.</li>
+<li>Powers: $P_{ab}=|I_{ab}|^2(6)=120$ W, $P_{cd}=|I_{cd}|^2(4)=320$ W, $P_{ef}=10^2(1.6)=160$ W. Sum $=600$ W ✓.</li>
+</ol>
+<div class="answer">$\mathbf I=10.00\angle-53.13^\circ$ A, PF $=0.6$ lagging, $P=600$ W.</div>
+</div></div>
+
+{{fig:x_l2_ex6|Circuit of problem 2.8. The load is the 50 Ω resistor with the −j25 Ω capacitor.}}
+<div class="example"><div class="eh"><b>Notes problem 2.8</b><span>series-parallel network with a load inside one branch</span></div><div class="eb">
+<p><b>Problem.</b> A $120$ V, $60$ Hz source feeds an inductor ($X=40\ \Omega$) in series with two parallel branches. Branch A: $100\ \Omega$ and a capacitor of $70\ \Omega$. Branch B: $30\ \Omega$, then the load $R_L=50\ \Omega$ in series with $X_{CL}=25\ \Omega$, then an inductor $X=60\ \Omega$ and $100\ \Omega$. Find the source current, the load current and voltage, the load $P$ and $Q$, and the total $S$.</p>
+<ol class="steps">
+<li>Branch A: $Z_A=100-j70$. Branch B: $Z_B=(30+50+100)+j(-25+60)=180+j35\ \Omega$.</li>
+<li>$Z_p=Z_A\|Z_B=75.9-j23.0\ \Omega$ and $Z_{eq}=j40+Z_p=75.9+j17.0\ \Omega$.</li>
+<li>$\mathbf I=\dfrac{120}{75.9+j17.0}=1.543\angle-12.61^\circ$ A. The parallel voltage is $\mathbf V_p=\mathbf I Z_p=122.37\angle-29.48^\circ$ V.</li>
+<li>Load current (through branch B): $\mathbf I_L=\mathbf V_p/Z_B=0.667\angle-40.48^\circ$ A.</li>
+<li>Load voltage: $\mathbf V_L=\mathbf I_L(50-j25)=37.30\angle-67.05^\circ$ V.</li>
+<li>Load power: $P_L=|I_L|^2(50)=22.26$ W and $Q_L=-|I_L|^2(25)=-11.13$ VAR (capacitive).</li>
+<li>Whole circuit: $\mathbf S=\mathbf E\mathbf I^*=180.6+j40.4$ VA, so $P=180.6$ W, $Q=40.4$ VAR inductive, $|S|=185.1$ VA.</li>
+</ol>
+<div class="answer">$I=1.543$ A, $I_L=0.667$ A, $V_L=37.30$ V, $P_L=22.26$ W, $Q_L=-11.13$ VAR; whole circuit $S=185.1$ VA.</div>
+<p class="note">The notes truncate $I_L$ to $0.66$ A early on, which makes their load numbers ($36.89$ V, $21.77$ W, $-10.88$ VAR) slightly low. The values above use the unrounded current.</p>
+</div></div>
+
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">7</span>Recap and self-check</h2>
+<h2><span class="n">8</span>Recap and self-check</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Idea</th><th>Formula / rule</th></tr>
 <tr><td>Inductor</td><td>$Z_L=j\omega L$; voltage leads current by 90° (ELI)</td></tr>

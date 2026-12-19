@@ -241,8 +241,121 @@ It is not enough for the magnitudes to match; the angles must match too. This is
 <p>The balanced shortcut needs equal <b>complex</b> impedances. Three impedances that all have $|Z|=10\ \Omega$ but different angles (say 10∠0°, 10∠30°, 10∠60°) are <i>not</i> balanced, and you must use the full formula.</p></div>
 </section>
 
+<section class="sec" id="s-notes">
+<h2><span class="n">6</span>More worked problems from the class notes</h2>
+<p>Problems taken from the handwritten notes on source conversion, mesh, nodal and supernode methods, and Δ–Y reduction. All values below were solved by computer; where the notes disagree, that is flagged.</p>
+
+<div class="example"><div class="eh"><b>Notes problem 3.1</b><span>four source conversions</span></div><div class="eb">
+<p><b>Problem.</b> Convert each source to its equivalent. (a) A voltage source $100\angle0^\circ$ V in series with $Z=3+j4\ \Omega$. (b) A current source $10\angle60^\circ$ A in parallel with a capacitor of $4\ \Omega$ and an inductor of $6\ \Omega$. (c) A source $20V_x$ with $V_x=120\angle0^\circ$ V in series with $5$ k$\Omega$. (d) A current source $100I_x$ with $I_x=80$ mA in parallel with $40\ \Omega$.</p>
+<ol class="steps">
+<li>(a) $\mathbf I=\mathbf E/Z=\dfrac{100\angle0^\circ}{5\angle53.13^\circ}=20.00\angle-53.13^\circ$ A, in parallel with the same $Z$.</li>
+<li>(b) The parallel impedance is $(-j4)\|(j6)=\dfrac{(-j4)(j6)}{j2}=-j12=12\angle-90^\circ\ \Omega$. Then $\mathbf E=\mathbf I Z=(10\angle60^\circ)(12\angle-90^\circ)=120\angle-30.00^\circ$ V in series with $12\angle-90^\circ\ \Omega$.</li>
+<li>(c) The controlling voltage is known, so the source is $20\times120=2400$ V. Converting: $I=\dfrac{2400}{5000}=0.48$ A in parallel with $5$ k$\Omega$.</li>
+<li>(d) The source is a current $100I_x=100\times0.08=8$ A (the gain is dimensionless). With $Z=40\ \Omega$ in parallel, $E=IZ=8\times40=320$ V in series with $40\ \Omega$.</li>
+</ol>
+<div class="answer">(a) $20\angle-53.13^\circ$ A $\|\ 3+j4\ \Omega$; (b) $120\angle-30^\circ$ V in series with $12\angle-90^\circ\ \Omega$; (c) $0.48$ A $\|\ 5$ k$\Omega$; (d) $320$ V in series with $40\ \Omega$.</div>
+<p class="note">Rule of thumb: voltage source in series with $Z$ ↔ current source $E/Z$ in parallel with $Z$. A <i>dependent</i> source converts the same way, as long as its controlling quantity is not inside the part being converted.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.2</b><span>two-mesh circuit with a sine source in each mesh</span></div><div class="eb">
+<p><b>Problem.</b> Mesh 1 has $\mathbf E_1=2\angle0^\circ$ V and $Z_1=j2\ \Omega$. The shared branch is $Z_2=4\ \Omega$. Mesh 2 has $Z_3=-j1\ \Omega$ and $\mathbf E_2=6\angle0^\circ$ V. Both mesh currents are taken clockwise. Find $\mathbf I_1$ and $\mathbf I_2$.</p>
+<ol class="steps">
+<li>KVL, mesh 1: $(Z_1+Z_2)\mathbf I_1-Z_2\mathbf I_2=\mathbf E_1$, that is $(4+j2)\mathbf I_1-4\mathbf I_2=2$.</li>
+<li>Mesh 2 (with the sign convention of the notes): $Z_2\mathbf I_1-(Z_2+Z_3)\mathbf I_2=\mathbf E_2$, that is $4\mathbf I_1-(4-j1)\mathbf I_2=6$.</li>
+<li>Determinant: $\Delta=(4+j2)(-(4-j1))-(-4)(4)=-(16-j4+j8+2)+16=-2-j4$.</li>
+<li>Cramer's rule gives $\mathbf I_1=3.61\angle123.69^\circ$ A and $\mathbf I_2=4.47\angle153.43^\circ$ A.</li>
+</ol>
+<div class="answer">$\mathbf I_1=3.61\angle123.69^\circ$ A, $\mathbf I_2=4.47\angle153.43^\circ$ A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.3</b><span>mesh analysis with a current source on the outside</span></div><div class="eb">
+<p><b>Problem.</b> Find $\mathbf I_o$ in a circuit whose three meshes give (after the $5$ A source fixes $\mathbf I_3=5$ A) the two equations $(8+j8)\mathbf I_1+j2\mathbf I_2=j50$ and $j2\mathbf I_1+(4-j4)\mathbf I_2=-j30$, with $\mathbf I_o=-\mathbf I_2$.</p>
+<ol class="steps">
+<li>$\Delta=(8+j8)(4-j4)-(j2)(j2)=64+4=68$.</li>
+<li>$\mathbf I_1=\dfrac{j50(4-j4)-j2(-j30)}{68}=3.59\angle55.01^\circ$ A and $\mathbf I_2=\dfrac{(8+j8)(-j30)-j2(j50)}{68}=6.12\angle-35.22^\circ$ A.</li>
+<li>$\mathbf I_o=-\mathbf I_2=6.12\angle144.78^\circ$ A.</li>
+</ol>
+<div class="answer">$\mathbf I_o=6.12\angle144.78^\circ$ A.</div>
+<p class="note">The same current is found by superposition in Lecture 4 (problem 4.3), which is a good independent check.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.4</b><span>supermesh with current sources</span></div><div class="eb">
+<p><b>Problem.</b> A circuit with a $10\angle0^\circ$ V source and two current sources ($3$ A in the outer mesh and $4$ A shared between meshes 3 and 4) reduces, after applying the current-source constraints, to $(8-j2)\mathbf I_1-8\mathbf I_3=10+j6$ and $-8\mathbf I_1+(14+j)\mathbf I_3=-24-j35$. Find $\mathbf V_o$, the voltage across the $-j2\ \Omega$ capacitor, whose current is $\mathbf I_1-\mathbf I_2$ with $\mathbf I_2=-3$ A.</p>
+<ol class="steps">
+<li>$\Delta=(8-j2)(14+j)-64=50-j20=53.85\angle-21.80^\circ$.</li>
+<li>$\mathbf I_1=3.618\angle-85.52^\circ$ A and $\mathbf I_3=4.806\angle-112.89^\circ$ A.</li>
+<li>$\mathbf V_o=-j2(\mathbf I_1-\mathbf I_2)=-j2(\mathbf I_1+3)=-7.214-j6.566=9.754\angle-137.69^\circ$ V.</li>
+</ol>
+<div class="answer">$\mathbf V_o=9.754\angle-137.69^\circ$ V.</div>
+<p class="note">A current source that sits between two meshes lets you write one KVL equation around the combined “supermesh” and one KCL constraint, instead of introducing an unknown source voltage.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.5</b><span>nodal analysis with an inductor and a capacitor</span></div><div class="eb">
+<p><b>Problem.</b> $\mathbf E=12\angle0^\circ$ V feeds node 1 through $0.5$ k$\Omega$. Node 1 has $X_L=10$ k$\Omega$ to ground and is joined to node 2 by $2$ k$\Omega$. Node 2 has $X_C=5$ k$\Omega$ to ground and a $4$ mA current source drawing current out of the node. Find the voltage across the inductor.</p>
+<ol class="steps">
+<li>Node 1: $\left(\dfrac1{500}+\dfrac1{2000}+\dfrac1{j10\,000}\right)\mathbf V_1-\dfrac1{2000}\mathbf V_2=\dfrac{12}{500}$, i.e. $(2.5-j0.1)\,\mathrm{mS}\;\mathbf V_1-0.5\,\mathrm{mS}\;\mathbf V_2=24$ mA.</li>
+<li>Node 2 (the source pulls $4$ mA out of the node): $-\dfrac1{2000}\mathbf V_1+\left(\dfrac1{2000}+\dfrac1{-j5000}\right)\mathbf V_2=-0.004$. Multiplying by $-1$ to match the notes: $0.5\,\mathrm{mS}\;\mathbf V_1-(0.5+j0.2)\,\mathrm{mS}\;\mathbf V_2=4$ mA.</li>
+<li>Solving the pair: $\mathbf V_1=9.95\angle1.84^\circ$ V, which is the inductor voltage.</li>
+</ol>
+<div class="answer">$\mathbf V_L=9.95\angle1.84^\circ$ V.</div>
+<p class="note">The notes give $9.958\angle1.88^\circ$ V because intermediate values were rounded; the unrounded solution is $9.95\angle1.84^\circ$ V.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.6</b><span>nodal analysis with a dependent current source</span></div><div class="eb">
+<p><b>Problem.</b> $20\cos4t$ V drives $10\ \Omega$ into node 1. At $\omega=4$: a $0.1$ F capacitor ($-j2.5\ \Omega$) from node 1 to ground, a $1$ H inductor ($j4\ \Omega$) between nodes 1 and 2, and a $0.5$ H inductor ($j2\ \Omega$) from node 2 to ground, with a dependent current source $2i_x$ injected into node 2, where $i_x$ is the current in the capacitor. Find $i_x$.</p>
+<ol class="steps">
+<li>Phasor source: $20\angle0^\circ$ V. The controlling current is $\mathbf I_x=\mathbf V_1/(-j2.5)$.</li>
+<li>Node 1: $\dfrac{20-\mathbf V_1}{10}=\dfrac{\mathbf V_1}{-j2.5}+\dfrac{\mathbf V_1-\mathbf V_2}{j4}$.</li>
+<li>Node 2: $2\mathbf I_x+\dfrac{\mathbf V_1-\mathbf V_2}{j4}=\dfrac{\mathbf V_2}{j2}$. Substitute $\mathbf I_x$ so only $\mathbf V_1,\mathbf V_2$ remain.</li>
+<li>Solving: $\mathbf V_1=18.97\angle18.43^\circ$ V and $\mathbf V_2=13.91\angle-161.57^\circ$ V.</li>
+<li>$\mathbf I_x=\dfrac{\mathbf V_1}{-j2.5}=7.589\angle108.43^\circ$ A, so $i_x=7.589\cos(4t+108.43^\circ)$ A.</li>
+</ol>
+<div class="answer">$i_x=7.589\cos(4t+108.43^\circ)$ A.</div>
+<p class="note">The notes write the phase as $108.58^\circ$ (and $V_1$ as $18.98\angle18.58^\circ$). The exact angle is $108.43^\circ$, which is $90^\circ$ plus the $18.43^\circ$ of $\mathbf V_1$.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.7</b><span>supernode around a voltage source</span></div><div class="eb">
+<p><b>Problem.</b> A $10\angle45^\circ$ V source joins node 1 (positive side) to node 2. A $4\ \Omega$ resistor also joins nodes 1 and 2. Node 1 has $-j3\ \Omega$ to ground and a $3\angle0^\circ$ A source feeding into it; node 2 has $j6\ \Omega$ and $12\ \Omega$ to ground. Find $\mathbf V_1$ and $\mathbf V_2$.</p>
+<ol class="steps">
+<li>The voltage source makes nodes 1 and 2 one <b>supernode</b>: $\mathbf V_1=\mathbf V_2+10\angle45^\circ$. The $4\ \Omega$ resistor is inside the supernode, so its current drops out of the supernode KCL.</li>
+<li>KCL on the supernode: $3=\dfrac{\mathbf V_1}{-j3}+\dfrac{\mathbf V_2}{j6}+\dfrac{\mathbf V_2}{12}$.</li>
+<li>Substitute $\mathbf V_1$ and collect: $\mathbf V_2\left(\dfrac1{-j3}+\dfrac1{j6}+\dfrac1{12}\right)=3-\dfrac{10\angle45^\circ}{-j3}$, which gives $\mathbf V_2=31.41\angle-87.18^\circ$ V.</li>
+<li>$\mathbf V_1=\mathbf V_2+10\angle45^\circ=25.78\angle-70.48^\circ$ V.</li>
+</ol>
+<div class="answer">$\mathbf V_1=25.78\angle-70.48^\circ$ V, $\mathbf V_2=31.41\angle-87.18^\circ$ V.</div>
+<p class="note">Check: substituting back, the three currents leaving the supernode add up to exactly $3\angle0^\circ$ A.</p>
+</div></div>
+
+<div class="callout warn"><span class="ct">A slip to avoid in the class notes</span><p>The notes give $\mathbf V_2=31.71\angle-86.88^\circ$ V and $\mathbf V_1=26.15\angle-70.08^\circ$ V for this circuit. Substituting those back does not return $3$ A into the supernode, so they are slightly off; the values worked out here do.</p></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.8</b><span>bridge network reduced with a Δ–Y transformation</span></div><div class="eb">
+<p><b>Problem.</b> The bridge in the notes contains a delta made of $Z_A=-j4\ \Omega$, $Z_B=-j4\ \Omega$ and $Z_C=3+j4\ \Omega$. After the transformation, the star legs continue through $2\ \Omega$ and $3\ \Omega$ resistors to the output terminals. Find $Z_T$.</p>
+<ol class="steps">
+<li>$Z_A+Z_B+Z_C=3-j4$. Each star leg is the product of the two delta impedances beside it divided by this sum.</li>
+<li>$Z_1=\dfrac{Z_BZ_C}{3-j4}=3.84+j1.12$, $Z_2=\dfrac{Z_AZ_C}{3-j4}=3.84+j1.12$, $Z_3=\dfrac{Z_AZ_B}{3-j4}=-1.92-j2.56\ \Omega$.</li>
+<li>Add the series resistors: $Z_1+2=5.84+j1.12$ and $Z_2+3=6.84+j1.12\ \Omega$.</li>
+<li>Those two are in parallel: $\dfrac{(Z_1+2)(Z_2+3)}{(Z_1+2)+(Z_2+3)}=3.15+j0.56\ \Omega$.</li>
+<li>Add the remaining star leg: $Z_T=Z_3+3.15+j0.56=1.231-j1.997=2.346\angle-58.35^\circ\ \Omega$.</li>
+</ol>
+<div class="answer">$Z_T=2.346\angle-58.35^\circ\ \Omega$ (capacitive).</div>
+<p class="note">Reading the figure in the notes: the capacitors and the $3+j4$ branch form the delta; the $2\ \Omega$ and $3\ \Omega$ resistors are the series legs. The notes quote $2.35\angle-58.41^\circ\ \Omega$.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 3.9</b><span>balanced Δ and Y in one network, solved two ways</span></div><div class="eb">
+<p><b>Problem.</b> A balanced delta of $3+j6\ \Omega$ per side is connected between nodes a, b, c, and a balanced star of $1+j2\ \Omega$ per leg joins the same nodes to a centre point d. Find the equivalent impedance between two terminals as the notes do.</p>
+<ol class="steps">
+<li>Method 1, everything to star: $Z_Y=Z_\Delta/3=1+j2\ \Omega$. Two identical star legs in parallel make $0.5+j1\ \Omega$, and the other two legs seen from the same terminals add another $0.5+j1\ \Omega$.</li>
+<li>So $Z_T=(0.5+j1)+(0.5+j1)=1+j2\ \Omega$.</li>
+<li>Method 2, everything to delta: the star becomes $3(1+j2)=3+j6\ \Omega$ per side, so each side of the network is a delta of $3+j6\ \Omega$ in parallel with another $3+j6\ \Omega$, which is $1.5+j3\ \Omega$ per side. The same two-terminal reduction on this delta again gives $Z_T=1+j2\ \Omega$.</li>
+</ol>
+<div class="answer">$Z_T=1+j2\ \Omega$ by either route.</div>
+<p class="note">When a network is balanced, converting everything to one form (all Y or all Δ) is the fastest route, and the two methods must agree.</p>
+</div></div>
+
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">6</span>Recap and quiz</h2>
+<h2><span class="n">7</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Idea</th><th>Rule</th></tr>
 <tr><td>Independent / dependent</td><td>circle = fixed; diamond = $\mu V_x,\ gV_x,\ rI_x,\ \beta I_x$</td></tr>

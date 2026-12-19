@@ -381,8 +381,75 @@ $$\eta=\frac{xS\cos\varphi}{xS\cos\varphi+P_c+x^2P_{cu}}\qquad
 </div></div>
 </section>
 
+<section class="sec" id="s-notes">
+<h2><span class="n">8</span>More worked problems from the class notes</h2>
+<p>Problems from the handwritten notes on ideal and real transformers, all recomputed by machine.</p>
+
+<div class="example"><div class="eh"><b>Notes problem 5.1</b><span>ideal transformer: voltage and current ratios</span></div><div class="eb">
+<p><b>Problem.</b> An ideal transformer has $N_p/N_s=8/1$. The primary current is $3$ A and the primary voltage is $240$ V. Find $V_2$ and $I_2$.</p>
+<ol class="steps">
+<li>Voltage ratio: $\dfrac{V_1}{V_2}=a=8$, so $V_2=\dfrac{240}{8}=30$ V.</li>
+<li>Current ratio: $\dfrac{I_1}{I_2}=\dfrac1a$, so $I_2=aI_1=8\times3=24$ A.</li>
+<li>Check: $V_1I_1=720$ VA and $V_2I_2=720$ VA ✓.</li>
+</ol>
+<div class="answer">$V_2=30$ V, $I_2=24$ A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 5.2</b><span>rated kVA, load resistance and primary current</span></div><div class="eb">
+<p><b>Problem.</b> A $5$ kVA ideal transformer has turns ratio $10:1$ and a $2.5$ kV primary. Find (a) $V_2$ and $I_2$ at full load, (b) the load resistance, (c) the primary current.</p>
+<ol class="steps">
+<li>(a) $V_2=\dfrac{2500}{10}=250$ V. At rated load $I_2=\dfrac{5000}{250}=20$ A.</li>
+<li>(b) $R=\dfrac{V_2}{I_2}=\dfrac{250}{20}=12.5\ \Omega$.</li>
+<li>(c) $I_1=\dfrac{I_2}{10}=2$ A (check: $5000/2500=2$ A ✓).</li>
+</ol>
+<div class="answer">$V_2=250$ V, $I_2=20$ A, $R=12.5\ \Omega$, $I_1=2$ A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 5.3</b><span>coupled coils: mutual inductance and induced voltages</span></div><div class="eb">
+<p><b>Problem.</b> Two coils have $L_p=200$ mH, $L_s=800$ mH, coupling coefficient $k=0.6$, $N_p=50$ and $N_s=100$. (a) Find $M$. If the primary flux changes at $0.45$ Wb/s, find (b) $e_p$ and (c) $e_s$. If instead the primary current changes at $0.2$ A/ms, find (d) $e_p$ and $e_s$.</p>
+<ol class="steps">
+<li>(a) $M=k\sqrt{L_pL_s}=0.6\sqrt{0.2\times0.8}=0.24$ H $=240$ mH.</li>
+<li>(b) $e_p=N_p\dfrac{d\Phi_p}{dt}=50\times0.45=22.5$ V.</li>
+<li>(c) Only a fraction $k$ of the flux links the secondary: $e_s=kN_s\dfrac{d\Phi_p}{dt}=0.6\times100\times0.45=27$ V.</li>
+<li>(d) $\dfrac{di_p}{dt}=0.2$ A/ms $=200$ A/s, so $e_p=L_p\dfrac{di_p}{dt}=0.2\times200=40$ V and $e_s=M\dfrac{di_p}{dt}=0.24\times200=48$ V.</li>
+</ol>
+<div class="answer">$M=240$ mH, $e_p=22.5$ V, $e_s=27$ V; with the current form, $e_p=40$ V and $e_s=48$ V.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 5.4</b><span>iron-core transformer: peak flux and secondary turns</span></div><div class="eb">
+<p><b>Problem.</b> An iron-core transformer has $E_p=200$ V, $E_s=2400$ V, $N_p=50$ and $f=60$ Hz. Find (a) the peak core flux, (b) $N_s$.</p>
+<ol class="steps">
+<li>(a) $E_p=4.44fN_p\Phi_m\Rightarrow\Phi_m=\dfrac{200}{4.44\times60\times50}=15.02$ mWb.</li>
+<li>(b) $N_s=N_p\dfrac{E_s}{E_p}=50\times\dfrac{2400}{200}=600$ turns.</li>
+</ol>
+<div class="answer">$\Phi_m=15.02$ mWb, $N_s=600$.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 5.5</b><span>impedance reflected to the primary</span></div><div class="eb">
+<p><b>Problem.</b> A transformer has $N_p=40$, $N_s=5$. A $2$ k$\Omega$ load draws $I_s=100$ mA. Find (a) $I_p$ and the generator voltage, (b) the impedance seen by the generator.</p>
+<ol class="steps">
+<li>$a=N_p/N_s=8$.</li>
+<li>(a) $I_p=I_s/a=\dfrac{100}{8}=12.5$ mA. Load voltage $V_s=I_sZ_L=0.1\times2000=200$ V, so $V_g=aV_s=1600$ V.</li>
+<li>(b) $Z_p=a^2Z_L=64\times2000=128$ k$\Omega$ (check: $1600/0.0125=128$ k$\Omega$ ✓).</li>
+</ol>
+<div class="answer">$I_p=12.5$ mA, $V_g=1600$ V, $Z_p=128$ k$\Omega$.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 5.6</b><span>equivalent circuit referred to the primary, with voltage regulation</span></div><div class="eb">
+<p><b>Problem.</b> A transformer has $R_p=R_s=1\ \Omega$, $X_p=X_s=2\ \Omega$, $a=2$, and a $60\ \Omega$ resistive load. The primary current is $10\angle0^\circ$ A. Find (a) $R_e$ and $X_e$, (b) the load voltage, (c) the generator voltage, (d) the difference compared with an ideal transformer.</p>
+<ol class="steps">
+<li>(a) Refer the secondary values to the primary: $R_e=R_p+a^2R_s=1+4=5\ \Omega$ and $X_e=X_p+a^2X_s=2+8=10\ \Omega$.</li>
+<li>(b) The referred load is $a^2R_L=4\times60=240\ \Omega$. Referred load voltage $aV_L=I_p(240)=2400$ V, so $V_L=1200$ V.</li>
+<li>(c) $\mathbf V_g=\mathbf I_p(R_e+a^2R_L+jX_e)=10(245+j10)=2450+j100=2452.04\angle2.34^\circ$ V.</li>
+<li>(d) An ideal transformer would need only $2400$ V; the real one needs $2452.04$ V, a difference of $52.04$ V that is dropped across the winding impedance.</li>
+</ol>
+<div class="answer">$R_e=5\ \Omega$, $X_e=10\ \Omega$, $V_L=1200$ V, $V_g=2452.04\angle2.34^\circ$ V.</div>
+</div></div>
+
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">8</span>Recap and quiz</h2>
+<h2><span class="n">9</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Topic</th><th>Key result</th></tr>
 <tr><td>Faraday</td><td>$e=N\,d\Phi/dt$; the same $\Phi$ links both coils</td></tr>

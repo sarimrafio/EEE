@@ -32,7 +32,7 @@ OUT = os.path.join(ROOT, 'src', 'generated')
 
 # ---------------------------------------------------------------- diagram registry
 FIGS = {}
-for n in [*range(1, 9), 'qb', 'qb2']:
+for n in [*range(1, 9), 'qb', 'qb2', 'x']:
     try:
         mod = importlib.import_module(f'figs_l{n}' if isinstance(n, int) else f'figs_{n}')
     except ModuleNotFoundError:

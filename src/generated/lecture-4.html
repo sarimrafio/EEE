@@ -187,8 +187,134 @@ $$P_{max}=\frac{|\mathbf V_{Th}|^2}{4R_{Th}}\qquad(\mathbf V_{Th}\text{ in rms})
 </div>
 </section>
 
+<section class="sec" id="s-notes">
+<h2><span class="n">6</span>More worked problems from the class notes</h2>
+<p>Problems from the handwritten notes on superposition, Thévenin, Norton, maximum power and Millman. The values were solved by computer; where the notes round or slip, it is flagged.</p>
+
+<div class="example"><div class="eh"><b>Notes problem 4.1</b><span>superposition with one dc voltage source and one dc current source</span></div><div class="eb">
+<p><b>Problem.</b> A $6$ V source feeds an $8\ \Omega$ resistor leading to a node. A $4\ \Omega$ resistor connects that node to ground, and a $3$ A source also pushes current into the node. Find the node voltage $V$.</p>
+<ol class="steps">
+<li>Switch off the current source (open circuit it). The $6$ V source drives $8\ \Omega$ in series with $4\ \Omega$, so $V_1=6\times\dfrac{4}{8+4}=2$ V.</li>
+<li>Switch off the voltage source (short it). The $3$ A source now sees $8\ \Omega\|4\ \Omega=2.667\ \Omega$, so $V_2=3\times2.667=8$ V.</li>
+<li>Add the two: $V=V_1+V_2=2+8=10$ V.</li>
+</ol>
+<div class="answer">$V=10$ V.</div>
+<p class="note">Check with a single node equation: $\dfrac{V-6}{8}+\dfrac V4=3\Rightarrow3V-6=24\Rightarrow V=10$ V ✓.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.2</b><span>cross-check of mesh result 3.3 by superposition (ac)</span></div><div class="eb">
+<p><b>Problem.</b> The circuit of problem 3.3 has two independent sources: a $20\angle90^\circ$ V source and a $5$ A current source. Find $\mathbf I_o$ by superposition.</p>
+<ol class="steps">
+<li>With the current source open-circuited, the voltage source alone gives $\mathbf I_o'=-2.353+j2.353$ A. (The source sees $-j2$ in series with the parallel of $-j2$ and $8+j10$, then divides current through the $4\ \Omega$ branch.)</li>
+<li>With the voltage source shorted, the $5$ A source alone gives $\mathbf I_o''=-2.647+j1.176$ A.</li>
+<li>Add: $\mathbf I_o=\mathbf I_o'+\mathbf I_o''=-5+j3.529=6.12\angle144.79^\circ$ A.</li>
+</ol>
+<div class="answer">$\mathbf I_o=6.12\angle144.79^\circ$ A, the same as the mesh solution of problem 3.3.</div>
+<p class="note">Two independent methods agreeing is the best check you have in a circuit problem.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.3</b><span>superposition with two ac voltage sources</span></div><div class="eb">
+<p><b>Problem.</b> Two branches carry $\mathbf E_1=10\angle0^\circ$ V with $Z_1=j4\ \Omega$, and $\mathbf E_2=5\angle0^\circ$ V with $Z_3=-j3\ \Omega$. The middle branch is $Z_2=j4\ \Omega$. Find the current $\mathbf I$ in the middle branch (positive downward).</p>
+<ol class="steps">
+<li>$\mathbf E_1$ alone: $Z_2\|Z_3=\dfrac{(j4)(-j3)}{j1}=-j12$, so the source current is $\dfrac{10}{j4-j12}=1.25\angle90.00^\circ$ A and the current down the middle branch is $\mathbf I'=\dfrac{Z_3}{Z_2+Z_3}\mathbf I_s=3.75\angle-90.00^\circ$ A.</li>
+<li>$\mathbf E_2$ alone: $Z_1\|Z_2=j2$, source current $\dfrac5{-j3+j2}=5.00\angle90.00^\circ$ A, and the current in the middle branch is $\mathbf I''=\dfrac{Z_1}{Z_1+Z_2}\mathbf I_s=2.50\angle90.00^\circ$ A, flowing upward.</li>
+<li>The two flow in opposite directions through $Z_2$: $\mathbf I=\mathbf I'-\mathbf I''=-j3.75-j2.5=6.25\angle-90.00^\circ$ A.</li>
+</ol>
+<div class="answer">$\mathbf I=6.25\angle-90.00^\circ$ A (downward).</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.4</b><span>superposition with one voltage and one current source</span></div><div class="eb">
+<p><b>Problem.</b> A $20\angle30^\circ$ V source with $j6\ \Omega$ in series feeds a branch of $6\ \Omega$ in series with $-j8\ \Omega$ (a capacitor). A $2\angle0^\circ$ A current source feeds the node between them. Find the current $\mathbf I$ in the $6\ \Omega$ resistor and the voltage across it.</p>
+<ol class="steps">
+<li>Current source alone (voltage source shorted): the $2$ A divides between $Z_1=j6$ and $Z_2=6-j8$. $\mathbf I'=\dfrac{Z_1}{Z_1+Z_2}(2)=\dfrac{j6}{6-j2}(2)=1.90\angle108.43^\circ$ A.</li>
+<li>Voltage source alone (current source opened): $\mathbf I''=\dfrac{20\angle30^\circ}{Z_1+Z_2}=\dfrac{20\angle30^\circ}{6-j2}=3.16\angle48.43^\circ$ A.</li>
+<li>Add: $\mathbf I=\mathbf I'+\mathbf I''=(-0.60+j1.80)+(2.10+j2.37)=1.50+j4.17=4.43\angle70.22^\circ$ A.</li>
+<li>Voltage across the $6\ \Omega$ resistor: $\mathbf V=6\mathbf I=26.56\angle70.22^\circ$ V.</li>
+</ol>
+<div class="answer">$\mathbf I=4.43\angle70.22^\circ$ A and $\mathbf V_R=26.56\angle70.22^\circ$ V.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.5</b><span>dc source and ac source acting together</span></div><div class="eb">
+<p><b>Problem.</b> A $12$ V dc source feeds a node through $R_2=1$ k$\Omega$. A $4\angle0^\circ$ V (RMS) ac source feeds the same node through $R_1=0.5$ k$\Omega$. The node has $X_C=10$ k$\Omega$ to ground and a load branch of $R_3=3$ k$\Omega$ in series with $X_L=2$ k$\Omega$. Find $v_3$ across $R_3$ and the load power.</p>
+<ol class="steps">
+<li>DC (inductor = short, capacitor = open, ac source = short): $R_1\|R_3=0.429$ k$\Omega$ in parallel at the node, so $V_{3,dc}=12\times\dfrac{0.4286}{1+0.4286}=3.6$ V.</li>
+<li>AC (dc source = short): $Z_2=1\text{ k}\Omega\|(-j10\text{ k}\Omega)=0.995\angle-5.71^\circ$ k$\Omega$, load branch $Z_3=3+j2=3.61\angle33.69^\circ$ k$\Omega$.</li>
+<li>$Z_T=R_1+Z_2\|Z_3=1.311\angle1.55^\circ$ k$\Omega$, so $\mathbf I=3.050\angle-1.55^\circ$ mA, and by current division $\mathbf I_3=0.687\angle-32.74^\circ$ mA.</li>
+<li>$\mathbf V_3=3\text{ k}\Omega\times\mathbf I_3=2.06\angle-32.74^\circ$ V RMS, i.e. a peak of $2.91$ V.</li>
+<li>Total: $v_3=3.6+2.91\sin(\omega t-32.74^\circ)$ V.</li>
+<li>Power: the dc and RMS-ac contributions add (different frequencies): $P=\dfrac{3.6^2}{3000}+\dfrac{2.06^2}{3000}=5.73$ mW.</li>
+</ol>
+<div class="answer">$v_3=3.6+2.91\sin(\omega t-32.74^\circ)$ V and $P=5.73$ mW.</div>
+<p class="note">Superposition applies to <i>voltage and current</i>. Power does not superpose in general, but for sources of different frequencies the average powers do add.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.6</b><span>Thévenin equivalent seen by a resistor</span></div><div class="eb">
+<p><b>Problem.</b> A $10\angle0^\circ$ V source feeds $X_L=8\ \Omega$ in series, then $X_C=2\ \Omega$ across the output, then the $2\ \Omega$ load. Find the Thévenin equivalent seen by the load and the load current.</p>
+<ol class="steps">
+<li>Remove the load. Short the source: $Z_{Th}=j8\|(-j2)=\dfrac{(j8)(-j2)}{j6}=0.000-j2.667\ \Omega=2.67\angle-90^\circ\ \Omega$.</li>
+<li>Open-circuit voltage is the divider across the capacitor: $\mathbf E_{Th}=\dfrac{-j2}{j8-j2}(10)=-3.33\ \mathrm{V}=3.33\angle180^\circ$ V.</li>
+<li>Reconnect the load: $\mathbf I_L=\dfrac{\mathbf E_{Th}}{Z_{Th}+2}=1.000\angle-126.87^\circ$ A.</li>
+</ol>
+<div class="answer">$\mathbf E_{Th}=3.33\angle180^\circ$ V, $Z_{Th}=2.67\angle-90^\circ\ \Omega$, $\mathbf I_L=1.000\angle-126.87^\circ$ A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.7</b><span>Thévenin equivalent at a pair of terminals</span></div><div class="eb">
+<p><b>Problem.</b> A $10\angle0^\circ$ V source with $Z_a=6+j8\ \Omega$ in series feeds, across its output, a shunt branch $Z_b=3-j4\ \Omega$. A further series inductor $Z_c=j5\ \Omega$ leads to terminals a–a′. Find the Thévenin equivalent at a–a′.</p>
+<ol class="steps">
+<li>$Z_{Th}=Z_c+Z_a\|Z_b=j5+\dfrac{(6+j8)(3-j4)}{9+j4}=4.64+j2.94=5.49\angle32.35^\circ\ \Omega$.</li>
+<li>With a–a′ open no current flows in $Z_c$, so $\mathbf E_{Th}$ is the voltage across $Z_b$: $\mathbf E_{Th}=\dfrac{Z_b}{Z_a+Z_b}(10)=5.077\angle-77.09^\circ$ V.</li>
+</ol>
+<div class="answer">$Z_{Th}=5.49\angle32.35^\circ\ \Omega$, $\mathbf E_{Th}=5.077\angle-77.09^\circ$ V.</div>
+<p class="note">The notes go on to connect a second source and a $7\ \Omega$ resistor to these terminals; that last step was not legible in the scan, so only the equivalent itself is given here.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.8</b><span>Norton equivalent seen by a $6\ \Omega$ resistor</span></div><div class="eb">
+<p><b>Problem.</b> A $20\angle0^\circ$ V source with $Z_1=3+j4\ \Omega$ in series feeds a shunt capacitor $Z_2=-j5\ \Omega$, followed by the $6\ \Omega$ load. Find the Norton equivalent and the load current.</p>
+<ol class="steps">
+<li>$Z_N=Z_1\|Z_2=\dfrac{(3+j4)(-j5)}{3-j1}=7.50-j2.50=7.91\angle-18.43^\circ\ \Omega$.</li>
+<li>Short the output: the source current flows through $Z_1$ only (the short bypasses $Z_2$), so $\mathbf I_N=\dfrac{20}{3+j4}=4.00\angle-53.13^\circ$ A.</li>
+<li>Load current by division: $\mathbf I_L=\mathbf I_N\dfrac{Z_N}{Z_N+6}=2.303\angle-61.07^\circ$ A.</li>
+</ol>
+<div class="answer">$\mathbf I_N=4.00\angle-53.13^\circ$ A, $Z_N=7.91\angle-18.43^\circ\ \Omega$, $\mathbf I_L=2.303\angle-61.07^\circ$ A.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.9</b><span>Norton equivalent with a current source</span></div><div class="eb">
+<p><b>Problem.</b> A $3\angle0^\circ$ A source feeds $Z_1=2-j4\ \Omega$ (a $2\ \Omega$ resistor and a $4\ \Omega$ capacitor in parallel-arm form, as in the notes) with $Z_2=1\ \Omega$ in series, and $Z_3=j5\ \Omega$ in the top branch. Find the Norton equivalent across the $7\ \Omega$ capacitor.</p>
+<ol class="steps">
+<li>$Z_N=Z_3\|(Z_1+Z_2)=j5\|(3-j4)=7.50+j2.50=7.91\angle18.43^\circ\ \Omega$.</li>
+<li>The short-circuit current divides between $Z_1$ and the other arm: $\mathbf I_N=\dfrac{Z_1}{Z_1+Z_2}(3)=2.683\angle-10.30^\circ$ A.</li>
+</ol>
+<div class="answer">$\mathbf I_N=2.683\angle-10.30^\circ$ A, $Z_N=7.91\angle18.43^\circ\ \Omega$.</div>
+<p class="note">The figure in the notes was hard to read, so the arrangement above follows the notes' arithmetic exactly (impedances $2-j4$, $1$, $j5$). Check it against your own copy of the figure before relying on it.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.10</b><span>maximum power transfer with a complex load</span></div><div class="eb">
+<p><b>Problem.</b> A $9\angle0^\circ$ V source with $6-j8\ \Omega$ in series feeds a shunt inductor $X_L=8\ \Omega$ and the load $Z_L$. Find $Z_L$ for maximum power and that power.</p>
+<ol class="steps">
+<li>$Z_{Th}=(6-j8)\|(j8)=\dfrac{(6-j8)(j8)}{6}=10.67+j8.00\ \Omega$.</li>
+<li>$\mathbf E_{Th}=\dfrac{j8}{(6-j8)+j8}(9)=12\angle90.00^\circ$ V.</li>
+<li>Maximum power needs $Z_L=Z_{Th}^*=10.67-j8.00\ \Omega$.</li>
+<li>$P_{max}=\dfrac{E_{Th}^2}{4R_{Th}}=\dfrac{12^2}{4\times10.67}=3.375$ W.</li>
+</ol>
+<div class="answer">$Z_L=10.67-j8.00\ \Omega$, $P_{max}=3.38$ W.</div>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 4.11</b><span>Millman's theorem with three batteries in parallel</span></div><div class="eb">
+<p><b>Problem.</b> Three branches are joined in parallel: $10$ V with $5\ \Omega$, $16$ V (opposite polarity) with $4\ \Omega$, and $8$ V with $2\ \Omega$. A $3\ \Omega$ load is connected across them. Find the load current and voltage.</p>
+<ol class="steps">
+<li>Millman: $E_{eq}=\dfrac{\sum E_k/R_k}{\sum1/R_k}=\dfrac{10/5-16/4+8/2}{1/5+1/4+1/2}=\dfrac{2-4+4}{0.95}=\dfrac{2}{0.95}=2.11$ V.</li>
+<li>$R_{eq}=\dfrac1{0.95}=1.05\ \Omega$.</li>
+<li>$I_L=\dfrac{2.105}{1.053+3}=0.52$ A and $V_L=3I_L=1.56$ V.</li>
+</ol>
+<div class="answer">$E_{eq}=2.11$ V, $R_{eq}=1.05\ \Omega$, $I_L=0.52$ A, $V_L=1.56$ V.</div>
+</div></div>
+
+<div class="callout warn"><span class="ct">A slip to avoid in the class notes</span><p>The sum for the numerator is written as $2\,\mathrm A-4\,\mathrm A-4\,\mathrm A$ in the notes. The third branch is a $+8$ V battery with $2\ \Omega$, which supplies $+4$ A, so the correct sum is $2-4+4=2$ A, which is what gives the $2.11$ V result.</p></div>
+
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">6</span>Recap and quiz</h2>
+<h2><span class="n">7</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Theorem</th><th>What it does</th><th>Key rule</th></tr>
 <tr><td>Superposition</td><td>one source at a time, then add</td><td>V source → short, I source → open; add phasors; never add powers</td></tr>

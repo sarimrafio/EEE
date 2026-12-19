@@ -299,8 +299,39 @@ $$H(j\omega)=K\,\frac{(j\omega)^{n}\,(1+j\omega/z_1)(1+j\omega/z_2)\cdots}{(1+j\
 <p>(1) $20\log$ for voltages and currents, $10\log$ for powers. (2) $f_c=1/(2\pi RC)$ for both RC filters; −3 dB and $\pm45^\circ$ at $f_c$. (3) Bandwidth in <b>hertz</b> is $R/2\pi L$, not $R/L$. (4) $f_0=\sqrt{f_1f_2}$. (5) For Bode plots: standard form first, then list the corners, then change the slope by ±20 dB/dec (×multiplicity) at each. (6) Give the slope in dB/decade <i>and</i> say where it changes.</p></div>
 </section>
 
+<section class="sec" id="s-notes">
+<h2><span class="n">6</span>More worked problems from the class notes</h2>
+<p>Problems from the handwritten notes on filters. The cascade band-pass, the band-stop and the Bode example from the notes are already worked in Sections 4 and 5; these are the ones that were not.</p>
+
+<div class="example"><div class="eh"><b>Notes problem 7.1</b><span>series RLC band-pass filter</span></div><div class="eb">
+<p><b>Problem.</b> A series RLC band-pass filter has $L=1$ mH, $C=0.01\ \mu$F, $R=33\ \Omega$ and a coil resistance of $2\ \Omega$. The input is $20$ mV and the output is taken across $R$. Find $f_s$, $Q$, the bandwidth, the maximum output and the output at the cutoff frequencies.</p>
+<ol class="steps">
+<li>$f_s=\dfrac1{2\pi\sqrt{LC}}=50329$ Hz $=50.33$ kHz.</li>
+<li>$Q=\dfrac{\omega_sL}{R+R_l}=\dfrac{2\pi(50329)(10^{-3})}{35}=9.035$.</li>
+<li>$BW=\dfrac{f_s}{Q}=5570$ Hz $=5.57$ kHz. Since $Q>10$ is nearly true, the band edges are about $f_s\pm BW/2=47.5$ and $53.1$ kHz.</li>
+<li>At resonance the reactances cancel and the output is the divider $\dfrac{R}{R+R_l}V_i=\dfrac{33}{35}(20)=18.86$ mV, a gain of $0.943$.</li>
+<li>At the cutoff frequencies the output falls to $0.707\times18.86=13.33$ mV, a gain of $0.667$.</li>
+</ol>
+<div class="answer">$f_s=50.33$ kHz, $Q=9.04$, $BW=5.57$ kHz, $V_{max}=18.86$ mV, $V_o(f_c)=13.33$ mV.</div>
+<p class="note">The gain at resonance is below 1 because the coil's own $2\ \Omega$ takes part of the input voltage.</p>
+</div></div>
+
+<div class="example"><div class="eh"><b>Notes problem 7.2</b><span>first-order RC low-pass and high-pass at half the cutoff</span></div><div class="eb">
+<p><b>Problem.</b> An RC filter has $R=20$ k$\Omega$ and $C=1200$ pF. (a) Find the cutoff frequency. (b) At $f=f_c/2$, find $X_C$ and the gain and phase of the low-pass and high-pass versions.</p>
+<ol class="steps">
+<li>(a) $f_c=\dfrac1{2\pi RC}=\dfrac1{2\pi(20\,000)(1200\times10^{-12})}=6631$ Hz $=6.63$ kHz.</li>
+<li>(b) $f=3315.7$ Hz, so $X_C=\dfrac1{2\pi fC}=40$ k$\Omega$ (twice $R$).</li>
+<li>Low-pass (output across $C$): $A_v=\dfrac1{\sqrt{1+(R/X_C)^2}}=\dfrac1{\sqrt{1+0.25}}=0.894$, phase $-\tan^{-1}(R/X_C)=-26.57^\circ$.</li>
+<li>High-pass (output across $R$): $A_v=\dfrac1{\sqrt{1+(X_C/R)^2}}=\dfrac1{\sqrt5}=0.447$, phase $+\tan^{-1}(X_C/R)=+63.43^\circ$.</li>
+</ol>
+<div class="answer">$f_c=6.63$ kHz; at $f_c/2$: LPF $0.894\angle-26.57^\circ$, HPF $0.447\angle63.43^\circ$.</div>
+<p class="note">The two outputs always add (as phasors) to the input: $0.894\angle-26.57^\circ+0.447\angle63.43^\circ=1\angle0^\circ$.</p>
+</div></div>
+
+</section>
+
 <section class="sec" id="s-recap">
-<h2><span class="n">6</span>Recap and quiz</h2>
+<h2><span class="n">7</span>Recap and quiz</h2>
 <div class="tablewrap"><table class="t">
 <tr><th>Topic</th><th>Key result</th></tr>
 <tr><td>Decibels</td><td>$10\log P_2/P_1$; $20\log V_2/V_1$; ×10 = 20 dB, ×2 = 6 dB, 0.707 = −3 dB; gains in dB add</td></tr>
