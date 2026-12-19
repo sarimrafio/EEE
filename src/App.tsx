@@ -6,20 +6,8 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import {
-  ArrowPathIcon,
-  ArrowsRightLeftIcon,
-  BoltIcon,
-  CpuChipIcon,
-  FunnelIcon,
-  MoonIcon,
-  PuzzlePieceIcon,
-  ShareIcon,
-  SignalIcon,
-  SunIcon,
-  ViewColumnsIcon,
-} from "@heroicons/react/24/outline";
-import type { ComponentType, SVGProps } from "react";
+import { BoltIcon, MoonIcon, SunIcon } from "@heroicons/react/24/outline";
+import { LectureIcon } from "./components/LectureIcons";
 import { AppShell } from "@astryxdesign/core/AppShell";
 import { Button } from "@astryxdesign/core/Button";
 import { LinkProvider } from "@astryxdesign/core/Link";
@@ -41,17 +29,6 @@ import { SiteFooter } from "./components/SiteFooter";
 
 type Mode = "dark" | "light";
 
-/* one icon per lecture, by lecture number: spinning loop, circuit, network of nodes, theorem puzzle, energy passing between coils, resonance waves, filter, three phases */
-const lectureIcons: Record<number, ComponentType<SVGProps<SVGSVGElement>>> = {
-  1: ArrowPathIcon,
-  2: CpuChipIcon,
-  3: ShareIcon,
-  4: PuzzlePieceIcon,
-  5: ArrowsRightLeftIcon,
-  6: SignalIcon,
-  7: FunnelIcon,
-  8: ViewColumnsIcon,
-};
 
 function readMode(): Mode {
   try {
@@ -106,9 +83,8 @@ function Navigation({
           <TopNavMenu
             label="Lectures"
             items={lectures.map((l) => {
-              const Icon = lectureIcons[l.n] ?? BoltIcon;
               return {
-                icon: <Icon className="ic ic-lg" />,
+                icon: <LectureIcon n={l.n} className="ic-lecture" />,
                 title: `${l.n}. ${l.short}`,
                 description: l.built ? l.time : "Coming soon",
                 ...(l.built
