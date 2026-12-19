@@ -427,3 +427,17 @@
 .site-credit p { margin: 0; white-space: nowrap; }
 @media (max-width: 480px) { .site-credit { inset-inline-end: var(--spacing-2); inset-block-end: var(--spacing-2); } }
 @media print { .site-credit { display: none !important; } }
+
+/* long display equations break after = + - like inline ones, instead of shrinking */
+.prose .katex-display > .katex { white-space: normal; max-width: 100%; }
+.prose .katex-display > .katex > .katex-html { display: block; white-space: normal; }
+
+/* narrow tables: one block per row, each cell labelled by its column head */
+.prose table.t.tstack, .prose table.t.tstack tbody, .prose table.t.tstack tr, .prose table.t.tstack td { display: block; width: 100%; box-sizing: border-box; }
+.prose table.t.tstack thead, .prose table.t.tstack tr.tstack-head { display: none; }
+.prose table.t.tstack tr { padding: var(--spacing-2) 0; border-bottom: 1px solid var(--color-border); }
+.prose table.t.tstack tr:last-child { border-bottom: 0; }
+.prose table.t.tstack td { padding: var(--spacing-1) var(--spacing-3); border: 0; background: transparent; }
+.prose table.t.tstack td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.prose table.t.tstack td[data-label=""] { font-weight: 600; }
+.prose table.t.tstack td[data-label=""]::before { content: none; }
