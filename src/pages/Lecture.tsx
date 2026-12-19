@@ -9,6 +9,7 @@ import {Token} from '@astryxdesign/core/Token';
 import {Html} from '../components/Html';
 import {headingsOf, lectures, loadBody} from '../lib/content';
 import {enhance} from '../lib/enhance';
+import {attachZoom} from '../lib/zoom';
 import {useStudied} from '../lib/progress';
 
 export function LecturePage() {
@@ -27,6 +28,8 @@ export function LecturePage() {
   useEffect(() => {
     if (html && lec && bodyRef.current) void enhance(bodyRef.current, lec.n);
   }, [html, lec]);
+
+  useEffect(() => (html && bodyRef.current ? attachZoom(bodyRef.current) : undefined), [html]);
 
   const headings = useMemo(() => (html ? headingsOf(html) : []), [html]);
 

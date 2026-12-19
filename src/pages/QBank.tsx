@@ -5,6 +5,7 @@ import {HStack, VStack} from '@astryxdesign/core/Stack';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {hasQbank, headingsOf, loadBody} from '../lib/content';
 import {enhance} from '../lib/enhance';
+import {attachZoom} from '../lib/zoom';
 
 const ALL = 'all';
 
@@ -17,6 +18,9 @@ export function QBankPage() {
   const [chapter, setChapter] = useState<string>(ALL);
   const [prio, setPrio] = useState<string>(ALL);
   const ref = useRef<HTMLElement>(null);
+  /* hover magnifier and click-to-enlarge on every diagram */
+  useEffect(() => (html && ref.current ? attachZoom(ref.current) : undefined), [html]);
+
   const refitRef = useRef<(() => void) | null>(null);
   const navigate = useNavigate();
   const {hash} = useLocation();
@@ -96,12 +100,69 @@ export function QBankPage() {
         }
       });
     };
-    /* a question column taller than the screen would be cut off while stuck, so it scrolls with the page instead */
+    /* no blank areas: per card, pick the column widths that make the two columns closest in height and let
+       the shorter side stretch to fill; when no ratio gets them close, pin the question beside a long solution */
     const stick = () => {
-      const lefts = [...root.querySelectorAll<HTMLElement>('.qleft')];
-      lefts.forEach((l) => l.classList.remove('qtall'));
-      const tall = lefts.map((l) => mq.matches && l.scrollHeight > window.innerHeight - 64); // all reads, then all writes
-      lefts.forEach((l, i) => l.classList.toggle('qtall', tall[i]));
+      const grids = [...root.querySelectorAll<HTMLElement>('.qgrid')];
+      if (!mq.matches) {
+        grids.forEach((g) => {
+          g.style.removeProperty('--qcols');
+          g.classList.remove('qfill', 'qpin');
+        });
+        return;
+      }
+      const wide = window.innerWidth >= 1060;
+      const options = wide
+        ? ['minmax(0,3fr) minmax(0,8fr)', 'minmax(0,4fr) minmax(0,7fr)', 'minmax(0,5fr) minmax(0,6fr)', 'minmax(0,1fr) minmax(0,1fr)', 'minmax(0,6fr) minmax(0,5fr)', 'minmax(0,7fr) minmax(0,4fr)']
+        : ['minmax(0,5fr) minmax(0,6fr)', 'minmax(0,1fr) minmax(0,1fr)', 'minmax(0,6fr) minmax(0,5fr)'];
+      type Best = {h: number; r: number; hl: number; hr: number; o: string};
+      /* try every column ratio on the given cards (one layout pass per ratio) and return the best for each */
+      const search = (gs: HTMLElement[]): Best[] => {
+        const out: Best[] = gs.map(() => ({h: Infinity, r: 1, hl: 0, hr: 0, o: options[0]}));
+        options.forEach((o) => {
+          gs.forEach((g) => g.style.setProperty('--qcols', o));
+          const hs = gs.map((g) => [(g.firstElementChild as HTMLElement).offsetHeight, (g.lastElementChild as HTMLElement).offsetHeight]);
+          hs.forEach(([hl, hr], i) => {
+            const h = Math.max(hl, hr);
+            if (h < out[i].h - 4) out[i] = {h, r: h / Math.max(1, Math.min(hl, hr)), hl, hr, o};
+          });
+        });
+        return out;
+      };
+      grids.forEach((g) => {
+        g.classList.remove('qfill', 'qpin');
+        // answer diagrams go back under the question before measuring
+        const left = g.firstElementChild as HTMLElement;
+        const right = g.lastElementChild as HTMLElement;
+        right.querySelectorAll<HTMLElement>(':scope > figure[data-sol]').forEach((f) => left.appendChild(f));
+      });
+      let best = search(grids);
+      /* a question column much taller than its solution: send the answer diagrams over to the solution side */
+      const movable = grids.map((g, i) => i).filter((i) => best[i].hl > best[i].hr * 1.3 && grids[i].querySelector(':scope > .qleft > figure[data-sol]'));
+      if (movable.length) {
+        const moved = movable.map((i) => grids[i]);
+        moved.forEach((g) => {
+          const right = g.lastElementChild as HTMLElement;
+          const details = right.querySelector(':scope > details');
+          g.querySelectorAll<HTMLElement>(':scope > .qleft > figure[data-sol]').forEach((f) => right.insertBefore(f, details));
+        });
+        const again = search(moved);
+        again.forEach((b, k) => {
+          const i = movable[k];
+          if (b.h < best[i].h - 8) best[i] = b;
+          else {
+            const left = moved[k].firstElementChild as HTMLElement; // no gain: put them back
+            (moved[k].lastElementChild as HTMLElement).querySelectorAll<HTMLElement>(':scope > figure[data-sol]').forEach((f) => left.appendChild(f));
+          }
+        });
+      }
+      grids.forEach((g, i) => {
+        g.style.setProperty('--qcols', best[i].o);
+        const {r} = best[i];
+        // similar heights: the shorter side stretches to fill; a long solution beside a short question keeps the question pinned
+        if (r <= 1.8) g.classList.add('qfill');
+        else if (best[i].hl < best[i].hr) g.classList.add('qpin');
+      });
     };
     let pending = 0;
     const refit = () => {
@@ -122,14 +183,14 @@ export function QBankPage() {
       refit();
     }, 0);
     mq.addEventListener('change', refit);
-    window.addEventListener('resize', stick);
+    window.addEventListener('resize', refit);
     root.addEventListener('toggle', refit, true); // a solution opened later: trim its diagrams then
     return () => {
       window.clearTimeout(id);
       window.clearTimeout(pending);
       refitRef.current = null;
       mq.removeEventListener('change', refit);
-      window.removeEventListener('resize', stick);
+      window.removeEventListener('resize', refit);
       root.removeEventListener('toggle', refit, true);
     };
   }, [html]);
@@ -161,7 +222,7 @@ export function QBankPage() {
   };
 
   return (
-    <section className="page">
+    <section className="page page-wide">
       <VStack gap={6} paddingBlock={8}>
         <VStack gap={3}>
           <Text type="label" color="accent">

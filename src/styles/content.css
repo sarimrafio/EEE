@@ -297,13 +297,17 @@
 .prose .qcard .qleft > :last-child, .prose .qcard .qright > :last-child { margin-bottom: 0; }
 @media (min-width: 720px) {
   .prose .qcard > .eb { padding: var(--spacing-4); }
-  .prose .qcard .qgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--spacing-5); align-items: start; }
-  .prose .qcard .qleft { position: sticky; top: var(--spacing-4); }
-  .prose .qcard .qleft.qtall { position: static; }
+  .prose .qcard .qgrid { display: grid; grid-template-columns: var(--qcols, minmax(0, 5fr) minmax(0, 6fr)); gap: var(--spacing-5); align-items: start; }
+  .prose .qcard .qgrid.qpin > .qleft { position: sticky; top: var(--spacing-4); }
+  .prose .qcard .qgrid.qfill { align-items: stretch; }
+  .prose .qcard .qgrid.qfill > .qleft, .prose .qcard .qgrid.qfill > .qright { display: flex; flex-direction: column; }
+  .prose .qcard .qgrid.qfill > .qleft > :last-child, .prose .qcard .qgrid.qfill > .qright > :last-child { flex: 1 1 auto; margin-bottom: 0; }
+  .prose .qcard .qgrid.qfill > .qleft > figure.fig:last-child { display: flex; flex-direction: column; justify-content: center; }
+  .prose .qcard .qgrid.qfill > .qleft > figure.fig:last-child > svg { flex: none; }
   .prose .qcard .qright { min-width: 0; border-inline-start: 1px solid var(--color-border); padding-inline-start: var(--spacing-5); }
   .prose .qcard .qleft::before { content: "Question"; display: block; color: var(--gold-t); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--spacing-2); }
   .prose .qcard .qgrid figure.fig { margin: 0 0 var(--spacing-3); padding: var(--spacing-3); }
-  .prose .qcard .qgrid figure.fig > svg { max-height: 20rem; }
+  .prose .qcard .qgrid figure.fig > svg { width: auto; max-width: 100%; max-height: 28rem; margin-inline: auto; align-self: center; }
   .prose .qcard .qgrid figure.fig figcaption { font-size: 0.8rem; }
   .prose .qcard .qleft .qtext { margin-bottom: var(--spacing-3); }
   .prose .qcard .qright details.solution { margin-top: 0; }
@@ -312,6 +316,31 @@
   .prose .qcard .qright .qsrc { margin-bottom: var(--spacing-3); }
 }
 @media (min-width: 720px) and (max-width: 1060px) {
-  .prose .qcard .qgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--spacing-4); }
+  .prose .qcard .qgrid { gap: var(--spacing-4); }
   .prose .qcard .qright { padding-inline-start: var(--spacing-4); }
 }
+
+/* question bank: use the width of the screen rather than a narrow centred column */
+.page.page-wide { max-width: 118rem; padding-inline: var(--spacing-4); }
+@media (min-width: 1500px) { .page.page-wide { padding-inline: var(--spacing-6); } }
+
+/* ---------- diagram zoom: hover lens, enlarge button, full-screen viewer ---------- */
+.prose figure.fig { position: relative; }
+.prose figure.fig > svg { cursor: zoom-in; }
+.prose figure.fig > button.zopen { position: absolute; top: var(--spacing-2); inset-inline-end: var(--spacing-2); width: 2rem; height: 2rem; display: grid; place-items: center; font: inherit; font-size: 1.05rem; line-height: 1; color: var(--text); background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--color-border-emphasized); border-radius: var(--radius-element); cursor: pointer; opacity: 0; transition: opacity 0.15s ease-out; }
+.prose figure.fig:hover > button.zopen, .prose figure.fig > button.zopen:focus-visible { opacity: 1; }
+@media (hover: none) { .prose figure.fig > button.zopen { opacity: 0.9; } }
+.zlens { position: fixed; z-index: 60; width: 230px; height: 230px; border-radius: 50%; overflow: hidden; pointer-events: none; background: var(--color-background-muted); border: 2px solid var(--gold); box-shadow: 0 0.5rem 1.8rem rgb(0 0 0 / 0.45); }
+.zlens > svg { max-width: none; }
+.zbox { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(4px); }
+.zbar { display: flex; gap: var(--spacing-4); align-items: center; justify-content: space-between; padding: var(--spacing-3) var(--spacing-4); border-bottom: 1px solid var(--color-border); }
+.zcap { color: var(--muted); font-size: 0.9rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zbtns { display: flex; gap: var(--spacing-2); flex: none; }
+.zbtns button { font: inherit; font-size: 0.9rem; min-width: 2.4rem; min-height: 2.4rem; padding: 0 var(--spacing-3); color: var(--text); background: var(--surface2); border: 1px solid var(--color-border-emphasized); border-radius: var(--radius-element); cursor: pointer; }
+.zbtns button:hover { border-color: var(--gold); }
+.zbtns .zx { background: var(--gold); color: var(--ink-on-gold); border-color: var(--gold); font-weight: 600; }
+.zstage { position: relative; overflow: hidden; touch-action: none; cursor: grab; }
+.zstage:active { cursor: grabbing; }
+.zstage > figure.fig { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; box-sizing: border-box; }
+.zstage > figure.fig > svg { cursor: inherit; max-height: none; }
+.zhint { margin: 0; padding: var(--spacing-2) var(--spacing-4); color: var(--muted); font-size: 0.8rem; text-align: center; }

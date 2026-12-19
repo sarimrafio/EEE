@@ -101,7 +101,8 @@ def layout_qbank(html):
                 elif t.group('qn'):
                     left.append(t.group('qn'))
                 elif t.group('fig'):
-                    left.append(t.group('fig'))   # every diagram sits under the question; the right column is the worked solution
+                    fg = t.group('fig')   # every diagram starts under the question; answer diagrams may move right to balance a card
+                    left.append(fg if is_question_fig(fg) else fg.replace('<figure class="fig">', '<figure class="fig" data-sol="1">', 1))
                 else:
                     right.append(t.group('qsrc'))
         if not ok or not left:
