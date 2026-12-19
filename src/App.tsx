@@ -25,7 +25,7 @@ import { Home } from "./pages/Home";
 import { LecturePage } from "./pages/Lecture";
 import { FormulasPage } from "./pages/Formulas";
 import { QBankPage } from "./pages/QBank";
-import { SiteFooter } from "./components/SiteFooter";
+import { SiteFooter, SiteCredit } from "./components/SiteFooter";
 
 type Mode = "dark" | "light";
 
@@ -169,6 +169,7 @@ export function App() {
             <Route path="*" element={<Home mode={mode} />} />
           </Routes>
           <SiteFooter />
+          <SiteCredit />
         </AppShell>
       </LinkProvider>
     </Theme>

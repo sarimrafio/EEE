@@ -12,3 +12,13 @@ export function SiteFooter() {
     </footer>
   );
 }
+
+export function SiteCredit() {
+  return (
+    <aside className="site-credit" aria-label="Credit">
+      <Text type="supporting" size="sm" weight="semibold" as="p">
+        Developed by Sarim Sadman Rafio
+      </Text>
+    </aside>
+  );
+}
