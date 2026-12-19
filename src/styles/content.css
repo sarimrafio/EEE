@@ -93,12 +93,12 @@
 /* ---------- formulas ---------- */
 .prose .formula {
   background: var(--surface2); border: 1px solid var(--color-border); border-left: 3px solid var(--gold);
-  border-radius: var(--radius); padding: var(--spacing-3) var(--spacing-4); margin: var(--spacing-4) 0; overflow-x: auto;
+  border-radius: var(--radius); padding: var(--spacing-3) var(--spacing-4); margin: var(--spacing-4) 0; overflow-x: clip;
 }
 .prose .formula .ft { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 0.2rem; }
 .prose .formula .katex-display { margin: 0.5em 0; }
 .prose .katex { font-size: 1.06em; }
-.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.1em 0; }
+.prose .katex-display { overflow-x: clip; overflow-y: hidden; padding: 0.1em 0; }
 
 /* ---------- figures and SVG vocabulary (diagram code uses these class names) ---------- */
 .prose figure.fig { margin: 1.5rem 0; background: var(--color-background-muted); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--spacing-4) var(--spacing-4) var(--spacing-3); }
@@ -188,7 +188,8 @@
 .prose .verdict { margin-top: 0.7rem; padding: 0.55rem 0.9rem; border-radius: var(--radius-element); background: var(--gold-soft); border: 1px solid var(--gold-line); font-size: 0.92rem; }
 
 /* ---------- tables ---------- */
-.prose .tablewrap { overflow-x: auto; }
+.prose .tablewrap { overflow-x: clip; }
+.prose table.t th, .prose table.t td { overflow-wrap: break-word; }
 .prose table.t { width: 100%; border-collapse: separate; border-spacing: 0; margin: 1.2rem 0; font-size: 0.93rem; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
 .prose table.t th { background: var(--surface3); text-align: left; padding: 0.55rem 0.8rem; font-size: 0.82rem; color: var(--muted); }
 .prose table.t td { padding: 0.5rem 0.8rem; border-top: 1px solid var(--color-border); background: var(--surface); vertical-align: top; }
@@ -278,7 +279,7 @@
 .prose .qtopics li span { color: var(--muted); font-size: 0.8rem; margin-inline-start: 0.35rem; }
 .prose .qdisc { color: var(--muted); font-size: 0.88rem; }
 .prose.qbank section.sec[hidden] { display: none; }
-.prose .mscroll { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 0.2em; }
+.prose .mscroll { display: block; max-width: 100%; overflow-x: clip; overflow-y: hidden; padding-block: 0.2em; }
 
 /* revised question bank: priorities, repeats, sub-part headings */
 .prose .prio { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.1rem var(--spacing-2); border-radius: var(--radius-inner); border: 1px solid currentColor; vertical-align: middle; margin-inline-start: var(--spacing-2); }

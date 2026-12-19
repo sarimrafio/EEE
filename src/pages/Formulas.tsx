@@ -5,6 +5,8 @@ import {VStack} from '@astryxdesign/core/Stack';
 import {hasFormulas, headingsOf, loadBody} from '../lib/content';
 import {enhance} from '../lib/enhance';
 
+import {attachFit} from '../lib/fit';
+
 export function FormulasPage() {
   const [html, setHtml] = useState<string | null>(null);
   const ref = useRef<HTMLElement>(null);
@@ -15,6 +17,8 @@ export function FormulasPage() {
   useEffect(() => {
     if (html && ref.current) void enhance(ref.current, null);
   }, [html]);
+
+  useEffect(() => (html && ref.current ? attachFit(ref.current) : undefined), [html]);
 
   const headings = useMemo(() => (html ? headingsOf(html) : []), [html]);
 

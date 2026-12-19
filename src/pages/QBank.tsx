@@ -6,6 +6,7 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {hasQbank, headingsOf, loadBody} from '../lib/content';
 import {enhance} from '../lib/enhance';
 import {attachZoom} from '../lib/zoom';
+import {attachFit} from '../lib/fit';
 
 const ALL = 'all';
 
@@ -20,6 +21,7 @@ export function QBankPage() {
   const ref = useRef<HTMLElement>(null);
   /* hover magnifier and click-to-enlarge on every diagram */
   useEffect(() => (html && ref.current ? attachZoom(ref.current) : undefined), [html]);
+  useEffect(() => (html && ref.current ? attachFit(ref.current) : undefined), [html]);
 
   const navigate = useNavigate();
   const {hash} = useLocation();
