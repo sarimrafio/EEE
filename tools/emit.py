@@ -66,6 +66,56 @@ def sub_figs(html):
     return SVG_RE.sub(two, html)
 
 
+# ---- question bank: question on the left, solution on the right (wide screens) ----
+QFIG = re.compile(r'<figure class="fig">.*?</figure>', re.S)
+QTOK = re.compile(r'\s*(?:(?P<qtext><div class="qtext">.*?</div>)|(?P<qn><p class="qn">.*?</p>)|'
+                  r'(?P<fig><figure class="fig">.*?</figure>)|(?P<qsrc><p class="qsrc">.*?</p>))', re.S)
+QCARD = re.compile(r'(?P<head><div class="example qcard[^>]*>.*?<div class="eb">)\n(?P<body>.*?)'
+                   r'(?P<det><details class="solution">.*</details>)\n</div></div>(?P<rest>.*)\Z', re.S)
+SOL_FIG = re.compile(r'response|plots?\b|pole-zero|design', re.I)
+
+
+def is_question_fig(fig):
+    """a figure that belongs to the question statement (given circuit / waveform), not to the answer"""
+    m = re.search(r'aria-label="([^"]*)"', fig)
+    label = m.group(1) if m else ''
+    return bool(re.search(r'\bquestions?\b', label, re.I)) and not SOL_FIG.search(label)
+
+
+def layout_qbank(html):
+    parts = re.split(r'(?=<div class="example qcard)', html)
+    out, done, kept = [parts[0]], 0, 0
+    for chunk in parts[1:]:
+        m = QCARD.match(chunk)
+        left, right, ok = [], [], bool(m)
+        if m:
+            body, pos = m.group('body'), 0
+            while pos < len(body) and body[pos:].strip():
+                t = QTOK.match(body, pos)
+                if not t:
+                    ok = False
+                    break
+                pos = t.end()
+                if t.group('qtext'):
+                    left.append(t.group('qtext'))
+                elif t.group('qn'):
+                    left.append(t.group('qn'))
+                elif t.group('fig'):
+                    (left if is_question_fig(t.group('fig')) else right).append(t.group('fig'))
+                else:
+                    right.append(t.group('qsrc'))
+        if not ok or not left:
+            out.append(chunk)
+            kept += 1
+            continue
+        right.append(m.group('det'))
+        out.append(f"{m.group('head')}<div class=\"qgrid\"><div class=\"qleft\">{''.join(left)}</div>"
+                   f"<div class=\"qright\">{''.join(right)}</div></div></div></div>{m.group('rest')}")
+        done += 1
+    print(f'qbank layout: {done} cards split, {kept} left single-column')
+    return ''.join(out)
+
+
 def read(path):
     with open(os.path.join(ROOT, path), encoding='utf-8') as f:
         return f.read()
@@ -99,7 +149,7 @@ def main():
         print('emitted formulas')
 
     if os.path.exists(os.path.join(ROOT, 'content', 'qbank.html')):
-        write(os.path.join(OUT, 'qbank.html'), sub_figs(read('content/qbank.html')))
+        write(os.path.join(OUT, 'qbank.html'), layout_qbank(sub_figs(read('content/qbank.html'))))
         meta['hasQbank'] = True
         print('emitted qbank')
 

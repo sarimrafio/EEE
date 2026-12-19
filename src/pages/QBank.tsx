@@ -17,6 +17,7 @@ export function QBankPage() {
   const [chapter, setChapter] = useState<string>(ALL);
   const [prio, setPrio] = useState<string>(ALL);
   const ref = useRef<HTMLElement>(null);
+  const refitRef = useRef<(() => void) | null>(null);
   const navigate = useNavigate();
   const {hash} = useLocation();
 
@@ -53,6 +54,8 @@ export function QBankPage() {
       const inPrio = prio === ALL || shown.some((h) => h.id === s.id);
       s.hidden = isChapter && ((chapter !== ALL && s.id !== chapter) || !inPrio);
     });
+    const id = window.setTimeout(() => refitRef.current?.(), 0); // diagrams of a chapter that just appeared
+    return () => window.clearTimeout(id);
   }, [chapter, prio, shown, html]);
 
   /* open a deep link such as /question-bank#q-2-1-1 once the page body has loaded */
@@ -61,6 +64,75 @@ export function QBankPage() {
     const t = window.setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({block: 'start'}), 150);
     return () => window.clearTimeout(t);
   }, [html, hash]);
+
+  /* laptops and tablets: the solution sits beside its question, so open the solutions to start with and
+     trim the empty margin round each diagram, which lets it stay legible in the narrower column */
+  useEffect(() => {
+    const root = ref.current;
+    if (!html || !root) return;
+    const mq = window.matchMedia('(min-width: 720px)');
+    const fit = () => {
+      root.querySelectorAll<SVGSVGElement>('.qgrid figure.fig > svg').forEach((svg) => {
+        const orig = svg.dataset.vb ?? svg.getAttribute('viewBox') ?? '';
+        svg.dataset.vb = orig;
+        if (!mq.matches) {
+          svg.setAttribute('viewBox', orig);
+          return;
+        }
+        if (svg.dataset.tight) {
+          svg.setAttribute('viewBox', svg.dataset.tight);
+          return;
+        }
+        if (!svg.getClientRects().length) return; // inside a closed solution: nothing to measure yet
+        try {
+          const b = svg.getBBox();
+          const pad = 14;
+          if (b.width > 0 && b.height > 0) {
+            svg.dataset.tight = `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`;
+            svg.setAttribute('viewBox', svg.dataset.tight);
+          }
+        } catch {
+          /* not rendered: keep the full viewBox */
+        }
+      });
+    };
+    /* a question column taller than the screen would be cut off while stuck, so it scrolls with the page instead */
+    const stick = () => {
+      const lefts = [...root.querySelectorAll<HTMLElement>('.qleft')];
+      lefts.forEach((l) => l.classList.remove('qtall'));
+      const tall = lefts.map((l) => mq.matches && l.scrollHeight > window.innerHeight - 64); // all reads, then all writes
+      lefts.forEach((l, i) => l.classList.toggle('qtall', tall[i]));
+    };
+    let pending = 0;
+    const refit = () => {
+      // many solutions can open at once (Expand all): do the work once, after they have
+      window.clearTimeout(pending);
+      pending = window.setTimeout(() => {
+        fit();
+        stick();
+      }, 60);
+    };
+    refitRef.current = refit;
+    const id = window.setTimeout(() => {
+      if (mq.matches) {
+        root.querySelectorAll<HTMLDetailsElement>('details.solution').forEach((d) => {
+          d.open = true;
+        });
+      }
+      refit();
+    }, 0);
+    mq.addEventListener('change', refit);
+    window.addEventListener('resize', stick);
+    root.addEventListener('toggle', refit, true); // a solution opened later: trim its diagrams then
+    return () => {
+      window.clearTimeout(id);
+      window.clearTimeout(pending);
+      refitRef.current = null;
+      mq.removeEventListener('change', refit);
+      window.removeEventListener('resize', stick);
+      root.removeEventListener('toggle', refit, true);
+    };
+  }, [html]);
 
   const setAll = useCallback((open: boolean) => {
     ref.current?.querySelectorAll<HTMLDetailsElement>('details.solution').forEach((d) => {

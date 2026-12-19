@@ -265,12 +265,12 @@
 .ic-lecture { width: 100%; height: 100%; padding: var(--spacing-1); box-sizing: border-box; }
 
 /* ---------- question bank ---------- */
-.prose .qcard > .eb > .qtext { background: var(--surface2); border-radius: var(--radius-element); padding: var(--spacing-3) var(--spacing-4); margin: 0 0 var(--spacing-3); }
+.prose .qcard .qtext { background: var(--surface2); border-radius: var(--radius-element); padding: var(--spacing-3) var(--spacing-4); margin: 0 0 var(--spacing-3); }
 .prose .qcard .qtext p { margin: 0 0 0.45rem; }
 .prose .qcard .qtext p:last-child { margin-bottom: 0; }
 .prose .qcard .qtext .qi { padding-inline-start: var(--spacing-4); }
 .prose .qcard .qtext .qn { color: var(--muted); font-size: 0.88rem; }
-.prose .qcard > .eb > .qsrc { color: var(--muted); font-size: 0.82rem; margin: 0 0 var(--spacing-3); }
+.prose .qcard .qsrc { color: var(--muted); font-size: 0.82rem; margin: 0 0 var(--spacing-3); }
 .prose .qcard.qflag > .eh b::after { content: " · read with care"; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 500; }
 .prose .qmeta { color: var(--muted); }
 .prose .qtopics { columns: 2 22rem; column-gap: var(--spacing-6); padding-inline-start: var(--spacing-5); }
@@ -290,3 +290,28 @@
 .prose .example > .eh span.rep + span.rep { margin-left: 0; }
 .prose h4.qpart { color: var(--gold-t); font-size: 0.95rem; margin: var(--spacing-4) 0 var(--spacing-2); }
 .prose a.qlec { white-space: nowrap; }
+
+/* question bank, laptops and tablets: question on the left, solution on the right.
+   Phones (narrower than 720px) keep the single stacked column. */
+.prose .qcard { overflow: clip; }
+.prose .qcard .qleft > :last-child, .prose .qcard .qright > :last-child { margin-bottom: 0; }
+@media (min-width: 720px) {
+  .prose .qcard > .eb { padding: var(--spacing-4); }
+  .prose .qcard .qgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--spacing-5); align-items: start; }
+  .prose .qcard .qleft { position: sticky; top: var(--spacing-4); }
+  .prose .qcard .qleft.qtall { position: static; }
+  .prose .qcard .qright { min-width: 0; border-inline-start: 1px solid var(--color-border); padding-inline-start: var(--spacing-5); }
+  .prose .qcard .qleft::before { content: "Question"; display: block; color: var(--gold-t); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--spacing-2); }
+  .prose .qcard .qgrid figure.fig { margin: 0 0 var(--spacing-3); padding: var(--spacing-3); }
+  .prose .qcard .qgrid figure.fig > svg { max-height: 20rem; }
+  .prose .qcard .qgrid figure.fig figcaption { font-size: 0.8rem; }
+  .prose .qcard .qleft .qtext { margin-bottom: var(--spacing-3); }
+  .prose .qcard .qright details.solution { margin-top: 0; }
+  .prose .qcard .qright .dbody { font-size: 0.95rem; }
+  .prose .qcard .qright .katex { font-size: 1.05em; }
+  .prose .qcard .qright .qsrc { margin-bottom: var(--spacing-3); }
+}
+@media (min-width: 720px) and (max-width: 1060px) {
+  .prose .qcard .qgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--spacing-4); }
+  .prose .qcard .qright { padding-inline-start: var(--spacing-4); }
+}
