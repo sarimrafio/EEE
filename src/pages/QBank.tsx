@@ -21,7 +21,6 @@ export function QBankPage() {
   /* hover magnifier and click-to-enlarge on every diagram */
   useEffect(() => (html && ref.current ? attachZoom(ref.current) : undefined), [html]);
 
-  const refitRef = useRef<(() => void) | null>(null);
   const navigate = useNavigate();
   const {hash} = useLocation();
 
@@ -58,8 +57,6 @@ export function QBankPage() {
       const inPrio = prio === ALL || shown.some((h) => h.id === s.id);
       s.hidden = isChapter && ((chapter !== ALL && s.id !== chapter) || !inPrio);
     });
-    const id = window.setTimeout(() => refitRef.current?.(), 0); // diagrams of a chapter that just appeared
-    return () => window.clearTimeout(id);
   }, [chapter, prio, shown, html]);
 
   /* open a deep link such as /question-bank#q-2-1-1 once the page body has loaded */
@@ -69,130 +66,17 @@ export function QBankPage() {
     return () => window.clearTimeout(t);
   }, [html, hash]);
 
-  /* laptops and tablets: the solution sits beside its question, so open the solutions to start with and
-     trim the empty margin round each diagram, which lets it stay legible in the narrower column */
+  /* laptops and tablets: the solution sits beside its question, so open the solutions to start with
+     (each card's layout is fixed when the pages are built: tools/qlayout.cjs) */
   useEffect(() => {
     const root = ref.current;
-    if (!html || !root) return;
-    const mq = window.matchMedia('(min-width: 720px)');
-    const fit = () => {
-      root.querySelectorAll<SVGSVGElement>('.qgrid figure.fig > svg').forEach((svg) => {
-        const orig = svg.dataset.vb ?? svg.getAttribute('viewBox') ?? '';
-        svg.dataset.vb = orig;
-        if (!mq.matches) {
-          svg.setAttribute('viewBox', orig);
-          return;
-        }
-        if (svg.dataset.tight) {
-          svg.setAttribute('viewBox', svg.dataset.tight);
-          return;
-        }
-        if (!svg.getClientRects().length) return; // inside a closed solution: nothing to measure yet
-        try {
-          const b = svg.getBBox();
-          const pad = 14;
-          if (b.width > 0 && b.height > 0) {
-            svg.dataset.tight = `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`;
-            svg.setAttribute('viewBox', svg.dataset.tight);
-          }
-        } catch {
-          /* not rendered: keep the full viewBox */
-        }
-      });
-    };
-    /* no blank areas: per card, pick the column widths that make the two columns closest in height and let
-       the shorter side stretch to fill; when no ratio gets them close, pin the question beside a long solution */
-    const stick = () => {
-      const grids = [...root.querySelectorAll<HTMLElement>('.qgrid')];
-      if (!mq.matches) {
-        grids.forEach((g) => {
-          g.style.removeProperty('--qcols');
-          g.classList.remove('qfill', 'qpin');
-        });
-        return;
-      }
-      const wide = window.innerWidth >= 1060;
-      const options = wide
-        ? ['minmax(0,3fr) minmax(0,8fr)', 'minmax(0,4fr) minmax(0,7fr)', 'minmax(0,5fr) minmax(0,6fr)', 'minmax(0,1fr) minmax(0,1fr)', 'minmax(0,6fr) minmax(0,5fr)', 'minmax(0,7fr) minmax(0,4fr)']
-        : ['minmax(0,5fr) minmax(0,6fr)', 'minmax(0,1fr) minmax(0,1fr)', 'minmax(0,6fr) minmax(0,5fr)'];
-      type Best = {h: number; r: number; hl: number; hr: number; o: string};
-      /* try every column ratio on the given cards (one layout pass per ratio) and return the best for each */
-      const search = (gs: HTMLElement[]): Best[] => {
-        const out: Best[] = gs.map(() => ({h: Infinity, r: 1, hl: 0, hr: 0, o: options[0]}));
-        options.forEach((o) => {
-          gs.forEach((g) => g.style.setProperty('--qcols', o));
-          const hs = gs.map((g) => [(g.firstElementChild as HTMLElement).offsetHeight, (g.lastElementChild as HTMLElement).offsetHeight]);
-          hs.forEach(([hl, hr], i) => {
-            const h = Math.max(hl, hr);
-            if (h < out[i].h - 4) out[i] = {h, r: h / Math.max(1, Math.min(hl, hr)), hl, hr, o};
-          });
-        });
-        return out;
-      };
-      grids.forEach((g) => {
-        g.classList.remove('qfill', 'qpin');
-        // answer diagrams go back under the question before measuring
-        const left = g.firstElementChild as HTMLElement;
-        const right = g.lastElementChild as HTMLElement;
-        right.querySelectorAll<HTMLElement>(':scope > figure[data-sol]').forEach((f) => left.appendChild(f));
-      });
-      let best = search(grids);
-      /* a question column much taller than its solution: send the answer diagrams over to the solution side */
-      const movable = grids.map((g, i) => i).filter((i) => best[i].hl > best[i].hr * 1.3 && grids[i].querySelector(':scope > .qleft > figure[data-sol]'));
-      if (movable.length) {
-        const moved = movable.map((i) => grids[i]);
-        moved.forEach((g) => {
-          const right = g.lastElementChild as HTMLElement;
-          const details = right.querySelector(':scope > details');
-          g.querySelectorAll<HTMLElement>(':scope > .qleft > figure[data-sol]').forEach((f) => right.insertBefore(f, details));
-        });
-        const again = search(moved);
-        again.forEach((b, k) => {
-          const i = movable[k];
-          if (b.h < best[i].h - 8) best[i] = b;
-          else {
-            const left = moved[k].firstElementChild as HTMLElement; // no gain: put them back
-            (moved[k].lastElementChild as HTMLElement).querySelectorAll<HTMLElement>(':scope > figure[data-sol]').forEach((f) => left.appendChild(f));
-          }
-        });
-      }
-      grids.forEach((g, i) => {
-        g.style.setProperty('--qcols', best[i].o);
-        const {r} = best[i];
-        // similar heights: the shorter side stretches to fill; a long solution beside a short question keeps the question pinned
-        if (r <= 1.8) g.classList.add('qfill');
-        else if (best[i].hl < best[i].hr) g.classList.add('qpin');
-      });
-    };
-    let pending = 0;
-    const refit = () => {
-      // many solutions can open at once (Expand all): do the work once, after they have
-      window.clearTimeout(pending);
-      pending = window.setTimeout(() => {
-        fit();
-        stick();
-      }, 60);
-    };
-    refitRef.current = refit;
+    if (!html || !root || !window.matchMedia('(min-width: 720px)').matches) return;
     const id = window.setTimeout(() => {
-      if (mq.matches) {
-        root.querySelectorAll<HTMLDetailsElement>('details.solution').forEach((d) => {
-          d.open = true;
-        });
-      }
-      refit();
+      root.querySelectorAll<HTMLDetailsElement>('details.solution').forEach((d) => {
+        d.open = true;
+      });
     }, 0);
-    mq.addEventListener('change', refit);
-    window.addEventListener('resize', refit);
-    root.addEventListener('toggle', refit, true); // a solution opened later: trim its diagrams then
-    return () => {
-      window.clearTimeout(id);
-      window.clearTimeout(pending);
-      refitRef.current = null;
-      mq.removeEventListener('change', refit);
-      window.removeEventListener('resize', refit);
-      root.removeEventListener('toggle', refit, true);
-    };
+    return () => window.clearTimeout(id);
   }, [html]);
 
   const setAll = useCallback((open: boolean) => {

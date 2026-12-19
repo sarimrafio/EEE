@@ -297,13 +297,7 @@
 .prose .qcard .qleft > :last-child, .prose .qcard .qright > :last-child { margin-bottom: 0; }
 @media (min-width: 720px) {
   .prose .qcard > .eb { padding: var(--spacing-4); }
-  .prose .qcard .qgrid { display: grid; grid-template-columns: var(--qcols, minmax(0, 5fr) minmax(0, 6fr)); gap: var(--spacing-5); align-items: start; }
-  .prose .qcard .qgrid.qpin > .qleft { position: sticky; top: var(--spacing-4); }
-  .prose .qcard .qgrid.qfill { align-items: stretch; }
-  .prose .qcard .qgrid.qfill > .qleft, .prose .qcard .qgrid.qfill > .qright { display: flex; flex-direction: column; }
-  .prose .qcard .qgrid.qfill > .qleft > :last-child, .prose .qcard .qgrid.qfill > .qright > :last-child { flex: 1 1 auto; margin-bottom: 0; }
-  .prose .qcard .qgrid.qfill > .qleft > figure.fig:last-child { display: flex; flex-direction: column; justify-content: center; }
-  .prose .qcard .qgrid.qfill > .qleft > figure.fig:last-child > svg { flex: none; }
+  .prose .qcard .qgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--spacing-5); align-items: start; }
   .prose .qcard .qright { min-width: 0; border-inline-start: 1px solid var(--color-border); padding-inline-start: var(--spacing-5); }
   .prose .qcard .qleft::before { content: "Question"; display: block; color: var(--gold-t); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--spacing-2); }
   .prose .qcard .qgrid figure.fig { margin: 0 0 var(--spacing-3); padding: var(--spacing-3); }
@@ -327,9 +321,7 @@
 /* ---------- diagram zoom: hover lens, enlarge button, full-screen viewer ---------- */
 .prose figure.fig { position: relative; }
 .prose figure.fig > svg { cursor: zoom-in; }
-.prose figure.fig > button.zopen { position: absolute; top: var(--spacing-2); inset-inline-end: var(--spacing-2); width: 2rem; height: 2rem; display: grid; place-items: center; font: inherit; font-size: 1.05rem; line-height: 1; color: var(--text); background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--color-border-emphasized); border-radius: var(--radius-element); cursor: pointer; opacity: 0; transition: opacity 0.15s ease-out; }
-.prose figure.fig:hover > button.zopen, .prose figure.fig > button.zopen:focus-visible { opacity: 1; }
-@media (hover: none) { .prose figure.fig > button.zopen { opacity: 0.9; } }
+.prose figure.fig > button.zopen { position: absolute; top: var(--spacing-2); inset-inline-end: var(--spacing-2); width: 2rem; height: 2rem; display: grid; place-items: center; font: inherit; font-size: 1.05rem; line-height: 1; color: var(--text); background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--color-border-emphasized); border-radius: var(--radius-element); cursor: pointer; opacity: 1; }
 .zlens { position: fixed; z-index: 60; width: 230px; height: 230px; border-radius: 50%; overflow: hidden; pointer-events: none; background: var(--color-background-muted); border: 2px solid var(--gold); box-shadow: 0 0.5rem 1.8rem rgb(0 0 0 / 0.45); }
 .zlens > svg { max-width: none; }
 .zbox { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(4px); }
@@ -344,3 +336,87 @@
 .zstage > figure.fig { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; box-sizing: border-box; }
 .zstage > figure.fig > svg { cursor: inherit; max-height: none; }
 .zhint { margin: 0; padding: var(--spacing-2) var(--spacing-4); color: var(--muted); font-size: 0.8rem; text-align: center; }
+
+/* question bank: per-question layout chosen by tools/qlayout.cjs (columns ratio, split solution, fill or pin),
+   one set of classes for each screen size: L laptops/desktops, M small laptops, S tablets */
+@media (min-width: 1500px) {
+  .prose .qcard .qgrid.qLr0 { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .prose .qcard .qgrid.qLr1 { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .prose .qcard .qgrid.qLr2 { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .prose .qcard .qgrid.qLr3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .prose .qcard .qgrid.qLr4 { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .prose .qcard .qgrid.qLr5 { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .prose .qcard .qgrid.qLpin > .qleft { position: sticky; top: var(--spacing-4); }
+  .prose .qcard .qgrid.qLfill { align-items: stretch; }
+  .prose .qcard .qgrid.qLfill > .qleft, .prose .qcard .qgrid.qLfill > .qright { display: flex; flex-direction: column; }
+  .prose .qcard .qgrid.qLfill > .qleft > :last-child, .prose .qcard .qgrid.qLfill > .qright > :last-child { flex: 1 1 auto; margin-bottom: 0; }
+  .prose .qcard .qgrid.qLfill > .qleft > figure.fig:last-child { display: flex; flex-direction: column; justify-content: center; }
+  .prose .qcard .qgrid.qLfill > .qleft > figure.fig:last-child > svg { flex: none; }
+}
+@media (min-width: 1060px) and (max-width: 1499px) {
+  .prose .qcard .qgrid.qMr0 { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .prose .qcard .qgrid.qMr1 { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .prose .qcard .qgrid.qMr2 { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .prose .qcard .qgrid.qMr3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .prose .qcard .qgrid.qMr4 { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .prose .qcard .qgrid.qMr5 { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .prose .qcard .qgrid.qMpin > .qleft { position: sticky; top: var(--spacing-4); }
+  .prose .qcard .qgrid.qMfill { align-items: stretch; }
+  .prose .qcard .qgrid.qMfill > .qleft, .prose .qcard .qgrid.qMfill > .qright { display: flex; flex-direction: column; }
+  .prose .qcard .qgrid.qMfill > .qleft > :last-child, .prose .qcard .qgrid.qMfill > .qright > :last-child { flex: 1 1 auto; margin-bottom: 0; }
+  .prose .qcard .qgrid.qMfill > .qleft > figure.fig:last-child { display: flex; flex-direction: column; justify-content: center; }
+  .prose .qcard .qgrid.qMfill > .qleft > figure.fig:last-child > svg { flex: none; }
+}
+@media (min-width: 720px) and (max-width: 1059px) {
+  .prose .qcard .qgrid.qSr0 { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
+  .prose .qcard .qgrid.qSr1 { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .prose .qcard .qgrid.qSr2 { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .prose .qcard .qgrid.qSr3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .prose .qcard .qgrid.qSr4 { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .prose .qcard .qgrid.qSr5 { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .prose .qcard .qgrid.qSpin > .qleft { position: sticky; top: var(--spacing-4); }
+  .prose .qcard .qgrid.qSfill { align-items: stretch; }
+  .prose .qcard .qgrid.qSfill > .qleft, .prose .qcard .qgrid.qSfill > .qright { display: flex; flex-direction: column; }
+  .prose .qcard .qgrid.qSfill > .qleft > :last-child, .prose .qcard .qgrid.qSfill > .qright > :last-child { flex: 1 1 auto; margin-bottom: 0; }
+  .prose .qcard .qgrid.qSfill > .qleft > figure.fig:last-child { display: flex; flex-direction: column; justify-content: center; }
+  .prose .qcard .qgrid.qSfill > .qleft > figure.fig:last-child > svg { flex: none; }
+}
+@media (min-width: 1500px) {
+  .prose .qcard .qgrid.qLstack { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
+  .prose .qcard .qgrid.qLstack > .qright { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--color-border); padding-top: var(--spacing-4); }
+  .prose .qcard .qgrid.qLstack > .qleft { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--spacing-3) var(--spacing-4); }
+  .prose .qcard .qgrid.qLstack > .qleft::before { flex: 0 0 100%; margin-bottom: 0; }
+  .prose .qcard .qgrid.qLstack > .qleft > .qtext { flex: 0 0 100%; margin: 0; }
+  .prose .qcard .qgrid.qLstack > .qleft > figure.fig { flex: 1 1 22rem; max-width: 100%; margin: 0; display: flex; flex-direction: column; justify-content: center; }
+  .prose .qcard .qgrid.qLstack > .qleft > figure.fig > svg { flex: none; }
+  .prose .qcard .qgrid.qLfg > .qleft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spacing-3); align-content: start; }
+  .prose .qcard .qgrid.qLfg > .qleft > :not(figure.fig) { grid-column: 1 / -1; }
+  .prose .qcard .qgrid.qLfg > .qleft > figure.fig:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+  .prose .qcard .qgrid.qLsc > .qright details .dbody { columns: 2; column-gap: var(--spacing-6); }
+}
+@media (min-width: 1060px) and (max-width: 1499px) {
+  .prose .qcard .qgrid.qMstack { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
+  .prose .qcard .qgrid.qMstack > .qright { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--color-border); padding-top: var(--spacing-4); }
+  .prose .qcard .qgrid.qMstack > .qleft { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--spacing-3) var(--spacing-4); }
+  .prose .qcard .qgrid.qMstack > .qleft::before { flex: 0 0 100%; margin-bottom: 0; }
+  .prose .qcard .qgrid.qMstack > .qleft > .qtext { flex: 0 0 100%; margin: 0; }
+  .prose .qcard .qgrid.qMstack > .qleft > figure.fig { flex: 1 1 22rem; max-width: 100%; margin: 0; display: flex; flex-direction: column; justify-content: center; }
+  .prose .qcard .qgrid.qMstack > .qleft > figure.fig > svg { flex: none; }
+  .prose .qcard .qgrid.qMfg > .qleft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spacing-3); align-content: start; }
+  .prose .qcard .qgrid.qMfg > .qleft > :not(figure.fig) { grid-column: 1 / -1; }
+  .prose .qcard .qgrid.qMfg > .qleft > figure.fig:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .prose .qcard .qgrid.qMsc > .qright details .dbody { columns: 2; column-gap: var(--spacing-6); }
+}
+.prose .qcard .qgrid[class*="sc"] > .qright details .dbody > *, .prose .qcard .qgrid[class*="sc"] > .qright details .dbody li { break-inside: avoid; }
+
+@media (min-width: 720px) and (max-width: 1059px) {
+  .prose .qcard .qgrid.qSstack { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
+  .prose .qcard .qgrid.qSstack > .qright { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--color-border); padding-top: var(--spacing-4); }
+  .prose .qcard .qgrid.qSstack > .qleft { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--spacing-3) var(--spacing-4); }
+  .prose .qcard .qgrid.qSstack > .qleft::before { flex: 0 0 100%; margin-bottom: 0; }
+  .prose .qcard .qgrid.qSstack > .qleft > .qtext { flex: 0 0 100%; margin: 0; }
+  .prose .qcard .qgrid.qSstack > .qleft > figure.fig { flex: 1 1 22rem; max-width: 100%; margin: 0; display: flex; flex-direction: column; justify-content: center; }
+  .prose .qcard .qgrid.qSstack > .qleft > figure.fig > svg { flex: none; }
+}

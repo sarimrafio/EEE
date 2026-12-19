@@ -72,6 +72,11 @@ QTOK = re.compile(r'\s*(?:(?P<qtext><div class="qtext">.*?</div>)|(?P<qn><p clas
                   r'(?P<fig><figure class="fig">.*?</figure>)|(?P<qsrc><p class="qsrc">.*?</p>))', re.S)
 QCARD = re.compile(r'(?P<head><div class="example qcard[^>]*>.*?<div class="eb">)\n(?P<body>.*?)'
                    r'(?P<det><details class="solution">.*</details>)\n</div></div>(?P<rest>.*)\Z', re.S)
+try:
+    with open(os.path.join(ROOT, 'content', 'qlayout.json'), encoding='utf-8') as _f:
+        QLAYOUT = json.load(_f)   # per-question layout, written by tools/qlayout.cjs
+except FileNotFoundError:
+    QLAYOUT = {}
 SOL_FIG = re.compile(r'response|plots?\b|pole-zero|design', re.I)
 
 
@@ -109,9 +114,24 @@ def layout_qbank(html):
             out.append(chunk)
             kept += 1
             continue
-        right.append(m.group('det'))
-        out.append(f"{m.group('head')}<div class=\"qgrid\"><div class=\"qleft\">{''.join(left)}</div>"
-                   f"<div class=\"qright\">{''.join(right)}</div></div></div></div>{m.group('rest')}")
+        qid = re.search(r'id="(q-[^"]*)"', m.group('head')).group(1)
+        lay = QLAYOUT.get(qid, {})
+        vbs = iter(lay.get('vb', []))   # tight viewBoxes (document order of the plain layout): no empty margin round a diagram
+        trim = lambda h: re.sub(r'(<svg viewBox=")([^"]*)(")', lambda x: x.group(1) + (next(vbs, None) or x.group(2)) + x.group(3), h)
+        left = [trim(x) for x in left]
+        right = [trim(x) for x in right]
+        det = trim(m.group('det'))
+        if lay.get('mv'):   # answer diagrams beside the solution instead of under the question
+            sol = [f for f in left if 'data-sol="1"' in f]
+            left = [f for f in left if 'data-sol="1"' not in f]
+            right = [x for x in right if not x.startswith('<details')]
+            keep_src = [x for x in right if x.startswith('<p class="qsrc"')]
+            right = keep_src + sol + [x for x in right if x not in keep_src]
+        right.append(det)
+        cls = ' '.join(['qgrid'] + lay.get('cls', []))
+        card = (f"{m.group('head')}<div class=\"{cls}\"><div class=\"qleft\">{''.join(left)}</div>"
+                f"<div class=\"qright\">{''.join(right)}</div></div></div></div>{m.group('rest')}")
+        out.append(card)
         done += 1
     print(f'qbank layout: {done} cards split, {kept} left single-column')
     return ''.join(out)
